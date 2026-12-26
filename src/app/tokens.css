@@ -15,6 +15,22 @@
   --action: light-dark(oklch(0.48 0.235 266), oklch(0.83 0.1 352));
   --on-action: light-dark(oklch(0.985 0.004 280), oklch(0.225 0.075 272));
 
+  /* The one full-colour section, Contact */
+  --flood: oklch(0.45 0.225 266);
+  --on-flood: oklch(0.985 0.004 280);
+
+  --scrim: oklch(0.18 0.06 272);
+
+  /* Code */
+  --code-keyword: light-dark(oklch(0.5 0.2 4), oklch(0.8 0.12 4));
+  --code-string: light-dark(oklch(0.46 0.12 150), oklch(0.82 0.14 150));
+  --code-constant: light-dark(oklch(0.48 0.2 266), oklch(0.8 0.1 264));
+  --code-function: light-dark(oklch(0.44 0.17 300), oklch(0.82 0.1 300));
+
+  /* Company logos keep their own colours, so their tile is white in both */
+  --tile: oklch(1 0 0);
+  --on-tile: oklch(0.265 0.11 272);
+
   /* Three routes through the drawing, all at one lightness */
   --route-1: light-dark(oklch(0.58 0.232 4), oklch(0.74 0.15 4));
   --route-2: light-dark(oklch(0.58 0.226 264), oklch(0.74 0.13 264));

@@ -7,7 +7,8 @@ import { SmoothScroll } from "@/components/smooth-scroll";
 import { CURRENT_ROLE, DATA } from "@/data/resume";
 import { siteOgImage } from "@/lib/og";
 import { jsonLd, personNode, websiteNode } from "@/lib/structured-data";
-import { GROUND, HEAD_SCRIPT } from "@/lib/theme";
+import { HEAD_SCRIPT } from "@/lib/theme";
+import { token } from "@/lib/tokens";
 import "./globals.css";
 
 /** Anek Latin by Ek Type, cut down to the widths and weights used here. */
@@ -61,10 +62,12 @@ export const metadata: Metadata = {
   },
 };
 
+const ground = token("ground");
+
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: GROUND.light },
-    { media: "(prefers-color-scheme: dark)", color: GROUND.dark },
+    { media: "(prefers-color-scheme: light)", color: ground.light },
+    { media: "(prefers-color-scheme: dark)", color: ground.dark },
   ],
 };
 

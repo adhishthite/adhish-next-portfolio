@@ -1,33 +1,22 @@
-import { ArrowLeft } from "@phosphor-icons/react/ssr";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MDXRemote, type MDXRemoteProps } from "next-mdx-remote/rsc";
-import rehypePrettyCode, {
-  type Options as PrettyCodeOptions,
-} from "rehype-pretty-code";
+import rehypePrettyCode from "rehype-pretty-code";
 import rehypeRaw from "rehype-raw";
 import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
-import {
-  AuthorCard,
-  Avatar,
-  PostNavigation,
-} from "@/components/blog/post-footer";
-import { ReadingProgress } from "@/components/blog/reading-progress";
-import {
-  TableOfContents,
-  TableOfContentsDisclosure,
-} from "@/components/blog/table-of-contents";
+import { createCssVariablesTheme } from "shiki";
+import { TableOfContents } from "@/components/blog/table-of-contents";
 import { createMdxComponents } from "@/components/mdx-components";
 import { getAdjacentPosts, getBlogPosts, getPost } from "@/data/blog";
-import { CURRENT_ROLE, DATA } from "@/data/resume";
-import { accessibleGithubLight } from "@/lib/code-theme";
+import { DATA, projectFor } from "@/data/resume";
+import { formatDate } from "@/lib/dates";
 import { postShareImage } from "@/lib/og";
 import { getLocalImageSize, rehypeImageSize } from "@/lib/rehype-image-size";
 import { remarkMermaid } from "@/lib/remark-mermaid";
-import { formatDate } from "@/lib/utils";
+import { jsonLd, postNodes } from "@/lib/structured-data";
 import "../article.css";
 
 type Params = Promise<{ slug: string }>;
@@ -40,11 +29,8 @@ export async function generateStaticParams() {
   return posts.map((post) => ({ slug: post.slug }));
 }
 
-const prettyCodeOptions: PrettyCodeOptions = {
-  theme: { light: await accessibleGithubLight(), dark: "github-dark-dimmed" },
-  keepBackground: false,
-  defaultLang: { block: "plaintext" },
-};
+/** Token colours are CSS variables, mapped to the site's own in article.css. */
+const codeTheme = createCssVariablesTheme({ variablePrefix: "--shiki-" });
 
 /**
  * rehype-raw rebuilds the tree and drops `node.data`, which is where the code
@@ -86,7 +72,14 @@ const mdxOptions: MdxOptions = {
     ],
     rehypeSlug,
     rehypeImageSize,
-    [rehypePrettyCode, prettyCodeOptions],
+    [
+      rehypePrettyCode,
+      {
+        theme: codeTheme,
+        keepBackground: false,
+        defaultLang: { block: "plaintext" },
+      },
+    ],
   ],
 };
 
@@ -126,9 +119,9 @@ export async function generateMetadata({
   };
 }
 
-/** Hero frame: natural aspect ratio, narrowed so it never exceeds MAX_HERO_HEIGHT. */
-const HERO_WIDTH = 600;
-const MAX_HERO_HEIGHT = 520;
+/** The picture runs past the text column, up to these sizes. */
+const HERO_WIDTH = 960;
+const MAX_HERO_HEIGHT = 560;
 
 function HeroImage({ src, alt }: { src: string; alt: string }) {
   const size = getLocalImageSize(src);
@@ -137,18 +130,16 @@ function HeroImage({ src, alt }: { src: string; alt: string }) {
     Math.min(HERO_WIDTH, (MAX_HERO_HEIGHT * size.width) / size.height),
   );
   return (
-    <div className="mt-10 sm:mt-12">
-      <Image
-        src={src}
-        alt={alt}
-        width={size.width}
-        height={size.height}
-        priority
-        sizes={`(min-width: 768px) ${display}px, 100vw`}
-        style={{ maxWidth: display }}
-        className="mx-auto h-auto w-full rounded-xl border border-border/60 bg-secondary"
-      />
-    </div>
+    <Image
+      className="post-hero"
+      src={src}
+      alt={alt}
+      width={size.width}
+      height={size.height}
+      priority
+      sizes={`(min-width: ${display + 40}px) ${display}px, 100vw`}
+      style={{ maxWidth: display }}
+    />
   );
 }
 
@@ -158,94 +149,50 @@ export default async function BlogPostPage({ params }: { params: Params }) {
   if (!post) notFound();
 
   const { newer, older } = await getAdjacentPosts(slug);
-  const { title, publishedAt, summary, image, ogImage } = post.metadata;
+  const { title, publishedAt, summary, image } = post.metadata;
+  const project = projectFor(slug);
   // Skip the hero when the post body already shows the same image.
   const showHero = Boolean(image) && !post.content.includes(image as string);
-  const hasToc = post.headings.length >= 2;
-
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: title,
-    datePublished: publishedAt,
-    dateModified: publishedAt,
-    description: summary,
-    image: new URL(postShareImage(slug, ogImage).url, DATA.url).toString(),
-    url: `${DATA.url}/blog/${slug}/`,
-    mainEntityOfPage: `${DATA.url}/blog/${slug}/`,
-    author: { "@type": "Person", name: DATA.name, url: DATA.url },
-  };
+  const hasToc = post.headings.length >= 3;
 
   return (
-    <main className="container-page pb-12 pt-10 sm:pb-16 sm:pt-14">
+    <main id="main" className="wrap">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: jsonLd(...postNodes(post, project)),
+        }}
       />
-      <ReadingProgress targetId="post-body" />
-
-      <article className="post-grid">
-        <header className="post-main animate-rise">
-          <Link
-            href="/blog/"
-            className="group -ml-1 inline-flex min-h-10 items-center gap-1.5 px-1 text-sm text-muted-foreground transition-colors hover:text-foreground"
-          >
-            <ArrowLeft
-              aria-hidden
-              className="size-4 transition-transform duration-300 group-hover:-translate-x-0.5"
-            />
-            All writing
-          </Link>
-
-          <p className="mt-8 font-mono text-[0.75rem] uppercase tracking-[0.12em] text-muted-foreground sm:mt-10">
-            <time dateTime={publishedAt}>{formatDate(publishedAt)}</time>
-            <span aria-hidden className="mx-2">
-              ·
-            </span>
-            {post.readingTime} min read
-          </p>
-
-          <h1 className="mt-4 text-balance font-serif text-[2.6rem] leading-[1.05] tracking-tight sm:text-[3.5rem] sm:leading-[1.02]">
-            {title}
-          </h1>
-
-          {summary && (
-            <p className="mt-5 text-pretty text-lg leading-relaxed text-muted-foreground sm:text-xl sm:leading-relaxed">
-              {summary}
-            </p>
-          )}
-
-          <div className="mt-8 flex items-center gap-3 border-t border-border/60 pt-6">
-            <Avatar className="size-8" />
-            <p className="text-sm leading-tight">
-              <span className="font-medium">{DATA.name}</span>
-              <span className="block text-[0.8125rem] text-muted-foreground">
-                {CURRENT_ROLE.title}, {CURRENT_ROLE.company}
-              </span>
+      <article className="post">
+        <header>
+          <h1 className="display">{title}</h1>
+          <div className="byline">
+            <Image src={DATA.avatarUrl} alt="" width={96} height={128} />
+            <p>
+              {DATA.name}
+              <time dateTime={publishedAt}>{formatDate(publishedAt)}</time>
+              <span>{post.readingTime} min read</span>
             </p>
           </div>
-
-          {showHero && <HeroImage src={image as string} alt={title} />}
-
-          {post.headings.length >= 4 && (
-            <div className="mt-10 xl:hidden">
-              <TableOfContentsDisclosure headings={post.headings} />
-            </div>
-          )}
+          <div className="lead-in">
+            {summary && <p>{summary}</p>}
+            {project && (
+              <div className="links">
+                {project.links.map((link) => (
+                  <a key={link.href} href={link.href}>
+                    {link.label}
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
         </header>
 
-        {hasToc && (
-          <aside className="post-rail hidden xl:block">
-            <div className="sticky top-28 max-h-[calc(100dvh-9rem)] overflow-y-auto pb-6">
-              <TableOfContents headings={post.headings} />
-            </div>
-          </aside>
-        )}
+        {showHero && <HeroImage src={image as string} alt="" />}
 
-        <div
-          id="post-body"
-          className="post-main article prose mt-12 max-w-none sm:mt-14"
-        >
+        {hasToc && <TableOfContents headings={post.headings} />}
+
+        <div id="post-body" className="article">
           <MDXRemote
             source={post.content}
             components={createMdxComponents({ leadImage: image })}
@@ -253,10 +200,20 @@ export default async function BlogPostPage({ params }: { params: Params }) {
           />
         </div>
 
-        <footer className="post-main mt-16 space-y-4 sm:mt-20">
-          <AuthorCard />
-          <PostNavigation newer={newer} older={older} />
-        </footer>
+        <nav className="neighbours" aria-label="More posts">
+          {newer && (
+            <Link href={`/blog/${newer.slug}/`} rel="next">
+              <span>Newer post</span>
+              <strong className="display">{newer.metadata.title}</strong>
+            </Link>
+          )}
+          {older && (
+            <Link href={`/blog/${older.slug}/`} rel="prev">
+              <span>Older post</span>
+              <strong className="display">{older.metadata.title}</strong>
+            </Link>
+          )}
+        </nav>
       </article>
     </main>
   );

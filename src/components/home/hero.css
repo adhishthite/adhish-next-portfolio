@@ -13,13 +13,22 @@
 
 @layer page {
   .hero {
-    /* Height of the drawing. One drawing unit is 1/300 of it. */
-    --h: min(calc((100vw - 2 * var(--gutter)) / 4.66), 38svh, 25rem);
-    --u: calc(var(--h) / 300);
-    --face: calc(var(--h) * 0.66);
+    /*
+     * The drawing takes the height the words leave on the first screen, up to
+     * the width of the page. One drawing unit is 1/480 of it.
+     */
+    --h: clamp(
+      17rem,
+      100svh -
+      var(--words),
+      min(calc((100vw - 2 * var(--gutter)) / 3.12), 40rem)
+    );
+    --words: 31.25rem;
+    --u: calc(var(--h) / 480);
+    --face: calc(var(--h) * 0.62);
     --part: calc(var(--u) * 185);
     position: relative;
-    padding-bottom: 3rem;
+    padding-bottom: 2rem;
   }
 
   .intro {
@@ -27,19 +36,19 @@
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: end;
     column-gap: 3rem;
-    padding-top: clamp(1.5rem, 5svh, 4rem);
+    padding-top: 0.75rem;
   }
 
   .hero h1 {
     grid-column: 1 / -1;
-    max-width: 11.6em;
-    font-size: clamp(2.75rem, 1.35rem + 5vw, 6.25rem);
+    max-width: 10em;
+    font-size: clamp(3rem, 1.3rem + 6vw, 7.25rem);
     line-height: 0.94;
     letter-spacing: -0.022em;
   }
 
   .hero .role {
-    margin-top: 1.5rem;
+    margin-top: 1.1rem;
     font-size: 1.375rem;
     font-weight: 600;
     line-height: 1.3;
@@ -47,7 +56,7 @@
 
   .hero .summary {
     grid-column: 1;
-    max-width: 39rem;
+    max-width: 50rem;
     margin-top: 0.35rem;
     font-size: 1.1875rem;
     line-height: 1.45;
@@ -65,7 +74,7 @@
     display: grid;
     grid-template-columns: var(--face) calc(var(--u) * 90) minmax(0, 1fr);
     grid-template-rows: var(--h) auto;
-    margin-top: clamp(1rem, 3svh, 2.5rem);
+    margin-top: 1rem;
   }
 
   .portrait {
@@ -158,12 +167,12 @@
   }
 
   .flow .stop {
-    stroke-width: 7;
+    stroke-width: 8;
     stroke-linecap: round;
   }
 
-  .flow .bars {
-    stroke-width: 4;
+  .flow .bar {
+    stroke-width: 5;
     stroke-linecap: round;
   }
 
@@ -172,8 +181,8 @@
     stroke-width: 3;
   }
 
-  .flow .checks {
-    stroke-width: 7;
+  .flow .check {
+    stroke-width: 8;
     stroke-linecap: round;
   }
 
@@ -315,6 +324,32 @@
       animation: demo 700ms var(--ease-in-out) both;
     }
 
+    /* Each area takes 504 ms, the share of `grow` between two keyframes */
+    .mark {
+      animation: form 420ms var(--ease-out) both;
+      animation-delay: calc(1220ms + var(--part) * 504ms);
+    }
+
+    .mark.node {
+      transform-box: fill-box;
+      transform-origin: 50% 50%;
+      animation-name: form-node;
+    }
+
+    @keyframes form {
+      from {
+        transform: scaleY(0);
+        opacity: 0;
+      }
+    }
+
+    @keyframes form-node {
+      from {
+        transform: scale(0.4);
+        opacity: 0;
+      }
+    }
+
     .flow {
       animation: grow 3.6s 900ms var(--ease-in-out) both;
     }
@@ -327,7 +362,7 @@
 
     @keyframes grow {
       0% {
-        clip-path: inset(0 calc(100% - var(--u) * 90) 0 0);
+        clip-path: inset(0 calc(100% - var(--u) * 70) 0 0);
       }
 
       14% {
@@ -360,8 +395,9 @@
   /* Narrow: the same drawing turned to run down the page */
   @media (max-width: 68.74rem) {
     .hero {
-      --h: clamp(8.5rem, 22vw, 10.5rem);
-      --face: calc(var(--h) * 0.8);
+      --h: clamp(9rem, 24vw, 13rem);
+      --u: calc(6.25rem / 185);
+      --face: min(var(--h), 9rem);
     }
 
     .intro {
@@ -379,7 +415,7 @@
 
     .system {
       grid-template-columns: var(--h) minmax(0, 1fr);
-      grid-template-rows: auto calc(var(--h) * 4);
+      grid-template-rows: auto calc(var(--u) * 1200);
       column-gap: 1.25rem;
       margin-top: 2.5rem;
     }
@@ -404,7 +440,7 @@
       height: 3px;
     }
 
-    .flow .bars {
+    .flow .bar {
       stroke-width: 3;
     }
 
@@ -412,14 +448,14 @@
       stroke-width: 2.5;
     }
 
-    .flow .checks {
+    .flow .check {
       stroke-width: 5;
     }
 
     .drawing {
       grid-area: 2 / 1;
       left: 100%;
-      width: calc(var(--h) * 4);
+      width: calc(var(--u) * 1200);
       transform-origin: 0 0;
       rotate: 90deg;
     }

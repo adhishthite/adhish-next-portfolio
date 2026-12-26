@@ -32,7 +32,8 @@
       },
       "style": {
         "useImportType": "off",
-        "useNodejsImportProtocol": "off"
+        "useNodejsImportProtocol": "off",
+        "noDescendingSpecificity": "off"
       },
       "security": {
         "noDangerouslySetInnerHtml": "off"
@@ -48,7 +49,7 @@
   "css": {
     "parser": {
       "cssModules": true,
-      "tailwindDirectives": true
+      "tailwindDirectives": false
     }
   },
   "markdown": {

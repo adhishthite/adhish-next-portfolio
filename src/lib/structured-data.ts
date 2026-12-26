@@ -1,7 +1,7 @@
 import type { BlogPost } from "@/data/blog";
 import { MEDIUM_PROFILE_URL } from "@/data/medium";
 import { CURRENT_ROLE, DATA, type Project } from "@/data/resume";
-import { postOgImage } from "./og";
+import { postShareImage } from "./og";
 
 /**
  * schema.org nodes. The person and the site have stable @ids so every page
@@ -102,7 +102,7 @@ export function blogNodes(posts: BlogPost[]): Node[] {
 
 export function postNodes(post: BlogPost, project?: Project): Node[] {
   const url = `${DATA.url}/blog/${post.slug}/`;
-  const { title, publishedAt, summary, image } = post.metadata;
+  const { title, publishedAt, summary, ogImage } = post.metadata;
   const nodes: Node[] = [
     {
       "@type": "BlogPosting",
@@ -111,7 +111,7 @@ export function postNodes(post: BlogPost, project?: Project): Node[] {
       description: summary,
       datePublished: publishedAt,
       dateModified: publishedAt,
-      image: `${DATA.url}${image ?? postOgImage(post.slug)}`,
+      image: `${DATA.url}${postShareImage(post.slug, ogImage).url}`,
       url,
       mainEntityOfPage: url,
       inLanguage: "en",
@@ -128,7 +128,9 @@ export function postNodes(post: BlogPost, project?: Project): Node[] {
     ]),
   ];
   if (project) {
-    const repository = project.links.find((l) => l.label === "GitHub");
+    const repository = project.links.find((l) =>
+      l.href.startsWith("https://github.com/"),
+    );
     nodes.push({
       "@type": repository ? "SoftwareSourceCode" : "WebApplication",
       "@id": `${url}#project`,

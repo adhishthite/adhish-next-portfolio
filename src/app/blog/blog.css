@@ -1,0 +1,94 @@
+@layer page {
+  .blog {
+    padding-block: clamp(1.5rem, 5svh, 4rem) clamp(4rem, 11svh, 7.5rem);
+  }
+
+  .blog h1 {
+    font-size: clamp(3.5rem, 2rem + 6.5vw, 8.5rem);
+  }
+
+  .pinned {
+    display: grid;
+    gap: clamp(2.5rem, 4vw, 3.5rem) clamp(2rem, 4vw, 4rem);
+    margin-top: clamp(1.75rem, 5svh, 3.25rem);
+  }
+
+  .pinned li {
+    display: grid;
+    gap: 1.25rem;
+    align-content: start;
+  }
+
+  .pinned .shot {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    background: var(--raised);
+  }
+
+  .pinned img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 0;
+  }
+
+  .pinned h2 {
+    font-size: clamp(1.75rem, 1.4rem + 1.3vw, 2.375rem);
+    line-height: 1.02;
+  }
+
+  .pinned li:first-child h2 {
+    font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.75rem);
+    line-height: 0.98;
+  }
+
+  .pinned a {
+    text-decoration-color: transparent;
+  }
+
+  .pinned p {
+    max-width: 38rem;
+    margin-top: 0.75rem;
+    text-wrap: pretty;
+  }
+
+  .year {
+    display: grid;
+    gap: 2rem;
+    padding-top: clamp(4rem, 10svh, 7rem);
+  }
+
+  @media (min-width: 68.75rem) {
+    .pinned {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      grid-template-rows: auto 1fr;
+    }
+
+    .pinned li:first-child {
+      grid-row: 1 / 3;
+    }
+
+    .pinned li:not(:first-child) {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      column-gap: 1.75rem;
+    }
+
+    .pinned li:not(:first-child) .shot {
+      aspect-ratio: 1;
+    }
+
+    .year {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      column-gap: clamp(2rem, 5vw, 5rem);
+      align-items: start;
+    }
+
+    .year .section-title {
+      position: sticky;
+      top: 2rem;
+      font-size: clamp(3.5rem, 2rem + 6.5vw, 8.5rem);
+      font-variant-numeric: tabular-nums;
+    }
+  }
+}

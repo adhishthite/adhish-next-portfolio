@@ -1,6 +1,5 @@
 "use client";
 
-import { ArrowsOut, X } from "@phosphor-icons/react/ssr";
 import {
   type RefObject,
   useCallback,
@@ -9,6 +8,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { readRgb } from "@/lib/color";
 
 interface MermaidProps {
   chart: string;
@@ -16,31 +16,13 @@ interface MermaidProps {
 
 type Rgb = [number, number, number];
 
-/** Parse a design-token value like "40 20% 98%" (HSL channels) into RGB. */
-function tokenToRgb(value: string): Rgb | null {
-  const match = /^\s*([\d.]+)\s+([\d.]+)%\s+([\d.]+)%/.exec(value);
-  if (!match) return null;
-  const h = Number(match[1]) / 360;
-  const s = Number(match[2]) / 100;
-  const l = Number(match[3]) / 100;
-  const hue = (t: number) => {
-    let x = t;
-    if (x < 0) x += 1;
-    if (x > 1) x -= 1;
-    const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
-    const p = 2 * l - q;
-    if (x < 1 / 6) return p + (q - p) * 6 * x;
-    if (x < 1 / 2) return q;
-    if (x < 2 / 3) return p + (q - p) * (2 / 3 - x) * 6;
-    return p;
-  };
-  if (s === 0) return [l * 255, l * 255, l * 255];
-  return [hue(h + 1 / 3) * 255, hue(h) * 255, hue(h - 1 / 3) * 255];
-}
-
 const hex = ([r, g, b]: Rgb) =>
   `#${[r, g, b]
-    .map((c) => Math.round(c).toString(16).padStart(2, "0"))
+    .map((c) =>
+      Math.round(c * 255)
+        .toString(16)
+        .padStart(2, "0"),
+    )
     .join("")}`;
 
 /** Blend `a` over `b`; amount 0 = b, 1 = a. */
@@ -50,19 +32,28 @@ const mix = (a: Rgb, b: Rgb, amount: number): Rgb => [
   a[2] * amount + b[2] * (1 - amount),
 ];
 
+const isDark = () => {
+  const { theme } = document.documentElement.dataset;
+  return theme
+    ? theme === "dark"
+    : matchMedia("(prefers-color-scheme: dark)").matches;
+};
+
 /** Mermaid "base" theme variables built from the live CSS tokens. */
 function readThemeVariables() {
-  const root = document.documentElement;
-  const styles = getComputedStyle(root);
-  const token = (name: string, fallback: Rgb): Rgb =>
-    tokenToRgb(styles.getPropertyValue(`--${name}`)) ?? fallback;
+  const probe = document.body.appendChild(document.createElement("span"));
+  const token = (name: string): Rgb => {
+    probe.style.color = `var(--${name})`;
+    return readRgb(getComputedStyle(probe).color);
+  };
 
-  const dark = root.classList.contains("dark");
-  const fg = token("foreground", dark ? [235, 233, 228] : [25, 23, 21]);
-  const card = token("card", dark ? [23, 22, 21] : [255, 255, 255]);
-  const bg = token("background", dark ? [16, 15, 14] : [251, 250, 248]);
-  const muted = token("muted-foreground", [110, 106, 100]);
-  const accent = token("accent", [201, 59, 27]);
+  const dark = isDark();
+  const fg = token("ink");
+  const card = token("raised");
+  const bg = token("ground");
+  const muted = token("quiet");
+  const accent = token("action");
+  probe.remove();
 
   const node = mix(fg, card, dark ? 0.07 : 0.04);
   const nodeBorder = mix(fg, card, dark ? 0.3 : 0.24);
@@ -117,19 +108,24 @@ function readThemeVariables() {
   };
 }
 
-/** Changes whenever next-themes toggles the class on <html>. */
-function useThemeClass() {
-  const [themeClass, setThemeClass] = useState<string | null>(null);
+/** The scheme in force, whether the system or the toggle set it. */
+function useScheme() {
+  const [scheme, setScheme] = useState<"light" | "dark" | null>(null);
   useEffect(() => {
-    const root = document.documentElement;
-    const read = () =>
-      setThemeClass(root.classList.contains("dark") ? "dark" : "light");
+    const read = () => setScheme(isDark() ? "dark" : "light");
     read();
-    const observer = new MutationObserver(read);
-    observer.observe(root, { attributes: true, attributeFilter: ["class"] });
-    return () => observer.disconnect();
+    const toggle = new MutationObserver(read);
+    toggle.observe(document.documentElement, {
+      attributeFilter: ["data-theme"],
+    });
+    const system = matchMedia("(prefers-color-scheme: dark)");
+    system.addEventListener("change", read);
+    return () => {
+      toggle.disconnect();
+      system.removeEventListener("change", read);
+    };
   }, []);
-  return themeClass;
+  return scheme;
 }
 
 /**
@@ -154,8 +150,8 @@ function frameChrome(frame: HTMLElement) {
 
 /**
  * The SVG always scales down to fit its frame (viewBox scaling, never
- * clipped). A diagram wider than the text column widens its frame evenly on
- * both sides, up to the page container. Returns true when the fitted scale
+ * clipped). A diagram wider than the text column widens its frame to the right,
+ * up to the page margin. Returns true when the fitted scale
  * is too small to read comfortably.
  */
 function useFittedDiagram(
@@ -174,26 +170,26 @@ function useFittedDiagram(
 
     const fit = () => {
       const columnWidth = column.clientWidth;
-      const page = column.closest<HTMLElement>(".container-page");
-      let pageWidth = columnWidth;
-      if (page) {
-        const style = getComputedStyle(page);
-        pageWidth =
-          page.clientWidth -
-          Number.parseFloat(style.paddingLeft) -
-          Number.parseFloat(style.paddingRight);
-      }
+      const box = column.getBoundingClientRect();
+      const page = column.closest<HTMLElement>(".wrap");
+      const edge = page ? getComputedStyle(page) : null;
+      const right = page
+        ? page.getBoundingClientRect().right -
+          Number.parseFloat(edge?.paddingRight ?? "0") -
+          box.right
+        : 0;
       const chrome = frameChrome(frame);
       // Slightly-too-wide diagrams just shrink a little; ragged frames that
       // stick out by a few pixels look like a mistake
       const needsRoom = natural > (columnWidth - chrome) * BREAKOUT_AT;
-      const wanted = needsRoom ? Math.min(pageWidth, natural + chrome) : 0;
-      const extra = Math.max(0, Math.floor((wanted - columnWidth) / 2));
+      const extra = needsRoom
+        ? Math.floor(
+            Math.max(0, Math.min(right, natural + chrome - columnWidth)),
+          )
+        : 0;
+      frame.style.marginRight = extra > 0 ? `${-extra}px` : "";
 
-      frame.toggleAttribute("data-breakout", extra > 0);
-      frame.style.marginInline = extra > 0 ? `${-extra}px` : "";
-
-      const inner = columnWidth + extra * 2 - chrome;
+      const inner = columnWidth + extra - chrome;
       setTooSmall(inner / natural < LEGIBLE_SCALE);
     };
 
@@ -264,14 +260,21 @@ function DiagramDialog({
       }}
     >
       <div className="mermaid-dialog-bar">
-        <p className="eyebrow">Diagram · full size</p>
+        <p>Diagram, full size</p>
         <button
           type="button"
           onClick={() => dialogRef.current?.close()}
           aria-label="Close full-size diagram"
-          className="mermaid-dialog-close"
+          className="icon-button"
         >
-          <X aria-hidden className="size-5" />
+          <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
+            <path
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              d="m5 5 10 10M15 5 5 15"
+            />
+          </svg>
         </button>
       </div>
       {svg && (
@@ -289,7 +292,7 @@ function DiagramDialog({
 
 export function Mermaid({ chart }: MermaidProps) {
   const id = useId().replace(/[^a-zA-Z0-9]/g, "");
-  const themeClass = useThemeClass();
+  const scheme = useScheme();
   const [rendered, setRendered] = useState<{ id: string; svg: string }>({
     id: "",
     svg: "",
@@ -306,7 +309,7 @@ export function Mermaid({ chart }: MermaidProps) {
   const tooSmall = useFittedDiagram(frameRef, svg);
 
   useEffect(() => {
-    if (!themeClass || !near) return;
+    if (!scheme || !near) return;
     let cancelled = false;
 
     (async () => {
@@ -333,7 +336,7 @@ export function Mermaid({ chart }: MermaidProps) {
             noteFontSize: 16,
           },
         });
-        const renderId = `mermaid-${id}-${themeClass}`;
+        const renderId = `mermaid-${id}-${scheme}`;
         const result = await mermaid.render(renderId, chart);
         if (!cancelled) {
           setRendered({ id: renderId, svg: result.svg });
@@ -348,7 +351,7 @@ export function Mermaid({ chart }: MermaidProps) {
     return () => {
       cancelled = true;
     };
-  }, [chart, id, themeClass, near]);
+  }, [chart, id, scheme, near]);
 
   const openFullSize = useCallback(() => {
     const dialog = dialogRef.current;
@@ -410,9 +413,8 @@ export function Mermaid({ chart }: MermaidProps) {
             type="button"
             onClick={openFullSize}
             aria-haspopup="dialog"
-            className="mermaid-expand"
+            className="button mermaid-expand"
           >
-            <ArrowsOut aria-hidden className="size-3.5" />
             View full size
           </button>
           <DiagramDialog

@@ -1,9 +1,13 @@
-import { ArrowUpRight } from "@phosphor-icons/react/ssr";
 import type { Metadata } from "next";
-import { PinnedPostCard, PostArchive } from "@/components/blog/post-index";
+import Image from "next/image";
+import Link from "next/link";
+import { PostList } from "@/components/post-list";
 import { getBlogPosts, getPinnedPosts } from "@/data/blog";
-import { buildWritingTimeline, MEDIUM_PROFILE_URL } from "@/data/medium";
+import { buildWritingTimeline, type WritingItem } from "@/data/medium";
 import { siteOgImage } from "@/lib/og";
+import { getLocalImageSize } from "@/lib/rehype-image-size";
+import { blogNodes, jsonLd } from "@/lib/structured-data";
+import "./blog.css";
 
 const title = "Writing";
 const description =
@@ -28,78 +32,68 @@ export const metadata: Metadata = {
   },
 };
 
+/** Newest year first. The items arrive newest first. */
+function byYear(items: readonly WritingItem[]): [string, WritingItem[]][] {
+  const years = new Map<string, WritingItem[]>();
+  for (const item of items) {
+    const year = item.publishedAt.slice(0, 4);
+    years.set(year, [...(years.get(year) ?? []), item]);
+  }
+  return [...years];
+}
+
 export default async function BlogIndexPage() {
   const [posts, pinned] = await Promise.all([getBlogPosts(), getPinnedPosts()]);
   const items = buildWritingTimeline(posts);
-  const mediumCount = items.filter((item) => item.kind === "medium").length;
-  const firstYear = items.at(-1)?.publishedAt.slice(0, 4);
 
   return (
-    <main className="container-page pb-12 pt-16 sm:pb-16 sm:pt-24">
-      <header className="max-w-2xl animate-rise">
-        <p className="eyebrow">
-          {items.length} {items.length === 1 ? "post" : "posts"}
-          {mediumCount > 0 ? ` · ${mediumCount} on Medium` : ""}
-          {firstYear ? ` · since ${firstYear}` : ""}
-        </p>
-        <h1 className="mt-5 font-serif text-6xl leading-[1.02] tracking-tight sm:text-7xl sm:leading-none">
-          Writing
-        </h1>
-        <p className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground">
-          Notes from building with LLMs and agents, write-ups of my side
-          projects, and a few setup guides.
-        </p>
-        <a
-          href={MEDIUM_PROFILE_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group mt-4 inline-flex min-h-10 items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-foreground"
-        >
-          Also on Medium
-          <ArrowUpRight
-            aria-hidden
-            className="size-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-          />
-          <span className="sr-only"> (opens in a new tab)</span>
-        </a>
-      </header>
+    <main id="main" className="blog wrap">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLd(...blogNodes(posts)) }}
+      />
+      <h1 className="display section-title">Writing</h1>
 
-      {pinned.length > 0 && (
-        <section
-          aria-labelledby="pinned-heading"
-          className="mt-16 animate-rise sm:mt-20"
-          style={{ animationDelay: "80ms" }}
-        >
-          <h2 id="pinned-heading" className="eyebrow mb-5">
-            Pinned
+      <ul className="pinned">
+        {pinned.map(({ slug, metadata: { title, summary, image } }, i) => {
+          const size = image ? getLocalImageSize(image) : null;
+          return (
+            <li key={slug}>
+              {image && size && (
+                <div className="shot">
+                  <Image
+                    src={image}
+                    alt=""
+                    width={size.width}
+                    height={size.height}
+                    priority={i === 0}
+                    sizes={
+                      i === 0
+                        ? "(min-width: 68.75rem) 47rem, 100vw"
+                        : "(min-width: 68.75rem) 15rem, 100vw"
+                    }
+                  />
+                </div>
+              )}
+              <div>
+                <h2 className="display">
+                  <Link href={`/blog/${slug}/`}>{title}</Link>
+                </h2>
+                <p>{summary}</p>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+
+      {byYear(items).map(([year, group]) => (
+        <section key={year} className="year" aria-labelledby={`y${year}`}>
+          <h2 id={`y${year}`} className="display section-title">
+            {year}
           </h2>
-          <div className="grid gap-4 md:grid-cols-3 md:gap-5">
-            {/* Cards stack below md, so only the first is sure to be on screen at load */}
-            {pinned.map((post, index) => (
-              <PinnedPostCard
-                key={post.slug}
-                post={post}
-                priority={index === 0}
-              />
-            ))}
-          </div>
+          <PostList items={group} heading="h3" withYear={false} />
         </section>
-      )}
-
-      <section
-        aria-labelledby="archive-heading"
-        className="mt-20 animate-rise sm:mt-24"
-        style={{ animationDelay: "140ms" }}
-      >
-        <h2 id="archive-heading" className="eyebrow mb-8">
-          All posts
-        </h2>
-        {items.length > 0 ? (
-          <PostArchive items={items} />
-        ) : (
-          <p className="text-muted-foreground">Nothing published yet.</p>
-        )}
-      </section>
+      ))}
     </main>
   );
 }

@@ -1,0 +1,53 @@
+@layer page {
+  .lost {
+    padding-block: clamp(2rem, 9svh, 6rem) clamp(5rem, 16svh, 9rem);
+  }
+
+  .lost h1 {
+    max-width: 9em;
+    font-size: clamp(3.5rem, 2rem + 7vw, 9rem);
+    line-height: 0.92;
+  }
+
+  .lost p {
+    margin-block: 1.75rem 0.75rem;
+    font-size: 1.25rem;
+  }
+
+  .stopped {
+    position: relative;
+    width: 62%;
+    height: 5px;
+    margin-top: clamp(3rem, 12svh, 7rem);
+    background: var(--ink);
+    transform-origin: 0 50%;
+  }
+
+  .stopped::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: -0.75rem;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background: var(--route-1);
+    translate: 0 -50%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .stopped {
+      animation: run-out 900ms var(--ease-out) both;
+    }
+  }
+
+  @keyframes run-out {
+    from {
+      clip-path: inset(-1rem 100% -1rem 0);
+    }
+
+    to {
+      clip-path: inset(-1rem -1rem -1rem 0);
+    }
+  }
+}

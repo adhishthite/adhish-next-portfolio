@@ -98,8 +98,16 @@ async function start(canvas: HTMLCanvasElement, seed: number, still: boolean) {
     field.dispose();
   };
 
+  const fit = () => {
+    const lines = system.querySelector(".system-lines");
+    field.resize(
+      canvas.offsetWidth,
+      canvas.offsetHeight,
+      lines?.clientWidth ?? canvas.offsetWidth,
+    );
+  };
   const size = new ResizeObserver(() => {
-    field.resize(canvas.offsetWidth, canvas.offsetHeight);
+    fit();
     field.draw(time);
   });
   size.observe(canvas);
@@ -132,7 +140,7 @@ async function start(canvas: HTMLCanvasElement, seed: number, still: boolean) {
     );
   }
 
-  field.resize(canvas.offsetWidth, canvas.offsetHeight);
+  fit();
   paint();
   system.dataset.live = "";
   sync();
@@ -150,8 +158,7 @@ export function SystemCanvas({ seed }: { seed: number }) {
   useEffect(() => {
     const canvas = ref.current;
     if (!canvas) return;
-    const still =
-      new URLSearchParams(location.search).get("runs") === "still";
+    const still = new URLSearchParams(location.search).get("runs") === "still";
     const reduce = matchMedia("(prefers-reduced-motion: reduce)");
     let end: (() => void) | undefined;
     let gone = false;
@@ -166,7 +173,7 @@ export function SystemCanvas({ seed }: { seed: number }) {
               if (gone) stop();
               else end = stop;
             })
-            .catch(() => { 
+            .catch(() => {
               // The still drawing is already there
             });
         });
@@ -184,7 +191,8 @@ export function SystemCanvas({ seed }: { seed: number }) {
     };
   }, [seed]);
 
-  return <canvas ref={ref} aria-hidden="true" />;
+  // The wrapper in hero.tsx hides it from assistive technology
+  return <canvas ref={ref} />;
 }
 
 /** Shown only while the drawing is live. */
@@ -204,7 +212,11 @@ export function PauseButton() {
       <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
         <path
           fill="currentColor"
-          d={paused ? "M6 3.5v13l11-6.5z" : "M5 3.5h3.5v13H5zM11.5 3.5H15v13h-3.5z"}
+          d={
+            paused
+              ? "M6 3.5v13l11-6.5z"
+              : "M5 3.5h3.5v13H5zM11.5 3.5H15v13h-3.5z"
+          }
         />
       </svg>
       <span className="sr-only">

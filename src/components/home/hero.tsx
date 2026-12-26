@@ -13,7 +13,7 @@ export function Hero() {
           I&rsquo;m {DATA.name}. {DATA.headline}
         </h1>
         <p className="role">
-          {CURRENT_ROLE.title}, {CURRENT_ROLE.company}
+          {CURRENT_ROLE.title} at {CURRENT_ROLE.company}
         </p>
         <p className="summary">{DATA.summary}</p>
         <div className="acts">
@@ -37,7 +37,7 @@ export function Hero() {
           priority
         />
         <div className="drawing">
-          <div className="flow">
+          <div className="flow" aria-hidden="true">
             <SystemLines />
             <SystemCanvas seed={SYSTEM_SEED} />
             <SystemMarks />

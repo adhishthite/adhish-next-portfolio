@@ -2,6 +2,10 @@
 
 import { type ReactNode, useEffect, useRef } from "react";
 
+/** The share of the scroll that moves the track. Same as in experience.css. */
+const REST = 0.04;
+const MOVING = 0.93;
+
 /**
  * The pinned section that turns vertical scroll into sideways movement. CSS
  * does the work (experience.css). This covers two gaps:
@@ -27,7 +31,10 @@ export function Track({ children }: { children: ReactNode }) {
         const offset = pin.scrollLeft;
         if (offset === 0) return;
         pin.scrollLeft = 0;
-        window.scrollBy({ top: offset, behavior: "instant" });
+        const travel = pin.scrollWidth - pin.clientWidth;
+        const room = section.offsetHeight - innerHeight;
+        const top = (offset / travel) * room * MOVING;
+        window.scrollBy({ top, behavior: "instant" });
       },
       { signal },
     );
@@ -38,7 +45,7 @@ export function Track({ children }: { children: ReactNode }) {
       let frame = 0;
       const draw = () => {
         frame = 0;
-        const moved = ((scrollY - top) / travel - 0.05) / 0.92;
+        const moved = ((scrollY - top) / travel - REST) / MOVING;
         const progress = Math.min(1, Math.max(0, moved));
         section.style.setProperty("--progress", String(progress));
       };
@@ -53,7 +60,7 @@ export function Track({ children }: { children: ReactNode }) {
       addEventListener(
         "scroll",
         () => {
-          frame ||= requestAnimationFrame(draw);
+          if (!frame) frame = requestAnimationFrame(draw);
         },
         { passive: true, signal },
       );

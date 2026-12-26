@@ -1,18 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import "./not-found.css";
 
-export const metadata: Metadata = {
-  title: "Not found",
-  robots: { index: false, follow: true },
-};
+export const metadata: Metadata = { title: "Page not found" };
 
 export default function NotFound() {
   return (
-    <main id="main" className="wrap">
-      <h1 className="display section-title">This page doesn&rsquo;t exist.</h1>
-      <Link className="button" href="/">
-        Go to the home page
-      </Link>
+    <main id="main" className="lost">
+      <div className="wrap">
+        <h1 className="display">This page does not exist.</h1>
+        <p>The address may have a typo, or the page may have moved.</p>
+        <div className="links">
+          <Link href="/">Home page</Link>
+          <Link href="/blog/">All posts</Link>
+        </div>
+      </div>
+      {/* The hero's line, stopped */}
+      <div className="stopped" aria-hidden="true" />
     </main>
   );
 }

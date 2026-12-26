@@ -155,4 +155,37 @@
       grid-column: span 6;
     }
   }
+
+  /* Two pictures move a little inside their frames. The others hold text. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .more .shot img[src*="dyson"] {
+        scale: 1.1;
+        animation: drift linear both;
+        animation-timeline: view();
+      }
+
+      .lead-menustat .shot img {
+        animation: rise linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 55%;
+      }
+    }
+  }
+
+  @keyframes drift {
+    from {
+      translate: 0 -4.5%;
+    }
+
+    to {
+      translate: 0 4.5%;
+    }
+  }
+
+  @keyframes rise {
+    from {
+      translate: 0 5rem;
+    }
+  }
 }

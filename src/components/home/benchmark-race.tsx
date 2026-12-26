@@ -19,7 +19,7 @@ export function BenchmarkRace() {
   const run = () => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     ref.current?.querySelectorAll<HTMLElement>(".bar").forEach((bar, i) => {
-      bar.getAnimations().forEach((animation) => animation.cancel());
+      for (const animation of bar.getAnimations()) animation.cancel();
       bar.animate([{ transform: "scaleX(0)" }, { transform: "none" }], {
         duration: RESULTS[i].ms,
         delay: 150,
@@ -50,7 +50,10 @@ export function BenchmarkRace() {
       </figcaption>
       <dl>
         {RESULTS.map(({ name, ms, shown }) => (
-          <div key={name} style={{ "--share": ms / LONGEST } as React.CSSProperties}>
+          <div
+            key={name}
+            style={{ "--share": ms / LONGEST } as React.CSSProperties}
+          >
             <dt>{name}</dt>
             <dd>
               <span className="bar" />

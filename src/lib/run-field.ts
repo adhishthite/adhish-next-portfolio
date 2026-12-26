@@ -15,7 +15,7 @@ import {
   Vector3,
   WebGLRenderer,
 } from "three";
-import { HEIGHT, makeRuns, ROUTES, sampleRuns } from "./runs";
+import { BLEED, HEIGHT, LENGTH, makeRuns, ROUTES, sampleRuns } from "./runs";
 
 /**
  * The live hero drawing. The curves come from runs.ts, sampled once into a
@@ -24,12 +24,13 @@ import { HEIGHT, makeRuns, ROUTES, sampleRuns } from "./runs";
  * Loaded on demand by system-canvas.tsx. Nothing else may import this file, so
  * three.js stays out of the main bundle.
  */
-const SAMPLES = 240;
+const SAMPLES = 400;
 
 const SHARED = /* glsl */ `
 uniform sampler2D uPoints;
 uniform vec2 uSize;
-uniform float uUnit, uTime, uDpr;
+uniform vec2 uUnit;
+uniform float uTime, uDpr;
 uniform vec3 uRoutes[${ROUTES}];
 attribute vec4 aRun; // row, length, route, phase
 varying vec3 vColor;
@@ -39,7 +40,7 @@ vec2 pointAt(float t) {
   int i = int(min(floor(s), ${SAMPLES - 2}.));
   int row = int(aRun.x + .5);
   vec2 p = mix(texelFetch(uPoints, ivec2(i, row), 0).xy, texelFetch(uPoints, ivec2(i + 1, row), 0).xy, s - float(i));
-  return vec2(p.x * uUnit, p.y * uUnit + uSize.y * .5);
+  return vec2(p.x * uUnit.x, p.y * uUnit.y + uSize.y * .5);
 }
 vec4 toClip(vec2 p) { return vec4(p.x / uSize.x * 2. - 1., 1. - p.y / uSize.y * 2., 0., 1.); }
 /** How far along its run, in drawing units, the request is. */
@@ -127,16 +128,22 @@ export function createRunField(
 
   const runs = makeRuns(count, seed);
   const { points, lengths } = sampleRuns(runs, SAMPLES);
-  const texture = new DataTexture(points, SAMPLES, count, RGBAFormat, FloatType);
+  const texture = new DataTexture(
+    points,
+    SAMPLES,
+    count,
+    RGBAFormat,
+    FloatType,
+  );
   texture.needsUpdate = true;
 
   const uniforms = {
     uPoints: { value: texture },
     uSize: { value: new Vector2(1, 1) },
-    uUnit: { value: 1 },
+    uUnit: { value: new Vector2(1, 1) },
     uTime: { value: 0 },
     uDpr: { value: 1 },
-    uBase: { value: 0.72 },
+    uBase: { value: 0.82 },
     uRoutes: { value: Array.from({ length: ROUTES }, () => new Vector3()) },
   } satisfies Record<string, IUniform>;
 
@@ -189,13 +196,14 @@ export function createRunField(
   });
 
   return {
-    resize(width: number, height: number) {
+    /** `long` is the length on screen of the whole drawing, bleed included. */
+    resize(width: number, height: number, long: number) {
       const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
       renderer.setPixelRatio(dpr);
       renderer.setSize(width, height, false);
       uniforms.uDpr.value = dpr;
       uniforms.uSize.value.set(width, height);
-      uniforms.uUnit.value = height / HEIGHT;
+      uniforms.uUnit.value.set(long / (LENGTH + BLEED), height / HEIGHT);
     },
     /** sRGB, 0 to 1. Written to the canvas as they are. */
     setColors(colors: [number, number, number][]) {

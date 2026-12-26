@@ -5,9 +5,7 @@
  */
 const KEY = "color-scheme";
 
-export const GROUND = { light: "#edf2f1", dark: "#06282b" } as const;
-
-type Scheme = keyof typeof GROUND;
+type Scheme = "light" | "dark";
 
 /**
  * Runs in <head> before first paint: the stored theme, so it never flashes,
@@ -24,12 +22,15 @@ export function applyScheme(stored: string | null) {
   const pinned = stored === "light" || stored === "dark" ? stored : null;
   if (pinned) root.dataset.theme = pinned;
   else delete root.dataset.theme;
-  // Browser chrome only understands media queries, so pin it by hand
-  for (const meta of document.querySelectorAll<HTMLMetaElement>(
-    'meta[name="theme-color"]',
-  )) {
-    const own: Scheme = meta.media.includes("dark") ? "dark" : "light";
-    meta.content = GROUND[pinned ?? own];
+  // Browser chrome only understands media queries. To pin it, give both tags
+  // the colour that one of them was served with.
+  const metas = [
+    ...document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]'),
+  ];
+  for (const meta of metas) meta.dataset.own ??= meta.content;
+  const wanted = metas.find((meta) => pinned && meta.media.includes(pinned));
+  for (const meta of metas) {
+    meta.content = (wanted ?? meta).dataset.own ?? meta.content;
   }
 }
 

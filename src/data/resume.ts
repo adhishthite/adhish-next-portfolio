@@ -8,10 +8,11 @@ export const DATA = {
   url: "https://www.adhishthite.com",
   location: "Mumbai, India",
   description:
-    "Adhish Thite is a Sr. Forward Deployed Engineer (AI) at Google. He builds AI systems with Google's enterprise customers: architecture, scalability, security, governance, evals and harness engineering.",
-  headline: "I build AI systems with Google\u2019s enterprise customers.",
+    "Adhish Thite takes AI systems from demo to production. He is a Sr. Forward Deployed Engineer (AI) at Google, led AI engineering at Elastic, and builds his own tools, including Tok, ocloc and MenuStat.",
+  // The no-break space keeps "I take" on one line
+  headline: "I\u00a0take AI systems from demo to production.",
   summary:
-    "I take AI from a working demo to production, then help scale, secure, govern and evaluate it. Before Google I led AI engineering at Elastic and spent four years on fraud and identity models at Synapse.",
+    "I led AI engineering at Elastic and spent four years on fraud and identity models at Synapse. I also build my own tools, including Tok, ocloc and MenuStat.",
   avatarUrl: "/portrait.jpg",
   /**
    * Areas of expertise, listed on the home page and in the structured data.
@@ -142,12 +143,12 @@ export const DATA = {
   areas: [
     {
       name: "Architecture",
-      proof: "Getting agents through Cloud Run and IAP",
+      proof: "Agent access behind Cloud Run and IAP",
       href: "/blog/proof-sdk-iap-auth/",
     },
     {
       name: "Scalability",
-      proof: "ElasticGPT, past 80,000 conversations",
+      proof: "80,000 ElasticGPT conversations",
       href: "/blog/featured-at-elastic/",
     },
     {
@@ -162,7 +163,7 @@ export const DATA = {
     },
     {
       name: "Evals",
-      proof: "Laya and Jev, with and without web grounding",
+      proof: "Benchmarking Laya against Jev",
       href: "https://adhishthite.medium.com/laya-vs-jev-benchmarking-system-1-decision-models-with-and-without-web-grounding-c63da5fcc12b",
     },
     {
@@ -184,7 +185,8 @@ export const DATA = {
       start: "Jan 2027",
       end: "Present",
       points: [
-        "Build AI systems with Google's enterprise customers: architecture, scalability, security, governance, evals and harness engineering.",
+        "Taking AI systems from demo to production.",
+        "Working on architecture, scalability, security, governance, evals and harness engineering.",
       ],
     },
     {
@@ -209,7 +211,11 @@ export const DATA = {
       logoUrl: "/openai.svg",
       start: "Apr 2026",
       end: "Present",
-      points: ["One of a small group of power users and community builders who support Codex adoption.", "Test pre-release models and Codex changes, then send feedback straight to OpenAI's internal teams.", "Run new releases on real engineering work and write about how I use them."],
+      points: [
+        "One of a small group of power users and community builders who support Codex adoption.",
+        "Test pre-release models and Codex changes, then send feedback straight to OpenAI's internal teams.",
+        "Run new releases on real engineering work and write about how I use them.",
+      ],
     },
     {
       company: "Elastic Co.",
@@ -220,7 +226,11 @@ export const DATA = {
       logoUrl: "/elastic.svg",
       start: "Feb 2024",
       end: "May 2026",
-      points: ["Helped lead ElasticGPT, Elastic's internal AI tool, which had passed 80,000 conversations by June 2025.", "Led the design and deployment of generative AI systems, and guided the teams building them into customer-facing software.", "Helped shape product strategy and the wider technical roadmap."],
+      points: [
+        "Helped lead ElasticGPT, Elastic's internal AI tool, which had passed 80,000 conversations by June 2025.",
+        "Led the design and deployment of generative AI systems, and guided the teams building them into customer-facing software.",
+        "Helped shape product strategy and the wider technical roadmap.",
+      ],
     },
     {
       company: "Synapse Financial Technologies Inc.",
@@ -231,7 +241,10 @@ export const DATA = {
       logoUrl: "/synapse.jpeg",
       start: "Nov 2019",
       end: "Feb 2024",
-      points: ["Started on deep learning models for risk management and automated ID verification, then led customer-facing ML features across the full stack.", "Designed, deployed and tuned the pipelines that score sign-up risk and fraud, and mentored the engineers working on them.", ],
+      points: [
+        "Started on deep learning models for risk management and automated ID verification, then led customer-facing ML features across the full stack.",
+        "Designed, deployed and tuned the pipelines that score sign-up risk and fraud, and mentored the engineers working on them.",
+      ],
     },
     {
       company: "Gemini Data Inc.",
@@ -242,7 +255,10 @@ export const DATA = {
       logoUrl: "/geminidata.jpeg",
       start: "May 2019",
       end: "Nov 2019",
-      points: ["Built data pipelines in Python and Apache Calcite across separate enterprise data stores.", "Improved performance and real-time log analytics."],
+      points: [
+        "Built data pipelines in Python and Apache Calcite across separate enterprise data stores.",
+        "Improved performance and real-time log analytics.",
+      ],
     },
     {
       company: "Welch Labs",
@@ -253,7 +269,10 @@ export const DATA = {
       logoUrl: "/welch-labs.jpeg",
       start: "Sep 2018",
       end: "April 2019",
-      points: ["Combined convolutional SVMs and CNNs in ensemble models to remove false positives in windshield defect detection, working with Microsoft.", "Worked on faster inference and reliability so the models could run in quality assurance."],
+      points: [
+        "Combined convolutional SVMs and CNNs in ensemble models to remove false positives in windshield defect detection, working with Microsoft.",
+        "Worked on faster inference and reliability so the models could run in quality assurance.",
+      ],
     },
     {
       company: "Zuora, Inc.",
@@ -264,7 +283,10 @@ export const DATA = {
       logoUrl: "/zuora.jpeg",
       start: "June 2018",
       end: "Aug 2018",
-      points: ["Matched support tickets to internal knowledge bases with topic models and deep learning.", "Improved access validation so tickets could be resolved faster."],
+      points: [
+        "Matched support tickets to internal knowledge bases with topic models and deep learning.",
+        "Improved access validation so tickets could be resolved faster.",
+      ],
     },
     {
       company: "UNC Charlotte",
@@ -275,7 +297,10 @@ export const DATA = {
       logoUrl: "/uncc.png",
       start: "Feb 2018",
       end: "June 2018",
-      points: ["Analyzed student data with Tableau and statistical methods to predict outcomes and improve engagement.", "Automated the data extraction, which cut analysis time."],
+      points: [
+        "Analyzed student data with Tableau and statistical methods to predict outcomes and improve engagement.",
+        "Automated the data extraction, which cut analysis time.",
+      ],
     },
     {
       company: "Accenture Services Pvt Ltd",
@@ -286,7 +311,10 @@ export const DATA = {
       logoUrl: "/accenture.svg",
       start: "April 2015",
       end: "July 2017",
-      points: ["Delivered eCommerce platforms with Salesforce customization and Java.", "Led teams on test automation, agile delivery and an overhaul of sales and service processes."],
+      points: [
+        "Delivered eCommerce platforms with Salesforce customization and Java.",
+        "Led teams on test automation, agile delivery and an overhaul of sales and service processes.",
+      ],
     },
     {
       company: "Tata Research Development and Design Center",
@@ -296,7 +324,9 @@ export const DATA = {
       title: "Software Engineer",
       start: "July 2013",
       end: "April 2014",
-      points: ["Designed and built a web portal for tracking internal parcels."],
+      points: [
+        "Designed and built a web portal for tracking internal parcels.",
+      ],
     },
   ],
   education: [
@@ -587,7 +617,9 @@ export const PROJECTS: readonly Project[] = [
       src: "/blog/glucowise/landing-page.png",
       alt: "GlucoWise landing page with a glucose reading and a weekly summary",
     },
-    links: [{ label: "GlucoWise website", href: "https://glucowise.vercel.app" }],
+    links: [
+      { label: "GlucoWise website", href: "https://glucowise.vercel.app" },
+    ],
   },
 ];
 

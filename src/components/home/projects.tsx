@@ -45,7 +45,11 @@ function Words({ project }: { project: Project }) {
 
 export function Projects() {
   return (
-    <section id="projects" className="projects wrap" aria-labelledby="projects-title">
+    <section
+      id="projects"
+      className="projects wrap"
+      aria-labelledby="projects-title"
+    >
       <h2 id="projects-title" className="display section-title">
         Projects
       </h2>
@@ -68,10 +72,7 @@ export function Projects() {
         {PROJECTS.slice(LEADS).map((project) => (
           <article key={project.slug}>
             {project.image ? (
-              <Shot
-                project={project}
-                sizes="(min-width: 48rem) 40rem, 100vw"
-              />
+              <Shot project={project} sizes="(min-width: 48rem) 40rem, 100vw" />
             ) : (
               <pre className="shot snippet">
                 <code>{`const cacheId = await jina.read(ctx, {

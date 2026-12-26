@@ -1,0 +1,121 @@
+@layer page {
+  .writing,
+  .education {
+    padding-block: clamp(4rem, 11svh, 7.5rem);
+  }
+
+  .education {
+    padding-top: 0;
+  }
+
+  .writing .section-title,
+  .education .section-title {
+    margin-bottom: 2rem;
+  }
+
+  .writing .button {
+    margin-top: 2.75rem;
+  }
+
+  .schools {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .schools li {
+    --logo: clamp(3.5rem, 7vw, 6rem);
+    display: flex;
+    align-items: start;
+    gap: 1.5rem;
+  }
+
+  .schools h3 {
+    margin-bottom: 0.5rem;
+    font-size: clamp(1.75rem, 1.4rem + 1.3vw, 2.5rem);
+    line-height: 1.04;
+  }
+
+  .years {
+    color: var(--quiet);
+  }
+
+  .education details {
+    margin-top: 2.25rem;
+    interpolate-size: allow-keywords;
+  }
+
+  .education summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    color: var(--action);
+    font-weight: 500;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .education summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .education summary svg {
+    transition: rotate 160ms var(--ease-out);
+  }
+
+  .education details[open] summary svg {
+    rotate: 90deg;
+  }
+
+  .certificates {
+    display: grid;
+    gap: 1.1rem 3rem;
+    padding-top: 1rem;
+  }
+
+  .certificates li {
+    line-height: 1.35;
+    text-wrap: pretty;
+  }
+
+  .certificates span {
+    display: block;
+    color: var(--quiet);
+    font-size: 1rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .education details::details-content {
+      height: 0;
+      overflow: clip;
+      transition:
+        height 220ms var(--ease-out),
+        content-visibility 220ms allow-discrete;
+    }
+
+    .education details[open]::details-content {
+      height: auto;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .certificates {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (min-width: 68.75rem) {
+    .writing,
+    .education {
+      display: grid;
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      column-gap: clamp(2rem, 5vw, 5rem);
+      align-items: start;
+    }
+
+    .writing .section-title {
+      position: sticky;
+      top: 2rem;
+    }
+  }
+}

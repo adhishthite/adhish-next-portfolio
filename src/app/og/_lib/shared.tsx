@@ -1,88 +1,140 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { DATA } from "@/data/resume";
+import { CURRENT_ROLE, DATA } from "@/data/resume";
+import { BLEED, HEIGHT, LENGTH, makeRuns, routePaths } from "@/lib/runs";
+import { token } from "@/lib/tokens";
 
-/** Shared pieces for the generated Open Graph cards (1200×630). */
+/** Shared pieces for the generated share cards (1200x630), in the light theme. */
 
 export const OG_SIZE = { width: 1200, height: 630 } as const;
 
-export const OG_COLORS = {
-  paper: "#fbfaf8",
-  ink: "#181715",
-  muted: "#6b6964",
-  rule: "#e3e0da",
-  accent: "#c8381c",
-} as const;
+export const INK = token("ink").light;
+const QUIET = token("quiet").light;
+const GROUND = token("ground").light;
+const ROUTES = [1, 2, 3].map((n) => token(`route-${n}`).light);
 
-export const DOMAIN = new URL(DATA.url).hostname.replace(/^www\./, "");
+const asset = (file: string) =>
+  readFile(path.join(process.cwd(), "src/assets/fonts", file));
 
-const FONT_DIR = path.join(process.cwd(), "src/assets/fonts");
-
-type OgFont = {
-  name: string;
-  data: Buffer;
-  weight: 400 | 500;
-  style: "normal" | "italic";
-};
-
-async function font(
-  file: string,
-  name: string,
-  weight: 400 | 500,
-  style: "normal" | "italic" = "normal",
-): Promise<OgFont> {
-  return {
-    name,
-    data: await readFile(path.join(FONT_DIR, file)),
-    weight,
-    style,
-  };
-}
-
-export function loadOgFonts(): Promise<OgFont[]> {
-  return Promise.all([
-    font("InstrumentSerif-Regular.woff", "Instrument Serif", 400),
-    font("InstrumentSerif-Italic.woff", "Instrument Serif", 400, "italic"),
-    font("Geist-Regular.woff", "Geist", 400),
-    font("Geist-Medium.woff", "Geist", 500),
-    font("GeistMono-Regular.woff", "Geist Mono", 400),
+export async function loadOgFonts() {
+  const [display, body] = await Promise.all([
+    asset("AnekLatin-Condensed-SemiBold.woff"),
+    asset("AnekLatin-Regular.woff"),
   ]);
+  return [
+    { name: "Anek Condensed", data: display, weight: 600 as const },
+    { name: "Anek", data: body, weight: 400 as const },
+  ];
 }
 
-/** Small vermilion dot, the same mark the site header uses. */
-export function AccentDot({ size = 14 }: { size?: number }) {
+/** Height of the line on the card, in pixels. */
+const MIDDLE = 408;
+
+/** The hero drawing, from `start` to the right edge. Each post has its own seed. */
+function Drawing({ seed, start }: { seed: number; start: number }) {
+  const scale = (OG_SIZE.width - start) / (LENGTH + BLEED);
+  const high = HEIGHT * scale;
+  const left = start / scale;
   return (
-    <div
-      style={{
-        width: size,
-        height: size,
-        borderRadius: size,
-        backgroundColor: OG_COLORS.accent,
-      }}
-    />
+    <svg
+      style={{ position: "absolute", top: MIDDLE - high / 2, left: 0 }}
+      width={OG_SIZE.width}
+      height={high}
+      viewBox={`${-left} ${-HEIGHT / 2} ${OG_SIZE.width / scale} ${HEIGHT}`}
+    >
+      {routePaths(makeRuns(66, seed)).map((d, route) => (
+        <path
+          key={ROUTES[route]}
+          d={d}
+          fill="none"
+          stroke={ROUTES[route]}
+          strokeWidth={1.4 / scale}
+        />
+      ))}
+      <path
+        d={`M${-left} 0H${LENGTH + BLEED}`}
+        stroke={INK}
+        strokeWidth={5 / scale}
+      />
+    </svg>
   );
 }
 
-/** Mono, uppercase, tracked label. */
-export function MonoLabel({
-  children,
-  color = OG_COLORS.muted,
+/** The largest size, in pixels, that keeps a title on two lines. */
+const titleSize = (title: string) =>
+  Math.min(112, Math.floor(5700 / title.length));
+
+export function Card({
+  title,
+  detail,
+  seed,
+  portrait,
 }: {
-  children: React.ReactNode;
-  color?: string;
+  title: string;
+  detail: string;
+  seed: number;
+  /** Data URL. Stands at the start of the line. */
+  portrait?: string;
 }) {
   return (
     <div
       style={{
+        width: "100%",
+        height: "100%",
         display: "flex",
-        fontFamily: "Geist Mono",
-        fontSize: 22,
-        letterSpacing: "0.12em",
-        textTransform: "uppercase",
-        color,
+        flexDirection: "column",
+        justifyContent: "space-between",
+        padding: "52px 64px",
+        backgroundColor: GROUND,
+        color: INK,
+        fontFamily: "Anek",
       }}
     >
-      {children}
+      <div
+        style={{
+          display: "block",
+          fontFamily: "Anek Condensed",
+          fontWeight: 600,
+          fontSize: titleSize(title),
+          lineHeight: 0.96,
+          letterSpacing: "-0.018em",
+          lineClamp: 3,
+        }}
+      >
+        {title}
+      </div>
+      <Drawing seed={seed} start={portrait ? 240 : 100} />
+      {portrait && (
+        // biome-ignore lint/performance/noImgElement: ImageResponse renders plain img
+        <img
+          src={portrait}
+          alt=""
+          width={190}
+          height={190}
+          style={{
+            position: "absolute",
+            top: MIDDLE - 95,
+            left: 64,
+            width: 190,
+            height: 190,
+            borderRadius: 95,
+            objectFit: "cover",
+          }}
+        />
+      )}
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          fontSize: 27,
+          lineHeight: 1,
+        }}
+      >
+        <div style={{ display: "flex" }}>
+          {`${DATA.name}, ${CURRENT_ROLE.title} at ${CURRENT_ROLE.company}`}
+        </div>
+        <div style={{ display: "flex", color: QUIET }}>{detail}</div>
+      </div>
     </div>
   );
 }

@@ -4,12 +4,12 @@
  * A run is a chain of cubic curves. The still SVG writes them out as path
  * data and the live canvas samples the same curves, so the two always match.
  *
- * Units: the drawing is 1200 long and 300 high. x is measured from the
+ * Units: the drawing is 1200 long and 480 high. x is measured from the
  * portrait and y from the middle line. It starts as one line (the demo), then
  * passes six parts of equal width.
  */
 export const LENGTH = 1200;
-export const HEIGHT = 300;
+export const HEIGHT = 480;
 export const DEMO = 90;
 export const PART = (LENGTH - DEMO) / 6;
 /** Lines carry on past the last part, so wide screens stay full. */
@@ -18,7 +18,7 @@ export const BLEED = 700;
 export const ROUTES = 3;
 
 /** Requests in the hero. The still and the live canvas draw the same ones. */
-export const RUNS = 72;
+export const RUNS = 96;
 
 type Point = [x: number, y: number];
 type Cubic = [Point, Point, Point, Point];
@@ -38,10 +38,14 @@ const LOOPS = 6;
 
 /** Where things stand, in drawing units. The marks and the runs share these. */
 export const PLAN = {
-  nodes: { x: from(0) + 128, y: 84, size: 30 },
-  wall: { x: from(2) + 96, gap: 24, edge: 140 },
-  rows: { count: 12, spread: 126, checks: [86, 122, 158].map((x) => from(3) + x) },
-  gate: { x: from(4) + 122, gap: 20, edge: 96 },
+  nodes: { x: from(0) + 124, y: 142, size: 44 },
+  wall: { x: from(2) + 96, gap: 28, edge: 226 },
+  rows: {
+    count: 15,
+    spread: 216,
+    checks: [86, 122, 158].map((x) => from(3) + x),
+  },
+  gate: { x: from(4) + 122, gap: 24, edge: 150 },
 } as const;
 
 function mulberry32(seed: number) {
@@ -125,11 +129,11 @@ export function makeRuns(count: number, seed: number): Run[] {
 
     // Architecture: three routes
     pen.glide(DEMO * 0.8, 0);
-    pen.glide(PLAN.nodes.x - 34, (route - 1) * PLAN.nodes.y + within * 7);
-    pen.glide(from(1) + 6, (route - 1) * PLAN.nodes.y + within * 9);
+    pen.glide(PLAN.nodes.x - 40, (route - 1) * PLAN.nodes.y + within * 12);
+    pen.glide(from(1) + 6, (route - 1) * PLAN.nodes.y + within * 15);
 
     // Scalability: the same routes carry many more
-    const lane = (rank - 0.5) * 2 * 136;
+    const lane = (rank - 0.5) * 2 * 224;
     pen.glide(from(1) + 84, lane);
     pen.glide(from(2) + 14, lane);
 
@@ -139,7 +143,7 @@ export function makeRuns(count: number, seed: number): Run[] {
       pen.glide(wall.x - 5, lane * 0.94 + jitter * 3);
       return { route, curves: pen.curves, stopped: true };
     }
-    pen.glide(wall.x, within * 8 + (route - 1) * 8, 0.55);
+    pen.glide(wall.x, within * 9 + (route - 1) * 10, 0.55);
 
     // Governance: rows, marked at each checkpoint
     const row = (order[i] % (rows.count / ROUTES)) * ROUTES + route;
@@ -152,14 +156,18 @@ export function makeRuns(count: number, seed: number): Run[] {
     const side = Math.sign(level) || (jitter < 0 ? -1 : 1);
     const pass = jitter * 12;
     if (random() < 0.3 && Math.abs(level) > 20) {
-      const hit = side * (gate.gap + 14 + random() * 44);
-      const reach = side * (gate.edge + 14 + random() * 26);
+      const hit = side * (gate.gap + 14 + random() * 72);
+      const reach = side * (gate.edge + 18 + random() * 40);
       const back = gate.x - 66 - random() * 26;
       pen.glide(gate.x - 8, hit);
       const top = (gate.x + back) / 2;
       pen.curve([gate.x + 14, hit], [gate.x + 10, reach], [top, reach]);
-      pen.curve([back - 24, reach], [back - 26, side * 26], [back + 12, side * 14]);
-      pen.curve([back + 34, side * 6], [gate.x - 30, pass], [gate.x, pass]);
+      pen.curve(
+        [back - 24, reach],
+        [back - 26, side * 40],
+        [back + 12, side * 18],
+      );
+      pen.curve([back + 34, side * 7], [gate.x - 30, pass], [gate.x, pass]);
     } else {
       pen.glide(gate.x, pass, 0.6);
     }
@@ -168,10 +176,10 @@ export function makeRuns(count: number, seed: number): Run[] {
     pen.glide(from(5) + 34, 0);
     const up = order[i] % 2 ? 1 : -1;
     const ring = ((order[i] >> 1) % (LOOPS / ROUTES)) * ROUTES + route + 1;
-    pen.coil(up * ((66 * ring) / LOOPS + jitter * 0.8), 2, 74);
+    pen.coil(up * ((94 * ring) / LOOPS + jitter * 0.9), 2, 74);
 
     // Out
-    const out = (random() * 2 - 1) * 120;
+    const out = (random() * 2 - 1) * 200;
     pen.glide(LENGTH + 130, out, 0.5);
     pen.glide(LENGTH + BLEED, out * 1.1);
     return { route, curves: pen.curves, stopped: false };
@@ -182,7 +190,10 @@ export function makeRuns(count: number, seed: number): Run[] {
 export const stops = (runs: Run[]) =>
   runs
     .filter((run) => run.stopped)
-    .map((run) => ({ route: run.route, at: run.curves[run.curves.length - 1][3] }));
+    .map((run) => ({
+      route: run.route,
+      at: run.curves[run.curves.length - 1][3],
+    }));
 
 const round = (n: number) => Math.round(n * 10) / 10;
 

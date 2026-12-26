@@ -15,8 +15,8 @@ import { Mermaid } from "./mermaid";
  * server; only Mermaid and the copy button ship JS to the client.
  */
 
-/** Width of the article column in px. Keep in sync with --article-measure in article.css. */
-const ARTICLE_WIDTH = 600;
+/** Width of the article column in px. Keep in sync with --measure in article.css. */
+const ARTICLE_WIDTH = 656;
 /** Tall screenshots are narrowed so they never render taller than this. */
 const MAX_IMAGE_HEIGHT = 640;
 
