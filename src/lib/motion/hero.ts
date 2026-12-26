@@ -121,9 +121,6 @@ export function mountHero({
     buttons.forEach((button, i) => {
       button.setAttribute("aria-pressed", String(Boolean(mask & (1 << i))));
     });
-    status.textContent = mask
-      ? effects.filter((_, i) => mask & (1 << i)).join(" ")
-      : "Requests follow one path.";
     play.hidden = !field || !allowed();
     play.toggleAttribute("data-playing", auto && !paused);
     play.toggleAttribute("data-paused", auto && paused);
@@ -266,6 +263,9 @@ export function mountHero({
         paused = false;
         status.setAttribute("aria-live", "polite");
         mask ^= 1 << i;
+        // Only what changed, not every area that is on
+        status.textContent =
+          mask & (1 << i) ? effects[i] : `${button.textContent} off.`;
         if (!field || !allowed()) {
           still();
           return;
