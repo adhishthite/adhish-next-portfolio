@@ -15,7 +15,7 @@ export const DATA = {
    */
   expertise: [
     {
-      title: "Enterprise AI Architecture",
+      title: "AI Architecture",
       items: [
         "AI solution architecture",
         "Reference architectures",
@@ -148,7 +148,7 @@ export const DATA = {
       start: "Jun 2026",
       end: "Dec 2026",
       points: [
-        "Designed and delivered AI systems on Google Cloud with enterprise teams, built on Gemini and Google's latest models.",
+        "Designed and delivered AI systems on Google Cloud, built on Gemini and Google's latest models.",
       ],
     },
     {
