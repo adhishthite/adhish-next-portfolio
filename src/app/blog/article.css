@@ -77,6 +77,12 @@
   line-height: 1.4;
 }
 
+/* The name takes the room beside the portrait, so it never drops under it */
+.byline p:first-of-type {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
 .avatar {
   flex: none;
   border-radius: 50%;
@@ -97,7 +103,6 @@
 .post-date {
   display: flex;
   gap: 1rem;
-  margin-left: auto;
   color: var(--slate);
   font-variant-numeric: tabular-nums;
 }
@@ -904,6 +909,9 @@
 
   .post-date {
     width: 100%;
-    margin-left: 0;
+  }
+
+  .post-summary {
+    font-size: 1.125rem;
   }
 }

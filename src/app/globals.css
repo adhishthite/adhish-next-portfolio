@@ -246,6 +246,10 @@
     font-weight: 580;
   }
 
+  .site-footer-row .control {
+    min-width: 1.5rem;
+  }
+
   @media (max-width: 70rem) {
     .site-nav {
       gap: 1.5rem;
@@ -263,7 +267,7 @@
       font-size: 0.9375rem;
     }
 
-    .site-social {
+    .site-tools .site-social {
       display: none;
     }
 
@@ -291,7 +295,7 @@
 
   /* The theme toggle needs JavaScript; the system theme applies without it */
   @media (scripting: none) {
-    .theme-toggle {
+    .site-tools .theme-toggle {
       display: none;
     }
   }
