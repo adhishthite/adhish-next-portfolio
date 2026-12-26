@@ -498,26 +498,41 @@ export const DATA = {
   ] as const,
   projects: [
     {
-      title: "MenuStat",
+      title: "Tok",
       year: "2026",
       description:
-        "A tiny native menu-bar monitor for macOS. I wanted one that was free, light, and did exactly what I needed, so I built it with Codex.",
-      tags: ["Swift", "SwiftUI", "macOS"],
-      image: "/blog/menustat/menustat-panel.png",
+        "Hold a key, speak, and the text appears where your cursor is. A Mac app that uses Gemini with your own API key, in English, Hindi, Marathi, and more.",
+      tags: ["macOS", "Gemini"],
+      image: "/projects/tok.webp",
       links: [
-        { label: "Website", href: "https://menustat.adhishthite.vercel.app/" },
+        { label: "Website", href: "https://tok.adhishthite.vercel.app/" },
+        { label: "Source", href: "https://github.com/adhishthite/tok" },
       ],
     },
     {
       title: "ocloc",
-      year: "2025",
+      year: "2025–2026",
       description:
-        "A lines-of-code counter and my first Rust project. It runs about 23x faster than cloc and ships on Homebrew and crates.io.",
+        "Counts lines of code, Git churn, and LLM tokens in 196 languages. It was the fastest in my December 2026 benchmarks, ahead of scc and tokei in all 35 runs. The Linux kernel takes 236 ms.",
       tags: ["Rust", "CLI"],
-      image: "",
+      image: "/projects/ocloc-benchmarks.webp",
+      darkImage: "/projects/ocloc-benchmarks-dark.webp",
       links: [
         { label: "GitHub", href: "https://github.com/adhishthite/ocloc" },
         { label: "crates.io", href: "https://crates.io/crates/ocloc" },
+        { label: "Read the post", href: "/blog/ocloc/" },
+      ],
+    },
+    {
+      title: "MenuStat",
+      year: "2026",
+      description:
+        "One live number in your Mac's menu bar: CPU, memory, GPU, memory pressure, or fan speed. Click it to see the other four and the apps using the most.",
+      tags: ["Swift", "SwiftUI", "macOS"],
+      image: "/projects/menustat-panel.webp",
+      links: [
+        { label: "Website", href: "https://menustat.adhishthite.vercel.app/" },
+        { label: "Read the post", href: "/blog/menustat/" },
       ],
     },
     {
@@ -547,15 +562,6 @@ export const DATA = {
       ],
     },
     {
-      title: "GlucoWise",
-      year: "2025",
-      description:
-        "A full-stack tracker for glucose, weight, meals, and workouts. A blood report scared me into building it when existing apps fell short.",
-      tags: ["Convex", "Next.js"],
-      image: "/blog/glucowise/landing-page.png",
-      links: [{ label: "Website", href: "https://glucowise.vercel.app" }],
-    },
-    {
       title: "Dyson MCP Server",
       year: "2025",
       description:
@@ -568,6 +574,15 @@ export const DATA = {
           href: "https://github.com/adhishthite/dyson-control",
         },
       ],
+    },
+    {
+      title: "GlucoWise",
+      year: "2025",
+      description:
+        "A full-stack tracker for glucose, weight, meals, and workouts. A blood report scared me into building it when existing apps fell short.",
+      tags: ["Convex", "Next.js"],
+      image: "/blog/glucowise/landing-page.png",
+      links: [{ label: "Website", href: "https://glucowise.vercel.app" }],
     },
   ],
 } as const;
