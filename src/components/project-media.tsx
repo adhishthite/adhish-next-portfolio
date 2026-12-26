@@ -13,25 +13,14 @@ export function ProjectMedia({
   sizes: string;
   className?: string;
   /** How the picture moves on scroll; see src/lib/motion/project-media.ts */
-  motion: "settle" | "rise";
+  motion?: "rise";
 }) {
   const { image } = project;
   if (!image) return null;
   return (
-    // "settle" scales the frame with its picture, so no gap opens inside it
-    <span
-      className={cn("media-frame", className)}
-      data-media-frame
-      data-motion={motion === "settle" ? motion : undefined}
-    >
+    <span className={cn("media-frame", className)} data-media-frame>
       <span className="media-layer">
-        <Image
-          src={image}
-          alt=""
-          fill
-          sizes={sizes}
-          data-motion={motion === "rise" ? motion : undefined}
-        />
+        <Image src={image} alt="" fill sizes={sizes} data-motion={motion} />
       </span>
     </span>
   );

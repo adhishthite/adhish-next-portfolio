@@ -1,8 +1,7 @@
 /**
- * Project pictures move a little inside their frames as they scroll into
- * view. At rest each one sits exactly in its frame:
+ * Two of the project pictures move a little inside their frames as they scroll
+ * into view (the screenshot holds still, so it is always whole):
  *
- * - `settle`: the screenshot and its frame grow to size together
  * - `chart`: the benchmark card rises and its bars run
  * - `rise`: the app panel slides up
  */
@@ -10,16 +9,14 @@ import { clamp } from "./device";
 import type { Track } from "./scroll";
 
 export function mediaTrack({
-  settle,
   chart,
   rise,
 }: {
-  settle: HTMLElement[];
   chart: HTMLElement | null;
   rise: HTMLElement[];
 }): Track {
   const bars = [...(chart?.querySelectorAll<HTMLElement>("[data-bar]") ?? [])];
-  const items = [...settle, ...(chart ? [chart] : []), ...rise];
+  const items = [...(chart ? [chart] : []), ...rise];
   let frames: [top: number, height: number][] = [];
 
   function destroy() {
@@ -29,8 +26,6 @@ export function mediaTrack({
   return {
     measure() {
       frames = items.map((element) => {
-        // A settling frame scales itself, so read it unscaled
-        element.style.transform = "";
         const frame = element.closest("[data-media-frame]") ?? element;
         const box = frame.getBoundingClientRect();
         return [box.top + scrollY, box.height];
@@ -55,8 +50,6 @@ export function mediaTrack({
           const shown = (viewport + y - top) / Math.min(height, viewport);
           const run = clamp((shown - 0.2) / 0.65);
           for (const bar of bars) bar.style.transform = `scaleX(${run})`;
-        } else if (settle.includes(element)) {
-          element.style.transform = `scale(${1 - 0.065 * left * depth})`;
         } else {
           element.style.transform = `translateY(${21 * left * depth}%)`;
         }

@@ -56,7 +56,6 @@ export function HomeMotion({ effects }: { effects: readonly string[] }) {
       hero,
       tracks: [
         mediaTrack({
-          settle: all<HTMLElement>('[data-motion="settle"]'),
           chart: document.querySelector<HTMLElement>('[data-motion="chart"]'),
           rise: all<HTMLElement>('[data-motion="rise"]'),
         }),

@@ -116,7 +116,6 @@ export function Projects() {
             ) : (
               <ProjectMedia
                 project={project}
-                motion="settle"
                 sizes="(min-width: 850px) min(41vw, 600px), 88vw"
               />
             )}
