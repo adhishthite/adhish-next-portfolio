@@ -516,6 +516,8 @@
   /* ------------------------------------------------------------- mermaid */
 
   .article .mermaid-frame {
+    /* It grows when it loads. Scroll anchoring must hold the text after it */
+    overflow-anchor: none;
     position: relative;
     margin: 2em 0;
     padding: 1.25rem;
