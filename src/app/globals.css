@@ -71,7 +71,8 @@
 
   html {
     -webkit-text-size-adjust: 100%;
-    scroll-padding-top: 2rem;
+    --scroll-padding: 2rem;
+    scroll-padding-top: var(--scroll-padding);
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -292,16 +293,21 @@
   }
 
   @media (max-width: 40rem) {
-    .site-header .wide {
-      display: none;
-    }
-
     .site-header li a {
-      padding-inline: 0.55rem;
+      padding-inline: 0.45rem;
+      font-size: 1rem;
     }
 
     .site-header .icon-button {
       margin-right: -0.7rem;
+    }
+  }
+
+  /* The first name is enough beside three links */
+  @media (max-width: 27rem) {
+    .site-header .surname {
+      position: absolute;
+      clip-path: inset(50%);
     }
   }
 
@@ -329,7 +335,14 @@
     font-size: 1.25rem;
   }
 
+  /* Wide enough to hit, even the one that is a single letter */
+  .contact .links {
+    column-gap: 2rem;
+  }
+
   .contact .links a {
+    margin-inline: -0.95rem;
+    padding-inline: 0.95rem;
     color: inherit;
   }
 

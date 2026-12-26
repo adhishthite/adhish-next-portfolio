@@ -98,6 +98,8 @@
       --logo: 6rem;
       --travel: calc(var(--track) - 100vw);
       height: calc(100svh + var(--travel) / var(--ratio));
+      /* /#work lands where the section pins, not under the page's padding */
+      scroll-margin-top: calc(-1 * var(--scroll-padding));
       view-timeline: --work block;
       /* Otherwise it is inset by the page's scroll padding */
       view-timeline-inset: 0px;

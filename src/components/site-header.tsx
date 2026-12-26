@@ -9,9 +9,6 @@ interface NavItem {
   label: string;
 }
 
-/** Phones show the brand, Projects, Writing and the theme switch in one row. */
-const PHONE = new Set(["Projects", "Writing"]);
-
 export function SiteHeader({
   name,
   items,
@@ -20,18 +17,17 @@ export function SiteHeader({
   items: readonly NavItem[];
 }) {
   const pathname = usePathname();
+  const [first, ...rest] = name.split(" ");
   return (
     <header className="site-header">
       <Link href="/" className="brand">
-        {name}
+        {first}
+        <span className="surname">&nbsp;{rest.join(" ")}</span>
       </Link>
       <nav aria-label="Main">
         <ul>
           {items.map((item) => (
-            <li
-              key={item.href}
-              className={PHONE.has(item.label) ? undefined : "wide"}
-            >
+            <li key={item.href}>
               <Link
                 href={item.href}
                 aria-current={
