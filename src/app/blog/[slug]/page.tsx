@@ -24,7 +24,7 @@ import { createMdxComponents } from "@/components/mdx-components";
 import { getAdjacentPosts, getBlogPosts, getPost } from "@/data/blog";
 import { CURRENT_ROLE, DATA } from "@/data/resume";
 import { accessibleGithubLight } from "@/lib/code-theme";
-import { postOgImage } from "@/lib/og";
+import { postShareImage } from "@/lib/og";
 import { getLocalImageSize, rehypeImageSize } from "@/lib/rehype-image-size";
 import { remarkMermaid } from "@/lib/remark-mermaid";
 import { formatDate } from "@/lib/utils";
@@ -99,11 +99,9 @@ export async function generateMetadata({
   const post = await getPost(slug);
   if (!post) return { title: "Not found" };
 
-  const { title, publishedAt, summary, image } = post.metadata;
+  const { title, publishedAt, summary, ogImage } = post.metadata;
   const url = `/blog/${slug}/`;
-  const ogImage = image
-    ? { url: image, ...getLocalImageSize(image), alt: title }
-    : { url: postOgImage(slug), width: 1200, height: 630, alt: title };
+  const shareImage = { ...postShareImage(slug, ogImage), alt: title };
 
   return {
     title,
@@ -116,14 +114,14 @@ export async function generateMetadata({
       url,
       publishedTime: publishedAt,
       authors: [DATA.url],
-      images: [ogImage],
+      images: [shareImage],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description: summary,
       creator: "@xadhish",
-      images: [ogImage.url],
+      images: [shareImage.url],
     },
   };
 }
@@ -160,7 +158,7 @@ export default async function BlogPostPage({ params }: { params: Params }) {
   if (!post) notFound();
 
   const { newer, older } = await getAdjacentPosts(slug);
-  const { title, publishedAt, summary, image } = post.metadata;
+  const { title, publishedAt, summary, image, ogImage } = post.metadata;
   // Skip the hero when the post body already shows the same image.
   const showHero = Boolean(image) && !post.content.includes(image as string);
   const hasToc = post.headings.length >= 2;
@@ -172,7 +170,7 @@ export default async function BlogPostPage({ params }: { params: Params }) {
     datePublished: publishedAt,
     dateModified: publishedAt,
     description: summary,
-    image: `${DATA.url}${image ?? postOgImage(slug)}`,
+    image: new URL(postShareImage(slug, ogImage).url, DATA.url).toString(),
     url: `${DATA.url}/blog/${slug}/`,
     mainEntityOfPage: `${DATA.url}/blog/${slug}/`,
     author: { "@type": "Person", name: DATA.name, url: DATA.url },

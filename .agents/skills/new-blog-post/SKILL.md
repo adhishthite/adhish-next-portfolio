@@ -16,7 +16,7 @@ description: >-
 
 - Posts are MDX files at `content/<slug>.mdx`. The **slug is the filename** (no `.mdx`), and it's also the URL path.
 - Images live in `public/blog/<slug>/` and are referenced as `/blog/<slug>/<file>`.
-- **OG image:** 1200×630px (1.91:1). Set it in frontmatter `image`; if omitted, a branded card with the post title is generated automatically (`/og/blog/<slug>.png`).
+- **Share card:** 1200×630px (1.91:1), under 300 KB, set in frontmatter `ogImage`. If omitted, a branded card with the post title is generated automatically (`/og/blog/<slug>.png`). `image` is page artwork only.
 
 ## Frontmatter
 
@@ -25,7 +25,8 @@ description: >-
 title: "Post Title"            # required
 publishedAt: "YYYY-MM-DD"      # required (real/intended publish date)
 summary: "Brief description"   # required — also the OG/social description
-image: "/blog/<slug>/og.png"   # optional OG image (1200×630)
+image: "/blog/<slug>/hero.png" # optional artwork shown on the page
+ogImage: "/blog/<slug>/social.jpg" # optional share card (1200×630, <300 KB)
 pinned: true                   # optional — feature in the pinned section
 pinnedOrder: 1                 # optional — 1–3, lower = higher priority
 ---
@@ -55,7 +56,8 @@ Draft in the author's plain voice — do **not** produce the AI patterns the edi
 title: "<title>"
 publishedAt: "<YYYY-MM-DD>"
 summary: "<one honest sentence — no slop>"
-image: "/blog/<slug>/og.png"
+image: "/blog/<slug>/hero.png"
+ogImage: "/blog/<slug>/social.jpg"
 ---
 
 # <title>
