@@ -138,7 +138,9 @@ export function createField(
         data[name] = new Float32Array(size * count);
       }
     }
-    const ratio = Math.min(devicePixelRatio, compact ? 1.5 : 2);
+    // A phone's stage is small, so near-native resolution costs few pixels and
+    // keeps the icons crisp on a 3x screen
+    const ratio = Math.min(devicePixelRatio, compact ? 2.5 : 2);
     canvas.width = Math.round(width * ratio);
     canvas.height = Math.round(height * ratio);
     gl.viewport(0, 0, canvas.width, canvas.height);

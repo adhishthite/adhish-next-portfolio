@@ -45,6 +45,33 @@ export interface Hero {
   destroy: () => void;
 }
 
+/** Renderers that draw on the processor, where this scene would stutter */
+const SOFTWARE = /swiftshader|llvmpipe|software|basic render/i;
+
+declare global {
+  interface Window {
+    /** Set before load to record the particle scene on a machine without a GPU */
+    __allowSoftwareWebGL?: boolean;
+  }
+}
+
+/** The context for the scene, or null where the still drawing is the better one */
+function openContext(canvas: HTMLCanvasElement): WebGL2RenderingContext | null {
+  const forced = Boolean(window.__allowSoftwareWebGL);
+  const gl = canvas.getContext("webgl2", {
+    antialias: false,
+    failIfMajorPerformanceCaveat: !forced,
+    powerPreference: "low-power",
+  });
+  if (!gl || forced) return gl;
+  // The caveat flag lets some software renderers through, so ask by name
+  const debug = gl.getExtension("WEBGL_debug_renderer_info");
+  const renderer = gl.getParameter(
+    debug ? debug.UNMASKED_RENDERER_WEBGL : gl.RENDERER,
+  );
+  return SOFTWARE.test(String(renderer)) ? null : gl;
+}
+
 export function mountHero({
   stage,
   canvas,
@@ -212,12 +239,7 @@ export function mountHero({
     if (!field) {
       loading = true;
       try {
-        // Software rendering is too slow for this scene; the SVG stays then
-        const gl = canvas.getContext("webgl2", {
-          antialias: false,
-          failIfMajorPerformanceCaveat: true,
-          powerPreference: "low-power",
-        });
+        const gl = openContext(canvas);
         if (!gl) return fallback();
         const { createField } = await import("./particles");
         if (!allowed()) return;
@@ -318,6 +340,8 @@ export function mountHero({
   });
 
   stage.dataset.mounted = "";
+  // Ask before the opening takes the drawing away, so it never has to flash back
+  if (allowed() && auto && !openContext(canvas)) blocked = true;
   if (allowed() && auto) {
     mask = 0;
     controls();
