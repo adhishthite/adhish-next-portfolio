@@ -24,7 +24,7 @@ export async function generateStaticParams(): Promise<Params[]> {
 function titleSize(title: string): number {
   const length = title.length;
   if (length <= 32) return 104;
-  if (length <= 56) return 88;
+  if (length <= 46) return 88;
   if (length <= 80) return 76;
   return 64;
 }
@@ -62,8 +62,9 @@ export async function GET(
         src={flowImage()}
         alt=""
         width={1280}
-        height={220}
-        style={{ position: "absolute", left: -40, bottom: 92 }}
+        height={170}
+        // Low enough to pass under a title of three lines
+        style={{ position: "absolute", left: -40, bottom: 80 }}
       />
       <div style={{ display: "flex", flexDirection: "column" }}>
         <div style={{ fontSize: 26, color: OG_COLORS.slate }}>
