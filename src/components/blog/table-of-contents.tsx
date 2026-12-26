@@ -1,5 +1,6 @@
 "use client";
 
+import { CaretDown } from "@phosphor-icons/react/ssr";
 import { type RefObject, useEffect, useRef, useState } from "react";
 import type { BlogHeading } from "@/data/blog";
 import { cn } from "@/lib/utils";
@@ -7,8 +8,8 @@ import { cn } from "@/lib/utils";
 /** Headings above this line (fraction of viewport height) count as "read". */
 const ACTIVE_LINE = 0.3;
 
-/** Tailwind's xl breakpoint; below it the rail is hidden with CSS. */
-const RAIL_QUERY = "(min-width: 1280px)";
+/** Matches the rail breakpoint in article.css; below it the rail is hidden. */
+const RAIL_QUERY = "(min-width: 75rem)";
 
 /**
  * The rail stays mounted while CSS hides it on smaller screens, so its scroll
@@ -149,41 +150,23 @@ function useHiddenByBreakout(
 function TocList({
   headings,
   active,
-  roomy = false,
 }: {
   headings: BlogHeading[];
   active?: string | null;
-  /** Taller rows for touch (the mobile disclosure). */
-  roomy?: boolean;
 }) {
   return (
-    <ol className={cn("text-[0.8125rem] leading-snug", roomy && "text-sm")}>
-      {headings.map((heading) => {
-        const isActive = heading.id === active;
-        return (
-          <li key={heading.id}>
-            <a
-              href={`#${heading.id}`}
-              aria-current={isActive ? "location" : undefined}
-              className={cn(
-                "relative block rounded-sm text-muted-foreground transition-colors hover:text-foreground",
-                roomy ? "py-2.5" : "py-2",
-                heading.depth === 3 ? "pl-7" : "pl-4",
-                isActive && "text-foreground",
-              )}
-            >
-              <span
-                aria-hidden
-                className={cn(
-                  "absolute left-0 top-1/2 h-4 w-px -translate-y-1/2 bg-accent transition-opacity",
-                  isActive ? "opacity-100" : "opacity-0",
-                )}
-              />
-              {heading.text}
-            </a>
-          </li>
-        );
-      })}
+    <ol className="toc-list">
+      {headings.map((heading) => (
+        <li key={heading.id}>
+          <a
+            href={`#${heading.id}`}
+            aria-current={heading.id === active ? "location" : undefined}
+            data-depth={heading.depth}
+          >
+            {heading.text}
+          </a>
+        </li>
+      ))}
     </ol>
   );
 }
@@ -200,43 +183,27 @@ export function TableOfContents({ headings }: { headings: BlogHeading[] }) {
     <nav
       ref={navRef}
       aria-label="On this page"
-      className={cn(
-        "transition-[opacity,visibility] duration-200 motion-reduce:transition-none",
-        hidden && "invisible opacity-0",
-      )}
+      className={cn("toc", hidden && "invisible opacity-0")}
     >
-      <p className="eyebrow mb-3 pl-4">On this page</p>
-      <div className="border-l border-border/70">
-        <TocList headings={headings} active={active} />
-      </div>
+      <p>On this page</p>
+      <TocList headings={headings} active={active} />
     </nav>
   );
 }
 
-/** Collapsible version shown above the article below the xl breakpoint. */
+/** Collapsible version shown above the article where the rail does not fit. */
 export function TableOfContentsDisclosure({
   headings,
 }: {
   headings: BlogHeading[];
 }) {
-  const sections = headings.filter((h) => h.depth === 2).length;
   return (
-    <details className="group rounded-lg border border-border/70 bg-card">
-      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 px-4 text-sm font-medium [&::-webkit-details-marker]:hidden">
-        <span>On this page</span>
-        <span className="font-mono text-[0.6875rem] text-muted-foreground">
-          {sections} {sections === 1 ? "section" : "sections"}
-          <span
-            aria-hidden
-            className="ml-2 inline-block transition-transform group-open:rotate-45"
-          >
-            +
-          </span>
-        </span>
+    <details className="toc-disclosure">
+      <summary>
+        On this page
+        <CaretDown aria-hidden className="size-4" />
       </summary>
-      <div className="border-t border-border/70 px-1 py-2">
-        <TocList headings={headings} roomy />
-      </div>
+      <TocList headings={headings} />
     </details>
   );
 }

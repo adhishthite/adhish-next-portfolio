@@ -16,7 +16,7 @@ import { Mermaid } from "./mermaid";
  */
 
 /** Width of the article column in px. Keep in sync with --article-measure in article.css. */
-const ARTICLE_WIDTH = 600;
+const ARTICLE_WIDTH = 704;
 /** Tall screenshots are narrowed so they never render taller than this. */
 const MAX_IMAGE_HEIGHT = 640;
 
@@ -85,7 +85,7 @@ function ArticleImage({
     ),
   );
   const sizes =
-    display < 390 ? `${display}px` : `(min-width: 768px) ${display}px, 100vw`;
+    display < 390 ? `${display}px` : `(min-width: 850px) ${display}px, 90vw`;
 
   return (
     <span className="article-image">

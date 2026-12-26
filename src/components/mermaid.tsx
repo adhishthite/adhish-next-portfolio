@@ -9,65 +9,33 @@ import {
   useRef,
   useState,
 } from "react";
+import { mixRgb, oklchToRgb, type Rgb, rgbToHex } from "@/lib/color";
 
 interface MermaidProps {
   chart: string;
 }
 
-type Rgb = [number, number, number];
-
-/** Parse a design-token value like "40 20% 98%" (HSL channels) into RGB. */
-function tokenToRgb(value: string): Rgb | null {
-  const match = /^\s*([\d.]+)\s+([\d.]+)%\s+([\d.]+)%/.exec(value);
-  if (!match) return null;
-  const h = Number(match[1]) / 360;
-  const s = Number(match[2]) / 100;
-  const l = Number(match[3]) / 100;
-  const hue = (t: number) => {
-    let x = t;
-    if (x < 0) x += 1;
-    if (x > 1) x -= 1;
-    const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
-    const p = 2 * l - q;
-    if (x < 1 / 6) return p + (q - p) * 6 * x;
-    if (x < 1 / 2) return q;
-    if (x < 2 / 3) return p + (q - p) * (2 / 3 - x) * 6;
-    return p;
-  };
-  if (s === 0) return [l * 255, l * 255, l * 255];
-  return [hue(h + 1 / 3) * 255, hue(h) * 255, hue(h - 1 / 3) * 255];
-}
-
-const hex = ([r, g, b]: Rgb) =>
-  `#${[r, g, b]
-    .map((c) => Math.round(c).toString(16).padStart(2, "0"))
-    .join("")}`;
-
-/** Blend `a` over `b`; amount 0 = b, 1 = a. */
-const mix = (a: Rgb, b: Rgb, amount: number): Rgb => [
-  a[0] * amount + b[0] * (1 - amount),
-  a[1] * amount + b[1] * (1 - amount),
-  a[2] * amount + b[2] * (1 - amount),
-];
-
 /** Mermaid "base" theme variables built from the live CSS tokens. */
 function readThemeVariables() {
   const root = document.documentElement;
   const styles = getComputedStyle(root);
-  const token = (name: string, fallback: Rgb): Rgb =>
-    tokenToRgb(styles.getPropertyValue(`--${name}`)) ?? fallback;
+  // Mermaid cannot parse oklch(), so every token is converted to sRGB
+  const token = (name: string): Rgb =>
+    oklchToRgb(styles.getPropertyValue(`--${name}`));
 
   const dark = root.classList.contains("dark");
-  const fg = token("foreground", dark ? [235, 233, 228] : [25, 23, 21]);
-  const card = token("card", dark ? [23, 22, 21] : [255, 255, 255]);
-  const bg = token("background", dark ? [16, 15, 14] : [251, 250, 248]);
-  const muted = token("muted-foreground", [110, 106, 100]);
-  const accent = token("accent", [201, 59, 27]);
+  const fg = token("ink");
+  const card = token("surface");
+  const bg = token("ground");
+  const muted = token("slate");
+  const accent = token("action");
 
-  const node = mix(fg, card, dark ? 0.07 : 0.04);
-  const nodeBorder = mix(fg, card, dark ? 0.3 : 0.24);
-  const subtle = mix(fg, card, 0.12);
-  const tint = mix(accent, card, dark ? 0.14 : 0.08);
+  const node = mixRgb(accent, card, dark ? 0.14 : 0.07);
+  const nodeBorder = mixRgb(accent, card, dark ? 0.55 : 0.45);
+  const subtle = mixRgb(fg, card, dark ? 0.16 : 0.12);
+  const tint = mixRgb(token("second"), card, dark ? 0.16 : 0.09);
+  const tintBorder = mixRgb(token("second"), card, 0.5);
+  const hex = rgbToHex;
 
   return {
     darkMode: dark,
@@ -82,14 +50,14 @@ function readThemeVariables() {
     primaryBorderColor: hex(nodeBorder),
     secondaryColor: hex(tint),
     secondaryTextColor: hex(fg),
-    secondaryBorderColor: hex(mix(accent, card, 0.45)),
+    secondaryBorderColor: hex(tintBorder),
     tertiaryColor: hex(bg),
     tertiaryTextColor: hex(fg),
     tertiaryBorderColor: hex(subtle),
     mainBkg: hex(node),
     nodeBorder: hex(nodeBorder),
     nodeTextColor: hex(fg),
-    clusterBkg: hex(mix(fg, card, dark ? 0.025 : 0.018)),
+    clusterBkg: hex(mixRgb(fg, card, dark ? 0.025 : 0.018)),
     clusterBorder: hex(subtle),
     edgeLabelBackground: hex(card),
     // sequence diagrams
@@ -104,10 +72,10 @@ function readThemeVariables() {
     labelTextColor: hex(fg),
     loopTextColor: hex(muted),
     activationBkgColor: hex(tint),
-    activationBorderColor: hex(mix(accent, card, 0.6)),
+    activationBorderColor: hex(tintBorder),
     sequenceNumberColor: hex(card),
     noteBkgColor: hex(tint),
-    noteBorderColor: hex(mix(accent, card, 0.45)),
+    noteBorderColor: hex(tintBorder),
     noteTextColor: hex(fg),
     // state + er diagrams
     labelColor: hex(fg),
@@ -174,15 +142,16 @@ function useFittedDiagram(
 
     const fit = () => {
       const columnWidth = column.clientWidth;
-      const page = column.closest<HTMLElement>(".container-page");
-      let pageWidth = columnWidth;
-      if (page) {
-        const style = getComputedStyle(page);
-        pageWidth =
-          page.clientWidth -
-          Number.parseFloat(style.paddingLeft) -
-          Number.parseFloat(style.paddingRight);
-      }
+      const page = column.closest<HTMLElement>(".wrap");
+      // The frame widens evenly, so it is limited by the room on the left
+      const room = page
+        ? Math.min(
+            column.getBoundingClientRect().left -
+              page.getBoundingClientRect().left,
+            (page.clientWidth - columnWidth) / 2,
+          )
+        : 0;
+      const pageWidth = columnWidth + Math.max(0, room) * 2;
       const chrome = frameChrome(frame);
       // Slightly-too-wide diagrams just shrink a little; ragged frames that
       // stick out by a few pixels look like a mistake
@@ -264,7 +233,7 @@ function DiagramDialog({
       }}
     >
       <div className="mermaid-dialog-bar">
-        <p className="eyebrow">Diagram · full size</p>
+        <p>Diagram at full size</p>
         <button
           type="button"
           onClick={() => dialogRef.current?.close()}

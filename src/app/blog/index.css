@@ -1,0 +1,118 @@
+.index-head {
+  background: var(--ground);
+}
+
+.index-head .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 2.5rem 0 3rem;
+}
+
+.index-head h1 {
+  margin-left: -0.046em;
+  font-size: clamp(3.25rem, 6.6vw, 6.1875rem);
+  font-weight: 620;
+  line-height: 1;
+  letter-spacing: -0.062em;
+}
+
+.pinned-posts {
+  padding-top: 3.5rem;
+}
+
+.pinned-posts h2 {
+  margin-bottom: 1.25rem;
+  font-size: 1.4375rem;
+  font-weight: 630;
+  letter-spacing: -0.04em;
+}
+
+.pinned-posts ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 2.125rem;
+}
+
+.pinned h3 {
+  margin: 1rem 0 0.375rem;
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.03em;
+}
+
+.pinned p {
+  color: var(--slate);
+  font-size: 0.9375rem;
+}
+
+.pinned-summary {
+  display: flex;
+  align-items: flex-end;
+  height: 100%;
+  padding: 1.25rem;
+  color: var(--slate);
+  font-size: 1.0625rem;
+  line-height: 1.45;
+}
+
+.archive {
+  padding: 4rem 0 3rem;
+}
+
+.archive section {
+  display: grid;
+  grid-template-columns: 30% minmax(0, 1fr);
+  gap: 4%;
+  align-items: start;
+}
+
+.archive section + section {
+  margin-top: 4rem;
+  padding-top: 4rem;
+  border-top: 1px solid var(--edge);
+}
+
+.archive .story h3 {
+  font-size: 1.3125rem;
+}
+
+@media (max-width: 53.124rem) {
+  .index-head .wrap {
+    padding: 1.5rem 0 1.75rem;
+  }
+
+  .pinned-posts {
+    padding-top: 2.25rem;
+  }
+
+  .pinned-posts ul {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .archive {
+    padding-top: 2.75rem;
+  }
+
+  .archive section {
+    display: block;
+  }
+
+  .archive section + section {
+    margin-top: 2.5rem;
+    padding-top: 2.5rem;
+  }
+
+  .archive h2 {
+    margin-bottom: 0.75rem;
+  }
+
+  .archive .story h3 {
+    font-size: 1.1875rem;
+  }
+}
