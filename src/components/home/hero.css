@@ -23,7 +23,7 @@
       var(--words),
       min(calc((100vw - 2 * var(--gutter)) / 3.12), 40rem)
     );
-    --words: 31.25rem;
+    --words: 32.25rem;
     --u: calc(var(--h) / 480);
     --face: calc(var(--h) * 0.62);
     --part: calc(var(--u) * 185);
