@@ -14,7 +14,13 @@ import { cn } from "@/lib/utils";
  * Small round avatar. portrait.jpg is a 3:4 head-and-shoulders portrait, so at
  * 32-56px it's zoomed in around the face.
  */
-export function Avatar({ className }: { className?: string }) {
+export function Avatar({
+  className,
+  sizes = "(min-width: 640px) 80px, 68px",
+}: {
+  className?: string;
+  sizes?: string;
+}) {
   return (
     <span
       className={cn(
@@ -26,7 +32,7 @@ export function Avatar({ className }: { className?: string }) {
         src={DATA.avatarUrl}
         alt=""
         fill
-        sizes="112px"
+        sizes={sizes}
         className="object-cover"
         style={{
           objectPosition: "50% 0%",

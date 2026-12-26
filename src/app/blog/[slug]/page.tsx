@@ -21,6 +21,7 @@ import {
   TableOfContentsDisclosure,
 } from "@/components/blog/table-of-contents";
 import { createMdxComponents } from "@/components/mdx-components";
+import { LazyMermaid } from "@/components/mermaid-loader";
 import { getAdjacentPosts, getBlogPosts, getPost } from "@/data/blog";
 import { CURRENT_ROLE, DATA } from "@/data/resume";
 import { accessibleGithubLight } from "@/lib/code-theme";
@@ -69,26 +70,35 @@ function rehypePreserveCodeMeta() {
 
 type MdxOptions = NonNullable<MDXRemoteProps["options"]>["mdxOptions"];
 
-const mdxOptions: MdxOptions = {
-  remarkPlugins: [remarkMermaid, remarkGfm],
-  rehypePlugins: [
-    rehypePreserveCodeMeta,
-    [
-      rehypeRaw,
-      {
-        passThrough: [
-          "mdxJsxFlowElement",
-          "mdxJsxTextElement",
-          "mdxFlowExpression",
-          "mdxTextExpression",
-        ],
-      },
-    ],
-    rehypeSlug,
-    rehypeImageSize,
-    [rehypePrettyCode, prettyCodeOptions],
+const rehypePlugins: NonNullable<MdxOptions>["rehypePlugins"] = [
+  rehypePreserveCodeMeta,
+  [
+    rehypeRaw,
+    {
+      passThrough: [
+        "mdxJsxFlowElement",
+        "mdxJsxTextElement",
+        "mdxFlowExpression",
+        "mdxTextExpression",
+      ],
+    },
   ],
+  rehypeSlug,
+  rehypeImageSize,
+  [rehypePrettyCode, prettyCodeOptions],
+];
+
+const mdxOptions: MdxOptions = {
+  remarkPlugins: [remarkGfm],
+  rehypePlugins,
 };
+
+const mdxOptionsWithMermaid: MdxOptions = {
+  remarkPlugins: [remarkMermaid, remarkGfm],
+  rehypePlugins,
+};
+
+const MERMAID_PATTERN = /```\s*mermaid\b|language-mermaid|data-mermaid-chart/;
 
 export async function generateMetadata({
   params,
@@ -162,6 +172,8 @@ export default async function BlogPostPage({ params }: { params: Params }) {
   // Skip the hero when the post body already shows the same image.
   const showHero = Boolean(image) && !post.content.includes(image as string);
   const hasToc = post.headings.length >= 2;
+  const hasMermaid = MERMAID_PATTERN.test(post.content);
+  const mermaid = hasMermaid ? LazyMermaid : undefined;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -216,7 +228,7 @@ export default async function BlogPostPage({ params }: { params: Params }) {
           )}
 
           <div className="mt-8 flex items-center gap-3 border-t border-border/60 pt-6">
-            <Avatar className="size-8" />
+            <Avatar className="size-8" sizes="48px" />
             <p className="text-sm leading-tight">
               <span className="font-medium">{DATA.name}</span>
               <span className="block text-[0.8125rem] text-muted-foreground">
@@ -248,8 +260,10 @@ export default async function BlogPostPage({ params }: { params: Params }) {
         >
           <MDXRemote
             source={post.content}
-            components={createMdxComponents({ leadImage: image })}
-            options={{ mdxOptions }}
+            components={createMdxComponents({ leadImage: image, mermaid })}
+            options={{
+              mdxOptions: hasMermaid ? mdxOptionsWithMermaid : mdxOptions,
+            }}
           />
         </div>
 
