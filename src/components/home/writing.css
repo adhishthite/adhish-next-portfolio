@@ -1,0 +1,35 @@
+.writing {
+  padding: 4.25rem 0 4.875rem;
+  background: var(--ground);
+}
+
+.writing-layout {
+  display: grid;
+  grid-template-columns: 32% 1fr;
+  gap: 2%;
+}
+
+.writing-head h2 {
+  margin-bottom: 0.5rem;
+}
+
+@media (max-width: 53.124rem) {
+  .writing {
+    padding: 2.625rem 0 3.375rem;
+  }
+
+  .writing-layout {
+    display: block;
+  }
+
+  .writing-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+  }
+
+  .writing-head h2 {
+    margin: 0;
+  }
+}

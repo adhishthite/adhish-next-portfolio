@@ -1,21 +1,35 @@
-import { Contact } from "@/components/home/contact";
+import type { Metadata } from "next";
 import { Education } from "@/components/home/education";
 import { Experience } from "@/components/home/experience";
-import { Expertise } from "@/components/home/expertise";
-import { Hero } from "@/components/home/hero";
+import { Hero } from "@/components/home/hero/hero";
 import { Projects } from "@/components/home/projects";
 import { Writing } from "@/components/home/writing";
+import { DATA } from "@/data/resume";
+import { profilePageJsonLd } from "@/lib/structured-data";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+    types: {
+      "application/rss+xml": [{ url: "/rss.xml", title: DATA.name }],
+    },
+  },
+};
 
 export default function HomePage() {
   return (
     <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(profilePageJsonLd),
+        }}
+      />
       <Hero />
-      <Experience />
-      <Expertise />
       <Projects />
-      <Education />
+      <Experience />
       <Writing />
-      <Contact />
+      <Education />
     </main>
   );
 }

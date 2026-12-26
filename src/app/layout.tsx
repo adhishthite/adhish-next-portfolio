@@ -1,33 +1,30 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { DM_Mono, DM_Sans } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { ThemeProvider } from "@/components/theme-provider";
-import { MEDIUM_PROFILE_URL } from "@/data/medium";
 import { CURRENT_ROLE, DATA } from "@/data/resume";
 import { siteOgImage } from "@/lib/og";
+import { personJsonLd } from "@/lib/structured-data";
+import { darkToken, lightToken } from "@/lib/tokens";
 import { cn } from "@/lib/utils";
 import "./globals.css";
 
-const fontSans = Geist({
+const fontSans = DM_Sans({
   subsets: ["latin"],
-  variable: "--font-geist-sans",
+  variable: "--font-dm-sans",
 });
 
-const fontMono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-geist-mono",
-});
-
-const fontSerif = Instrument_Serif({
+/* Code only, so it is fetched when a page uses it */
+const fontMono = DM_Mono({
   subsets: ["latin"],
   weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-instrument-serif",
+  variable: "--font-dm-mono",
+  preload: false,
 });
 
-const siteTitle = `${DATA.name} · ${CURRENT_ROLE.title}`;
+const siteTitle = `${DATA.name} · ${CURRENT_ROLE.title} at ${CURRENT_ROLE.company}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(DATA.url),
@@ -36,10 +33,10 @@ export const metadata: Metadata = {
     template: `%s · ${DATA.name}`,
   },
   description: DATA.description,
+  authors: [{ name: DATA.name, url: DATA.url }],
   alternates: {
-    canonical: "/",
     types: {
-      "application/rss+xml": [{ url: "/rss.xml", title: `${DATA.name}` }],
+      "application/rss+xml": [{ url: "/rss.xml", title: DATA.name }],
     },
   },
   openGraph: {
@@ -73,30 +70,9 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fbfaf8" },
-    { media: "(prefers-color-scheme: dark)", color: "#100f0e" },
+    { media: "(prefers-color-scheme: light)", color: lightToken("ground") },
+    { media: "(prefers-color-scheme: dark)", color: darkToken("ground") },
   ],
-};
-
-const personJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: DATA.name,
-  url: DATA.url,
-  image: `${DATA.url}${DATA.avatarUrl}`,
-  sameAs: [
-    DATA.contact.social.GitHub.url,
-    DATA.contact.social.LinkedIn.url,
-    DATA.contact.social.X.url,
-    MEDIUM_PROFILE_URL,
-  ],
-  jobTitle: CURRENT_ROLE.title,
-  worksFor: { "@type": "Organization", name: CURRENT_ROLE.company },
-  alumniOf: DATA.education.map((school) => ({
-    "@type": "EducationalOrganization",
-    name: school.school,
-  })),
-  knowsAbout: DATA.expertise.map((area) => area.title),
 };
 
 export default function RootLayout({
@@ -107,7 +83,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={cn(fontSans.variable, fontMono.variable, fontSerif.variable)}
+      className={cn(fontSans.variable, fontMono.variable)}
       suppressHydrationWarning
     >
       <head>
@@ -116,16 +92,9 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
       </head>
-      <body className="relative min-h-dvh bg-background font-sans">
-        <div
-          aria-hidden
-          className="grain pointer-events-none fixed inset-0 -z-10"
-        />
+      <body className="min-h-dvh font-sans">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          <a
-            href="#main"
-            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-foreground focus:px-4 focus:py-2 focus:text-sm focus:text-background"
-          >
+          <a href="#main" className="skip-link">
             Skip to content
           </a>
           <SiteHeader />

@@ -2,40 +2,47 @@
 
 import { Moon, Sun } from "@phosphor-icons/react/ssr";
 import { useTheme } from "next-themes";
-import { cn } from "@/lib/utils";
+import { useEffect } from "react";
+import { flushSync } from "react-dom";
+import { oklchToHex } from "@/lib/color";
 
-/**
- * Pause CSS transitions for the frame a theme switch lands in, so hover and
- * colour transitions don't animate the swap. Done here rather than through
- * next-themes' `disableTransitionOnChange`, which also runs on every page load
- * and costs two full-document style recalculations before the page settles.
- */
-function pauseTransitions() {
-  const style = document.createElement("style");
-  style.textContent = "*,*::before,*::after{transition:none!important}";
-  document.head.appendChild(style);
-  requestAnimationFrame(() => requestAnimationFrame(() => style.remove()));
-}
-
-export function ModeToggle({ className }: { className?: string }) {
+export function ModeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
+
+  // The browser chrome follows the page ground, including a manual switch
+  useEffect(() => {
+    if (!resolvedTheme) return;
+    const ground = getComputedStyle(document.documentElement).getPropertyValue(
+      "--ground",
+    );
+    for (const meta of document.querySelectorAll('meta[name="theme-color"]')) {
+      meta.setAttribute("content", oklchToHex(ground));
+    }
+  }, [resolvedTheme]);
+
+  const toggle = () => {
+    const next = resolvedTheme === "dark" ? "light" : "dark";
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!document.startViewTransition || still) {
+      setTheme(next);
+      return;
+    }
+    document.startViewTransition(() => {
+      flushSync(() => setTheme(next));
+    });
+  };
 
   return (
     <button
       type="button"
-      aria-label="Toggle color theme"
-      onClick={() => {
-        pauseTransitions();
-        setTheme(resolvedTheme === "dark" ? "light" : "dark");
-      }}
-      className={cn(
-        "inline-flex size-10 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground",
-        className,
-      )}
+      aria-label="Toggle dark theme"
+      aria-pressed={resolvedTheme ? resolvedTheme === "dark" : undefined}
+      onClick={toggle}
+      className="control theme-toggle rounded-full"
     >
       {/* Both icons render; CSS picks one so there is no hydration flash */}
-      <Sun className="size-4.25 dark:hidden" />
-      <Moon className="hidden size-4.25 dark:block" />
+      <Moon aria-hidden className="size-5.25 dark:hidden" />
+      <Sun aria-hidden className="hidden size-5.25 dark:block" />
     </button>
   );
 }
