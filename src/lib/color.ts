@@ -40,6 +40,29 @@ function oklabToSrgb(L: number, chroma: number, hue: number): Rgb {
   ];
 }
 
+/** The OKLCH hue, in degrees, of a #rgb or #rrggbb colour. */
+export function hexHue(hex: string): number {
+  const digits = hex.slice(1);
+  const full =
+    digits.length === 3 ? [...digits].map((d) => d + d).join("") : digits;
+  const [r, g, b] = [0, 2, 4].map((i) => {
+    const v = Number.parseInt(full.slice(i, i + 2), 16) / 255;
+    return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+  });
+  const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+  const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+  const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+  const a = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s;
+  const b2 = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s;
+  return ((Math.atan2(b2, a) * 180) / Math.PI + 360) % 360;
+}
+
+/** The same oklch() colour with another hue. */
+export function withHue(value: string, hue: number): string {
+  const [l, c] = value.slice(value.indexOf("(") + 1).split(/\s+/);
+  return `oklch(${l} ${c} ${hue.toFixed(1)})`;
+}
+
 /** Gamma-encoded sRGB channels in 0..1, for WebGL uniforms. */
 export function oklchToRgb(value: string): Rgb {
   return parseOklch(value).rgb;

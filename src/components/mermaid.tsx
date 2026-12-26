@@ -9,7 +9,15 @@ import {
   useRef,
   useState,
 } from "react";
-import { mixRgb, oklchToRgb, type Rgb, rgbToHex } from "@/lib/color";
+import {
+  hexHue,
+  mixRgb,
+  oklchToHex,
+  oklchToRgb,
+  type Rgb,
+  rgbToHex,
+  withHue,
+} from "@/lib/color";
 
 interface MermaidProps {
   chart: string;
@@ -83,6 +91,33 @@ function readThemeVariables() {
     attributeBackgroundColorOdd: hex(card),
     attributeBackgroundColorEven: hex(node),
   };
+}
+
+/**
+ * Some posts give nodes a bright fixed fill with white text, which fails
+ * contrast. Keep each fill's hue, so the groups stay apart and match the text,
+ * and take lightness, outline and label colour from the theme.
+ */
+function themeNodeStyles(chart: string): string {
+  const styles = getComputedStyle(document.documentElement);
+  const token = (name: string) => styles.getPropertyValue(`--${name}`).trim();
+  return chart.replace(
+    /^(\s*(?:style|classDef)\s+\S+\s+)(.*)$/gm,
+    (line, head: string, rules: string) => {
+      const fill = rules.match(/fill:\s*(#(?:[\da-f]{6}|[\da-f]{3}))\b/i)?.[1];
+      if (!fill) return line;
+      const hue = hexHue(fill);
+      const themed = [
+        `fill:${oklchToHex(withHue(token("diagram-fill"), hue))}`,
+        `stroke:${oklchToHex(withHue(token("diagram-line"), hue))}`,
+        `color:${oklchToHex(token("ink"))}`,
+      ];
+      const rest = rules
+        .split(",")
+        .filter((rule) => !/^\s*(fill|stroke|color):/i.test(rule));
+      return head + [...themed, ...rest].join(",");
+    },
+  );
 }
 
 /** Changes whenever next-themes toggles the class on <html>. */
@@ -303,7 +338,7 @@ export function Mermaid({ chart }: MermaidProps) {
           },
         });
         const renderId = `mermaid-${id}-${themeClass}`;
-        const result = await mermaid.render(renderId, chart);
+        const result = await mermaid.render(renderId, themeNodeStyles(chart));
         if (!cancelled) {
           setRendered({ id: renderId, svg: result.svg });
           setFailed(false);
