@@ -387,10 +387,17 @@ export function Mermaid({ chart }: MermaidProps) {
 
   if (!svg) {
     return (
-      <div ref={placeholderRef} className="mermaid-frame" aria-busy="true">
-        <span className="sr-only">Loading diagram</span>
-        <div aria-hidden className="mermaid-skeleton" />
-      </div>
+      <>
+        <div ref={placeholderRef} className="mermaid-frame" aria-busy="true">
+          <span className="sr-only">Loading diagram</span>
+          <div aria-hidden className="mermaid-skeleton" />
+        </div>
+        <noscript>
+          <pre className="mermaid-fallback">
+            <code>{chart}</code>
+          </pre>
+        </noscript>
+      </>
     );
   }
 

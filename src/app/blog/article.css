@@ -181,11 +181,13 @@
       transform-origin: 50% 0;
     }
 
-    @supports (timeline-scope: --a) {
-      .toc::after {
-        animation: read linear both;
-        animation-timeline: --reading;
-        animation-range: contain 0% contain 100%;
+    @media (prefers-reduced-motion: no-preference) {
+      @supports (timeline-scope: --a) {
+        .toc::after {
+          animation: read linear both;
+          animation-timeline: --reading;
+          animation-range: contain 0% contain 100%;
+        }
       }
     }
 
@@ -623,6 +625,12 @@
     /* biome-ignore lint/complexity/noImportantStyles: mermaid sets max-width inline */
     max-width: none !important;
     height: auto;
+  }
+
+  @media (scripting: none) {
+    .article .mermaid-frame {
+      display: none;
+    }
   }
 
   .article .mermaid-skeleton {
