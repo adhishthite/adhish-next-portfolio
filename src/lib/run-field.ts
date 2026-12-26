@@ -50,27 +50,28 @@ float headAt() {
 }`;
 
 const LINE_VERTEX = `${SHARED}
-varying float vSide, vGlow, vHalf;
+varying float vSide, vHalf;
 void main() {
   float t = position.x, d = 1. / ${SAMPLES - 1}.;
   vec2 along = pointAt(t + d) - pointAt(t - d);
   along = normalize(along + vec2(1e-5, 0.));
   float behind = headAt() - t * aRun.y;
-  vGlow = behind > 0. ? exp(-behind / 60.) : 0.;
-  vHalf = .55 + vGlow * 1.1;
+  float glow = behind > 0. ? exp(-behind / 60.) : 0.;
+  // The still drawing's stroke is 1.15 wide. See hero.css
+  vHalf = .575 + glow * 1.1;
   vSide = position.y * (vHalf + .6 / uDpr);
   vColor = uRoutes[int(aRun.z + .5)];
   gl_Position = toClip(pointAt(t) + vec2(-along.y, along.x) * vSide);
 }`;
 
 const LINE_FRAGMENT = /* glsl */ `
-uniform float uBase, uDpr;
+uniform float uDpr;
 varying vec3 vColor;
-varying float vSide, vGlow, vHalf;
+varying float vSide, vHalf;
 void main() {
   float soft = .5 / uDpr;
   float edge = 1. - smoothstep(vHalf - soft, vHalf + soft, abs(vSide));
-  gl_FragColor = vec4(vColor, mix(uBase, 1., vGlow) * edge);
+  gl_FragColor = vec4(vColor, edge);
 }`;
 
 const HEAD_VERTEX = `${SHARED}
@@ -91,8 +92,6 @@ varying float vShown;
 void main() {
   gl_FragColor = vec4(vColor, (1. - smoothstep(.6, 1., length(vAt))) * vShown);
 }`;
-
-export type RunField = ReturnType<typeof createRunField>;
 
 function instances(
   corners: number[],
@@ -143,7 +142,6 @@ export function createRunField(
     uUnit: { value: new Vector2(1, 1) },
     uTime: { value: 0 },
     uDpr: { value: 1 },
-    uBase: { value: 0.82 },
     uRoutes: { value: Array.from({ length: ROUTES }, () => new Vector3()) },
   } satisfies Record<string, IUniform>;
 
@@ -222,6 +220,8 @@ export function createRunField(
       }
       texture.dispose();
       renderer.dispose();
+      // Otherwise the browser keeps the context until it runs out of them
+      renderer.forceContextLoss();
     },
   };
 }
