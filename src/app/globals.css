@@ -75,7 +75,8 @@
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    html {
+    /* Not on posts: a diagram that loads on the way would move the target */
+    html:not(:has(.article)) {
       scroll-behavior: smooth;
     }
   }
