@@ -1,7 +1,7 @@
 export const DATA = {
   name: "Adhish Thite",
   url: "https://www.adhishthite.com",
-  location: "Mumbai, India",
+  location: "Pune, India",
   description:
     "Adhish Thite takes AI systems from demo to production. He is a Sr. Forward Deployed Engineer (AI) at Google, led AI engineering at Elastic, and builds his own tools, including Tok, ocloc and MenuStat.",
   // The no-break space keeps "I take" on one line
@@ -217,7 +217,7 @@ export const DATA = {
       title: "Machine Learning Engineer",
       logoUrl: "/welch-labs.jpeg",
       start: "Sep 2018",
-      end: "April 2019",
+      end: "Apr 2019",
       points: [
         "Combined convolutional SVMs and CNNs in ensemble models to remove false positives in windshield defect detection, working with Microsoft.",
         "Worked on faster inference and reliability so the models could run in quality assurance.",
@@ -230,7 +230,7 @@ export const DATA = {
       location: "San Francisco, CA",
       title: "Data Scientist",
       logoUrl: "/zuora.jpeg",
-      start: "June 2018",
+      start: "Jun 2018",
       end: "Aug 2018",
       points: [
         "Matched support tickets to internal knowledge bases with topic models and deep learning.",
@@ -245,7 +245,7 @@ export const DATA = {
       title: "Graduate Research Assistant",
       logoUrl: "/uncc.png",
       start: "Feb 2018",
-      end: "June 2018",
+      end: "Jun 2018",
       points: [
         "Analyzed student data with Tableau and statistical methods to predict outcomes and improve engagement.",
         "Automated the data extraction, which cut analysis time.",
@@ -258,8 +258,8 @@ export const DATA = {
       location: "Pune, India",
       title: "Application Development Analyst",
       logoUrl: "/accenture.svg",
-      start: "April 2015",
-      end: "July 2017",
+      start: "Apr 2015",
+      end: "Jul 2017",
       points: [
         "Delivered eCommerce platforms with Salesforce customization and Java.",
         "Led teams on test automation, agile delivery and an overhaul of sales and service processes.",
@@ -271,8 +271,8 @@ export const DATA = {
       badges: ["Internship"],
       location: "Pune, India",
       title: "Software Engineer",
-      start: "July 2013",
-      end: "April 2014",
+      start: "Jul 2013",
+      end: "Apr 2014",
       points: [
         "Designed and built a web portal for tracking internal parcels.",
       ],
