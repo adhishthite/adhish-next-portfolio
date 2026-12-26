@@ -1,4 +1,5 @@
 import { Icons } from "@/components/icons";
+import type { WorkEntry } from "@/data/types";
 
 // Career start year - used to dynamically calculate years of experience
 const CAREER_START_YEAR = 2014;
@@ -10,9 +11,28 @@ export const DATA = {
   url: "https://www.adhishthite.com",
   location: "Pune, India",
   locationLink: "https://www.google.com/maps/place/pune",
-  description: `Sr. Forward Deployed Engineer (AI) at Google. ${YEARS_OF_EXPERIENCE}+ years in applied AI, now focused on enterprise AI architecture and agentic AI in production.`,
-  summary: `I help enterprises put Gemini and the rest of Google's AI stack into production. Most of my work starts where the demo ends: architecture, evaluation, latency and cost, the things that decide whether a model or a harness holds up in front of real customers. Before Google I led AI engineering at Elastic and spent four years building fraud, sign-up risk and identity-verification models at Synapse. I'm also one of OpenAI's Codex Ambassadors, testing pre-release models against real engineering work.`,
+  description: `Sr. Forward Deployed Engineer (AI) at Google with ${YEARS_OF_EXPERIENCE}+ years in applied AI. I build AI systems with Google's enterprise customers.`,
+  /** The one sentence under the name and role on the home page */
+  intro: "I build AI systems with Google’s enterprise customers.",
   avatarUrl: "/portrait.jpg",
+  /**
+   * The six areas the hero drawing switches on. Order matters: it is the bit
+   * order of the drawing state in src/components/home/hero/system-form.ts.
+   */
+  areas: [
+    { label: "Architecture", effect: "Requests split and rejoin." },
+    { label: "Scalability", effect: "Additional lanes carry more requests." },
+    { label: "Security", effect: "A gate redirects blocked requests." },
+    { label: "Governance", effect: "The log records each request." },
+    {
+      label: "Evals",
+      effect: "A check sends answers back for another pass.",
+    },
+    {
+      label: "Harness engineering",
+      effect: "The flow calls tools and reads memory.",
+    },
+  ],
   /**
    * Headline areas of expertise, shown as the large blocks in the Expertise
    * section. `items` are the specific capabilities under each area; `primary`
@@ -131,10 +151,9 @@ export const DATA = {
     },
   ],
   navbar: [
-    { href: "/#work", label: "Experience" },
-    { href: "/#expertise", label: "Expertise" },
     { href: "/#projects", label: "Projects" },
-    { href: "/blog/", label: "Writing" },
+    { href: "/#experience", label: "Experience" },
+    { href: "/#writing", label: "Writing" },
   ],
   contact: {
     email: "jobs.adhish@gmail.com",
@@ -179,6 +198,7 @@ export const DATA = {
       location: "Mumbai, India",
       title: "Sr. Forward Deployed Engineer (AI)",
       logoUrl: "/google.svg",
+      logoScale: 0.6,
       start: "Jan 2027",
       end: "Present",
       summary:
@@ -193,6 +213,8 @@ export const DATA = {
       location: "Mumbai, India",
       title: "Sr. AI Architect",
       logoUrl: "/google.svg",
+      logoScale: 0.6,
+      note: "As Sr. AI Architect, I helped enterprise teams deploy Gemini on Google Cloud.",
       start: "Jun 2026",
       end: "Dec 2026",
       summary:
@@ -207,6 +229,9 @@ export const DATA = {
       location: "Remote",
       title: "Codex Ambassador",
       logoUrl: "/openai.svg",
+      logoScale: 0.62,
+      heading: "OpenAI Codex Ambassador",
+      note: "I test early Codex releases on my own engineering work and give feedback to OpenAI.",
       start: "Apr 2026",
       end: "Present",
       summary:
@@ -221,6 +246,9 @@ export const DATA = {
       location: "San Francisco Bay Area [Remote]",
       title: "Lead AI Engineer",
       logoUrl: "/elastic.svg",
+      logoScale: 0.66,
+      heading: "Elastic",
+      note: "As Lead AI Engineer, I helped lead ElasticGPT, our internal assistant, which had passed 80,000 conversations by June 2025.",
       start: "Feb 2024",
       end: "May 2026",
       summary:
@@ -235,6 +263,8 @@ export const DATA = {
       location: "San Francisco Bay Area",
       title: "Senior Machine Learning Engineer",
       logoUrl: "/synapse.jpeg",
+      heading: "Synapse Financial Technologies",
+      note: "As a Senior Machine Learning Engineer, I built models to assess sign-up risk, detect fraud and verify identities.",
       start: "Nov 2019",
       end: "Feb 2024",
       summary:
@@ -249,6 +279,8 @@ export const DATA = {
       location: "San Francisco Bay Area",
       title: "Machine Learning Engineer",
       logoUrl: "/geminidata.jpeg",
+      heading: "Gemini Data",
+      compact: true,
       start: "May 2019",
       end: "Nov 2019",
       summary:
@@ -263,6 +295,8 @@ export const DATA = {
       location: "Charlotte, NC",
       title: "Machine Learning Engineer",
       logoUrl: "/welch-labs.jpeg",
+      heading: "Welch Labs",
+      compact: true,
       start: "Sep 2018",
       end: "April 2019",
       summary:
@@ -277,6 +311,8 @@ export const DATA = {
       location: "San Francisco, CA",
       title: "Data Scientist",
       logoUrl: "/zuora.jpeg",
+      heading: "Zuora",
+      compact: true,
       start: "June 2018",
       end: "Aug 2018",
       summary:
@@ -291,6 +327,8 @@ export const DATA = {
       location: "Charlotte, NC",
       title: "Graduate Research Assistant",
       logoUrl: "/uncc.png",
+      logoScale: 0.72,
+      compact: true,
       start: "Feb 2018",
       end: "June 2018",
       summary:
@@ -305,6 +343,9 @@ export const DATA = {
       location: "Pune, India",
       title: "Application Development Analyst",
       logoUrl: "/accenture.svg",
+      logoScale: 0.56,
+      heading: "Accenture",
+      compact: true,
       start: "April 2015",
       end: "July 2017",
       summary:
@@ -318,6 +359,7 @@ export const DATA = {
       badges: ["Internship"],
       location: "Pune, India",
       title: "Software Engineer",
+      compact: true,
       start: "July 2013",
       end: "April 2014",
       summary:
@@ -332,14 +374,16 @@ export const DATA = {
       href: "https://charlotte.edu",
       degree: "Master of Science in Computer Science",
       logoUrl: "/uncc.png",
+      logoScale: 0.72,
       start: "2017",
       end: "2019",
     },
     {
       school: "University of Pune",
       href: "http://www.unipune.ac.in",
-      degree: "Bachelor's Degree in Computer Engineering (BE)",
+      degree: "Bachelor of Engineering in Computer Engineering",
       logoUrl: "/unipune.jpg",
+      logoScale: 0.86,
       start: "2010",
       end: "2014",
     },
@@ -496,98 +540,101 @@ export const DATA = {
       iconUrl: "",
     },
   ] as const,
+  /**
+   * Display order. The first two sit side by side, the third takes a full row,
+   * the rest are one line each. `href` is what the whole entry opens; `links`
+   * are the extra destinations shown under the description.
+   */
   projects: [
     {
       title: "Tok",
       year: "2026",
       description:
-        "Hold a key, speak, and the text appears where your cursor is. A Mac app that uses Gemini with your own API key, in English, Hindi, Marathi, and more.",
-      tags: ["macOS", "Gemini"],
+        "Hold a key on your Mac and speak. When you let go, Tok pastes the words at your cursor. Audio goes straight to Gemini using your own API key.",
+      href: "https://tok.adhishthite.vercel.app/",
       image: "/projects/tok.webp",
       links: [
-        { label: "Website", href: "https://tok.adhishthite.vercel.app/" },
-        { label: "Source", href: "https://github.com/adhishthite/tok" },
+        { label: "Code on GitHub", href: "https://github.com/adhishthite/tok" },
       ],
     },
     {
-      title: "ocloc",
+      title: "ocloc 2.1",
       year: "2025–2026",
       description:
-        "Counts lines of code, Git churn, and LLM tokens in 196 languages. It was the fastest in my December 2026 benchmarks, ahead of scc and tokei in all 35 runs. The Linux kernel takes 236 ms.",
-      tags: ["Rust", "CLI"],
+        "ocloc was the fastest lines-of-code counter in my December 2026 benchmarks. It beat scc and tokei in 35 of 35 runs on Linux and macOS.",
+      href: "/blog/ocloc/",
       image: "/projects/ocloc-benchmarks.webp",
       darkImage: "/projects/ocloc-benchmarks-dark.webp",
+      /** ocloc 2.1.0 README, 8-vCPU Linux machine */
+      benchmark: {
+        label: "Time to count the Linux kernel",
+        runs: [
+          { tool: "ocloc", ms: 236, value: "236 ms" },
+          { tool: "scc", ms: 824, value: "824 ms" },
+          { tool: "tokei", ms: 1080, value: "1.08 s" },
+        ],
+      },
       links: [
-        { label: "GitHub", href: "https://github.com/adhishthite/ocloc" },
-        { label: "crates.io", href: "https://crates.io/crates/ocloc" },
-        { label: "Read the post", href: "/blog/ocloc/" },
+        {
+          label: "Code on GitHub",
+          href: "https://github.com/adhishthite/ocloc",
+        },
+        {
+          label: "Package on crates.io",
+          href: "https://crates.io/crates/ocloc",
+        },
       ],
     },
     {
       title: "MenuStat",
       year: "2026",
       description:
-        "One live number in your Mac's menu bar: CPU, memory, GPU, memory pressure, or fan speed. Click it to see the other four and the apps using the most.",
-      tags: ["Swift", "SwiftUI", "macOS"],
+        "I keep one live number in my Mac’s menu bar. A click shows the other four readings and the apps using the most.",
+      href: "/blog/menustat/",
       image: "/projects/menustat-panel.webp",
       links: [
-        { label: "Website", href: "https://menustat.adhishthite.vercel.app/" },
-        { label: "Read the post", href: "/blog/menustat/" },
+        {
+          label: "MenuStat website",
+          href: "https://menustat.adhishthite.vercel.app/",
+        },
       ],
     },
     {
       title: "Observatory",
       year: "2026",
       description:
-        "A real-time dashboard for every token my OpenClaw agent burns, built after 457 million tokens turned into a $650 bill.",
-      tags: ["Convex", "Next.js", "Recharts"],
-      image: "/blog/observatory-dashboard/og-pic.jpg",
-      links: [
-        {
-          label: "Live",
-          href: "https://openclaw-personal-usage-dashboard.vercel.app",
-        },
-      ],
+        "My OpenClaw agent spent $580 in three days. I built a dashboard to see which models ran up the bill.",
+      href: "/blog/observatory-dashboard/",
+      links: [],
     },
     {
       title: "convex-jina",
       year: "2026",
       description:
-        "A Convex component for Jina AI's Reader and Search APIs, with durable caching and reactive queries. Listed in the official Convex Components directory.",
-      tags: ["TypeScript", "Convex", "npm"],
-      image: "",
-      links: [
-        { label: "GitHub", href: "https://github.com/adhishthite/convex-jina" },
-        { label: "npm", href: "https://www.npmjs.com/package/convex-jina" },
-      ],
+        "A Convex component that caches the pages and search results it fetches through Jina AI.",
+      href: "/blog/convex-jina/",
+      links: [],
     },
     {
       title: "Dyson MCP Server",
       year: "2025",
       description:
-        'An MCP server that lets Claude control my Dyson air purifier over local MQTT, so "make the air quieter" actually does something.',
-      tags: ["Python", "MCP", "MQTT"],
-      image: "/blog/dyson-mcp-server/og-pic.jpeg",
-      links: [
-        {
-          label: "GitHub",
-          href: "https://github.com/adhishthite/dyson-control",
-        },
-      ],
+        "Claude controls my air purifier over my local network using MQTT.",
+      href: "/blog/dyson-mcp-server/",
+      links: [],
     },
     {
       title: "GlucoWise",
       year: "2025",
       description:
-        "A full-stack tracker for glucose, weight, meals, and workouts. A blood report scared me into building it when existing apps fell short.",
-      tags: ["Convex", "Next.js"],
-      image: "/blog/glucowise/landing-page.png",
-      links: [{ label: "Website", href: "https://glucowise.vercel.app" }],
+        "I track my glucose readings alongside meals, workouts and weight.",
+      href: "/blog/glucowise/",
+      links: [],
     },
   ],
 } as const;
 
 /** The current full-time role: first `work` entry still running that isn't a program/badge role. */
-export const CURRENT_ROLE =
+export const CURRENT_ROLE: WorkEntry =
   DATA.work.find((w) => w.end === "Present" && w.badges.length === 0) ??
   DATA.work[0];
