@@ -55,16 +55,42 @@ export function Track({ children }: { children: ReactNode }) {
     observer.observe(document.body);
     signal.addEventListener("abort", () => observer.disconnect());
 
+    /** Moves the page so that the track is `wanted` of the way along. */
+    const moveTo = (wanted: number) => {
+      pin.scrollLeft = travel;
+      window.scrollTo({
+        top: top + room * (REST + clamp(wanted) * MOVING),
+        behavior: "instant",
+      });
+    };
+
     pin.addEventListener(
       "scroll",
       () => {
         const offset = pin.scrollLeft - travel;
-        if (!travel || Math.abs(offset) < 1) return;
-        pin.scrollLeft = travel;
-        const wanted = clamp(progress() + offset / travel);
-        window.scrollTo({
-          top: top + room * (REST + wanted * MOVING),
-          behavior: "instant",
+        if (travel && Math.abs(offset) >= 1) {
+          moveTo(progress() + offset / travel);
+        }
+      },
+      { signal },
+    );
+    // The browser's own scroll down to a focused link also moves the track, so
+    // check where the link ends up. Clicks are left alone.
+    pin.addEventListener(
+      "focusin",
+      ({ target }) => {
+        if (!travel || !(target instanceof HTMLElement)) return;
+        if (!target.matches(":focus-visible")) return;
+        requestAnimationFrame(() => {
+          const link = target.getBoundingClientRect();
+          const start = link.left - track.getBoundingClientRect().left;
+          const shown = start - progress() * travel;
+          const edge = pin.clientWidth * 0.06;
+          if (shown < edge || shown + link.width > pin.clientWidth - edge) {
+            moveTo((start - 2 * edge) / travel);
+          } else {
+            pin.scrollLeft = travel;
+          }
         });
       },
       { signal },

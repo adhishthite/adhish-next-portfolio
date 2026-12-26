@@ -99,6 +99,8 @@
       --travel: calc(var(--track) - 100vw);
       height: calc(100svh + var(--travel) / var(--ratio));
       view-timeline: --work block;
+      /* Otherwise it is inset by the page's scroll padding */
+      view-timeline-inset: 0px;
 
       .pin {
         position: sticky;
