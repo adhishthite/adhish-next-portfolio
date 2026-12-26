@@ -1,10 +1,5 @@
-// Career start year - used to dynamically calculate years of experience
-const CAREER_START_YEAR = 2014;
-export const YEARS_OF_EXPERIENCE = new Date().getFullYear() - CAREER_START_YEAR;
-
 export const DATA = {
   name: "Adhish Thite",
-  initials: "AT",
   url: "https://www.adhishthite.com",
   location: "Mumbai, India",
   description:
@@ -15,7 +10,7 @@ export const DATA = {
     "I led AI engineering at Elastic and spent four years on fraud and identity models at Synapse. I also build my own tools, including Tok, ocloc and MenuStat.",
   avatarUrl: "/portrait.jpg",
   /**
-   * Areas of expertise, listed on the home page and in the structured data.
+   * Areas of expertise, for the structured data.
    * `items` are the specific capabilities under each area.
    */
   expertise: [
@@ -71,52 +66,6 @@ export const DATA = {
         "Feature engineering",
         "MLOps",
         "Model deployment",
-      ],
-    },
-  ],
-  /** Tools and platforms, listed under the areas of expertise */
-  skillGroups: [
-    {
-      label: "Languages",
-      items: ["Python", "TypeScript", "Java", "Rust", "SQL"],
-    },
-    {
-      label: "AI frameworks",
-      items: [
-        "LangChain",
-        "LangGraph",
-        "LlamaIndex",
-        "PyTorch",
-        "TensorFlow",
-        "Hugging Face",
-        "scikit-learn",
-      ],
-    },
-    {
-      label: "Cloud & data",
-      items: [
-        "Google Cloud",
-        "AWS",
-        "Azure",
-        "Elasticsearch",
-        "PostgreSQL",
-        "Redis",
-        "MongoDB",
-        "Convex",
-      ],
-    },
-    {
-      label: "Engineering",
-      items: [
-        "FastAPI",
-        "Django",
-        "Next.js",
-        "React",
-        "Docker",
-        "Kubernetes",
-        "MLflow",
-        "CI/CD",
-        "Datadog",
       ],
     },
   ],

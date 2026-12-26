@@ -8,16 +8,17 @@ Personal portfolio website showcasing my work in AI/ML engineering, product deve
 
 - **Framework:** Next.js 16 (App Router) with React 19
 - **Language:** TypeScript
-- **Styling:** Tailwind CSS 4 with [shadcn/ui](https://ui.shadcn.com/) and [magic-ui](https://magicui.design/)
+- **Styling:** Plain CSS with cascade layers and OKLCH colour tokens
+- **Motion:** CSS scroll timelines, three.js for the hero drawing, Lenis
 - **Content:** MDX with syntax highlighting (Shiki)
 - **Code Quality:** Biome (linting + formatting)
 - **Deployment:** Vercel
 
 ## Key Features
 
-- **Single-config Setup** — All personal data lives in [`src/data/resume.tsx`](./src/data/resume.tsx)
+- **Single-config Setup** — All personal data lives in [`src/data/resume.ts`](./src/data/resume.ts)
 - **MDX Blog** — Write posts in Markdown with React components
-- **Interactive UI** — Animated components (word rotation, number tickers, marquees)
+- **Hero drawing**: One set of curves for the server SVG, the live canvas and the share cards
 - **Responsive Design** — Optimized for mobile, tablet, and desktop
 - **Dark Mode** — System-aware theme switching
 - **Production-Ready** — Type-safe, linted, and optimized for Vercel
@@ -42,10 +43,9 @@ make dev
 
 ## Customization
 
-1. **Edit Personal Data** — Update [`src/data/resume.tsx`](./src/data/resume.tsx) with your info
+1. **Edit Personal Data** — Update [`src/data/resume.ts`](./src/data/resume.ts) with your info
 2. **Add Blog Posts** — Create `.mdx` files in the `content/` directory
-3. **Modify Styling** — Adjust Tailwind classes, or the theme in [`src/app/globals.css`](./src/app/globals.css)
-4. **Add Components** — Use shadcn/ui CLI: `pnpm dlx shadcn@latest add [component]`
+3. **Modify Styling** — Change the colours in [`src/app/tokens.css`](./src/app/tokens.css) and the shared styles in [`src/app/globals.css`](./src/app/globals.css)
 
 ## Available Commands
 
@@ -67,7 +67,7 @@ Or use `pnpm` directly: `pnpm dev`, `pnpm build`, etc.
 ```text
 ├── src/
 │   ├── app/          # Next.js App Router (pages, layouts)
-│   ├── components/   # React components (UI, magic-ui, mdx)
+│   ├── components/   # React components (home sections, blog, MDX)
 │   ├── data/         # Content configuration (resume, blog)
 │   └── lib/          # Utilities and helpers
 ├── content/          # MDX blog posts

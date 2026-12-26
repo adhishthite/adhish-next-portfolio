@@ -283,14 +283,6 @@
       }
     }
 
-    :root[data-axis="js"] .work .track {
-      transform: translate3d(
-        calc(var(--progress, 0) * -1 * var(--travel)),
-        0,
-        0
-      );
-    }
-
     @keyframes sideways {
       to {
         transform: translate3d(calc(-1 * var(--travel)), 0, 0);

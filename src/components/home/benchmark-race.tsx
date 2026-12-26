@@ -46,7 +46,8 @@ export function BenchmarkRace() {
   return (
     <figure ref={ref} className="race">
       <figcaption>
-        Time to count the Linux kernel, 85,300 files, on an 8-vCPU Linux machine
+        Time to count the Linux kernel, about 85,300 files, on an 8-vCPU Linux
+        machine
       </figcaption>
       <dl>
         {RESULTS.map(({ name, ms, shown }) => (

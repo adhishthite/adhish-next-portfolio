@@ -6,10 +6,10 @@
 - `src/components`: Shared components (site header/footer, MDX renderers, mermaid, theme toggle).
 - `src/components/home`: Homepage sections. `src/components/blog`: blog index/post pieces (TOC, reading progress, prev/next).
 - `src/lib`: Utilities (`utils.ts`, `og.ts`, remark/rehype plugins).
-- `src/data`: Typed content feeds (`blog.ts`, `resume.tsx`, `medium.ts` for off-site Medium posts).
+- `src/data`: Typed content feeds (`blog.ts`, `resume.ts`, `medium.ts` for off-site Medium posts).
 - `content`: MDX posts/articles.
 - `public`: Static assets (images, icons).
-- Config: `src/app/globals.css` (Tailwind v4 theme, CSS-first), `postcss.config.mjs`, `biome.json`, `next.config.mjs`, `pnpm-workspace.yaml`, `Makefile`.
+- Config: `src/app/tokens.css` (every colour), `src/app/globals.css` (reset, base, shared parts), `biome.json`, `next.config.mjs`, `pnpm-workspace.yaml`, `Makefile`.
 
 ## Build, Test, and Development Commands
 
@@ -32,7 +32,7 @@ Alternative: Use pnpm directly (see `packageManager`):
 - Language: TypeScript + React (function components), Next.js App Router.
 - Indent 2 spaces; use semicolons and double quotes.
 - Components: PascalCase files (e.g., `ProjectCard.tsx`); hooks/utilities: camelCase.
-- TailwindCSS for styling; keep class lists readable and cohesive by concern.
+- Plain CSS, no Tailwind: one stylesheet beside each component or route, in the `reset, base, parts, page` cascade layers. Colours only as `oklch()` tokens in `tokens.css`.
 - Prefer colocating component-specific styles and keeping logic in `src/lib` when shared.
 - Run `make check` before pushing to verify formatting and linting.
 
@@ -62,7 +62,9 @@ Alternative: Use pnpm directly (see `packageManager`):
 
 - Routing: Next.js App Router in `src/app` with server components by default; client components opt-in via `"use client"`.
 - Content pipeline: MDX in `content/` rendered via `next-mdx-remote`, `remark-gfm`, `rehype-slug` (heading ids for the table of contents), a local image-size rehype plugin (markdown images go through `next/image`), and `rehype-pretty-code` with Shiki dual themes. Supports Mermaid diagrams via `src/components/mermaid.tsx` (theme-aware).
-- UI & Theming: Tailwind CSS v4, configured in `src/app/globals.css` (there is no `tailwind.config.*`): `@theme` for fonts and colors, `@plugin` for typography, `@custom-variant dark` for the `.dark` class. shadcn `components.json` is kept so `pnpm dlx shadcn@latest add` still works. Design tokens (paper/ink neutrals + one vermilion accent) live in the same file; fonts are Instrument Serif (display), Geist (body) and Geist Mono (meta) via `next/font`. Dark mode via `next-themes` (class-based, follows system by default). Motion is CSS-only and respects `prefers-reduced-motion`; avoid adding animation libraries or effects that render content with `opacity: 0` on the server.
+- UI & Theming: colours are `light-dark()` tokens in `src/app/tokens.css`. The site follows the system scheme; the toggle sets `data-theme` on `<html>` (`src/lib/theme.ts`). `src/lib/color.ts` and `src/lib/tokens.ts` convert tokens for WebGL, Mermaid, theme-color and the share cards. The typeface is Anek Latin (variable width and weight, `src/assets/fonts`).
+- Motion: CSS first, always behind `prefers-reduced-motion: no-preference`, and never server-render content at `opacity: 0`. Experience moves sideways with a CSS scroll timeline (`home/experience.css`), with a script fallback in `home/track.tsx`; new roles need a `--at` and `--wide` there and a longer `--track`. Lenis eases the wheel on fine pointers only.
+- Hero drawing: `src/lib/runs.ts` makes the curves for the server SVG, the live canvas (`src/lib/run-field.ts`, three.js, loaded after idle) and the share cards. `/?runs=still` forces the canvas on and lets `runs-step` events move its clock, for screenshots.
 - Data model: Structured data in `src/data/*` feeds components/pages; shared helpers in `src/lib`. `src/data/blog.ts` returns posts with `content`, `readingTime` and `headings`; `BlogMetadata` supports pinned posts (`pinned`, `pinnedOrder`), page artwork (`image`) and share cards (`ogImage`).
 - SEO: `src/app/sitemap.ts`, `robots.ts`, `rss.xml/route.ts`, and generated Open Graph cards under `src/app/og/` (site card + one per post, used when a post has no `ogImage`).
 - Deployment: Built output served by Vercel.

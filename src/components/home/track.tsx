@@ -39,19 +39,25 @@ export function Track({ children }: { children: ReactNode }) {
       { signal },
     );
 
-    if (document.documentElement.dataset.axis === "js") {
+    const track = pin.querySelector<HTMLElement>(".track");
+    if (track && document.documentElement.dataset.axis === "js") {
       let top = 0;
-      let travel = 1;
+      let room = 1;
+      let travel = 0;
       let frame = 0;
       const draw = () => {
         frame = 0;
-        const moved = ((scrollY - top) / travel - REST) / MOVING;
+        const moved = ((scrollY - top) / room - REST) / MOVING;
         const progress = Math.min(1, Math.max(0, moved));
-        section.style.setProperty("--progress", String(progress));
+        track.style.transform = travel
+          ? `translate3d(${-progress * travel}px, 0, 0)`
+          : "";
       };
       const measure = () => {
+        const pinned = getComputedStyle(pin).position === "sticky";
         top = section.getBoundingClientRect().top + scrollY;
-        travel = Math.max(1, section.offsetHeight - innerHeight);
+        room = Math.max(1, section.offsetHeight - innerHeight);
+        travel = pinned ? track.offsetWidth - pin.clientWidth : 0;
         draw();
       };
       const observer = new ResizeObserver(measure);
