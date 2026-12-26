@@ -4,12 +4,12 @@
 
 - `src/app`: Next.js App Router (routes, `layout.tsx`, `page.tsx`, global CSS).
 - `src/components`: Shared components (site header/footer, MDX renderers, mermaid, theme toggle).
-- `src/components/home`: Homepage sections. `src/components/blog`: blog index/post pieces (TOC, reading progress, prev/next).
-- `src/lib`: Utilities (`utils.ts`, `og.ts`, remark/rehype plugins).
+- `src/components/home`: Homepage sections and `home-motion.tsx`, which attaches the motion to them. `src/components/blog`: blog index/post pieces (TOC, reading progress, prev/next).
+- `src/lib`: Utilities (`utils.ts`, `og.ts`, colour and date helpers, remark/rehype plugins). `src/lib/motion`: hero drawing and scroll motion.
 - `src/data`: Typed content feeds (`blog.ts`, `resume.tsx`, `medium.ts` for off-site Medium posts).
 - `content`: MDX posts/articles.
 - `public`: Static assets (images, icons).
-- Config: `src/app/globals.css` (Tailwind v4 theme, CSS-first), `postcss.config.mjs`, `biome.json`, `next.config.mjs`, `pnpm-workspace.yaml`, `Makefile`.
+- Config: `src/app/tokens.css` (colour tokens), `src/app/globals.css` (Tailwind v4 theme, CSS-first), `postcss.config.mjs`, `biome.json`, `next.config.mjs`, `pnpm-workspace.yaml`, `Makefile`.
 
 ## Build, Test, and Development Commands
 
@@ -62,8 +62,11 @@ Alternative: Use pnpm directly (see `packageManager`):
 
 - Routing: Next.js App Router in `src/app` with server components by default; client components opt-in via `"use client"`.
 - Content pipeline: MDX in `content/` rendered via `next-mdx-remote`, `remark-gfm`, `rehype-slug` (heading ids for the table of contents), a local image-size rehype plugin (markdown images go through `next/image`), and `rehype-pretty-code` with Shiki dual themes. Supports Mermaid diagrams via `src/components/mermaid.tsx` (theme-aware).
-- UI & Theming: Tailwind CSS v4, configured in `src/app/globals.css` (there is no `tailwind.config.*`): `@theme` for fonts and colors, `@plugin` for typography, `@custom-variant dark` for the `.dark` class. shadcn `components.json` is kept so `pnpm dlx shadcn@latest add` still works. Design tokens (paper/ink neutrals + one vermilion accent) live in the same file; fonts are Instrument Serif (display), Geist (body) and Geist Mono (meta) via `next/font`. Dark mode via `next-themes` (class-based, follows system by default). Motion is CSS-only and respects `prefers-reduced-motion`; avoid adding animation libraries or effects that render content with `opacity: 0` on the server.
-- Data model: Structured data in `src/data/*` feeds components/pages; shared helpers in `src/lib`. `src/data/blog.ts` returns posts with `content`, `readingTime` and `headings`; `BlogMetadata` supports pinned posts (`pinned`, `pinnedOrder`), page artwork (`image`) and share cards (`ogImage`).
+- UI & Theming: Tailwind CSS v4 (there is no `tailwind.config.*`): `@theme` for fonts and colours, `@plugin` for typography, `@custom-variant dark` for the `.dark` class in `src/app/globals.css`. shadcn `components.json` is kept so `pnpm dlx shadcn@latest add` still works. The design is lilac paper, ultramarine for actions and coral as the second accent. DM Sans sets everything (DM Mono for code), both via `next/font`. Dark mode via `next-themes` (class-based, follows system by default).
+- Colour: every colour is written once, in OKLCH, in `src/app/tokens.css` (with a Display P3 boost). Do not add hex, `rgb()` or `hsl()` styling anywhere in `src`. Things that cannot read `oklch()` (share cards, Mermaid, WebGL, `theme-color`) convert through `src/lib/color.ts` and `src/lib/tokens.ts`. `browserslist` in `package.json` stops the CSS minifier from downgrading `oklch()`.
+- Motion: the hero drawing (`src/lib/motion/geometry.ts` builds both the SVG and the particle positions; `particles.ts` is raw WebGL2 and loads on demand), scroll depth, project media and the Experience line. The server renders every section complete and settled; motion is layered on after hydration and switches off under reduced motion, without JavaScript, on data saving or weak devices, and (particles only) on software rendering. Animate transform and opacity only, read layout on resize only, never hide text waiting for a script, and add no animation libraries beyond Lenis (fine pointers, home page only).
+- Page transitions: React `<ViewTransition>` with names from `src/lib/morph.ts`. A name may appear only once per page.
+- Data model: Structured data in `src/data/*` feeds components/pages; shared helpers in `src/lib`. Components hold no copy about the owner; put it in `src/data/resume.tsx`. `src/data/blog.ts` returns posts with `content`, `readingTime` and `headings`; `BlogMetadata` supports pinned posts (`pinned`, `pinnedOrder`), page artwork (`image`) and share cards (`ogImage`).
 - SEO: `src/app/sitemap.ts`, `robots.ts`, `rss.xml/route.ts`, and generated Open Graph cards under `src/app/og/` (site card + one per post, used when a post has no `ogImage`).
 - Deployment: Built output served by Vercel.
 - Code Quality: Uses Biome for linting and formatting (replaced ESLint); accessible via Makefile commands.
