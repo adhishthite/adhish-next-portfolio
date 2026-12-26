@@ -150,7 +150,7 @@
 .bench-bar {
   display: block;
   height: 100%;
-  background: var(--slate);
+  background: var(--bar);
   transform-origin: left;
 }
 

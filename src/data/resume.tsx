@@ -208,8 +208,8 @@ export const DATA = {
     {
       school: "University of Pune",
       degree: "Bachelor of Engineering in Computer Engineering",
-      logoUrl: "/unipune.jpg",
-      logoScale: 0.72,
+      logoUrl: "/unipune.png",
+      logoScale: 0.9,
       start: "2010",
       end: "2014",
     },

@@ -108,6 +108,17 @@
   height: 100%;
 }
 
+/* The stream fades in and out rather than stopping at the edge of the box */
+.system-drawing {
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    var(--ink) 9%,
+    var(--ink) 93%,
+    transparent
+  );
+}
+
 .system-drawing polyline {
   fill: none;
 }
