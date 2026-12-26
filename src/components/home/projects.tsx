@@ -15,12 +15,6 @@ type Project = (typeof DATA.projects)[number];
 const IMAGE_FIT: Record<string, string> = {
   "/blog/glucowise/landing-page.png":
     "object-cover object-top origin-top scale-[1.03] group-hover:scale-[1.045]",
-  "/projects/ocloc-benchmarks.webp": "object-contain object-center p-2",
-  "/projects/ocloc-benchmarks-dark.webp": "object-contain object-center p-2",
-};
-
-const FRAME_BG: Record<string, string> = {
-  "/projects/ocloc-benchmarks.webp": "bg-[#e7e7e5] dark:bg-[#0e0e0e]",
 };
 
 /** Typographic covers for projects without a screenshot, varied per project */
@@ -179,7 +173,6 @@ function ProjectCard({
         aria-hidden
         className={cn(
           "relative block aspect-16/10 overflow-hidden rounded-xl border border-border/70 bg-secondary shadow-[0_1px_2px_rgb(0_0_0/0.04)] transition-colors group-hover:border-foreground/20",
-          FRAME_BG[project.image],
           featured && "md:col-span-7",
         )}
       >
