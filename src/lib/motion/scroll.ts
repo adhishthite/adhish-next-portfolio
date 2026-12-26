@@ -35,6 +35,9 @@ export function mountScroll({
   const { signal } = abort;
   let engine: Lenis | null = null;
   let loading = false;
+  let smoothing = 0;
+  let clock = 0;
+  let last = 0;
   let frame = 0;
   let viewport = innerHeight;
   let origin = 0;
@@ -78,13 +81,40 @@ export function mountScroll({
     queue();
   }
 
+  /*
+   * Lenis needs a frame loop only while it is easing. It runs on its own clock
+   * so that a pause between scrolls is not counted as animation time.
+   */
+  function ease(now: number) {
+    clock += last ? Math.min(now - last, 64) : 16;
+    last = now;
+    engine?.raf(clock);
+    if (engine?.isScrolling === "smooth") {
+      smoothing = requestAnimationFrame(ease);
+    } else {
+      smoothing = 0;
+      last = 0;
+    }
+  }
+
+  function wake() {
+    if (engine && !smoothing) smoothing = requestAnimationFrame(ease);
+  }
+
+  function release() {
+    cancelAnimationFrame(smoothing);
+    smoothing = 0;
+    last = 0;
+    engine?.destroy();
+    engine = null;
+  }
+
   const canSmooth = () => fine.matches && !still() && !signal.aborted;
 
   async function configure() {
     queue();
     if (!canSmooth()) {
-      engine?.destroy();
-      engine = null;
+      release();
       return;
     }
     if (loading || engine) return;
@@ -93,11 +123,11 @@ export function mountScroll({
       const { default: Smooth } = await import("lenis");
       if (canSmooth()) {
         engine = new Smooth({
-          autoRaf: true,
           lerp: 0.115,
           syncTouch: false,
           anchors: true,
         });
+        engine.on("virtual-scroll", wake);
       }
     } catch {
       // Native scrolling stays if the library is unavailable
@@ -110,6 +140,8 @@ export function mountScroll({
   size.observe(container);
   window.addEventListener("resize", measure, { signal });
   window.addEventListener("scroll", queue, { passive: true, signal });
+  // In-page links start an eased scroll without a wheel event
+  window.addEventListener("click", wake, { signal });
   motion.addEventListener("change", configure, { signal });
   fine.addEventListener("change", configure, { signal });
   measure();
@@ -118,7 +150,7 @@ export function mountScroll({
   return {
     destroy() {
       abort.abort();
-      engine?.destroy();
+      release();
       cancelAnimationFrame(frame);
       size.disconnect();
       stage.style.transform = "";
