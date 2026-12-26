@@ -202,9 +202,9 @@ export const DATA = {
       start: "Jan 2027",
       end: "Present",
       summary:
-        "Building AI systems with Google's enterprise customers across architecture, evals, harness engineering, security, governance, and scaling.",
+        "Taking AI systems from demo to production, across architecture, scalability, security, governance, evals, and harness engineering.",
       description:
-        "• Building AI systems with Google's enterprise customers.\n• Working on architecture, evals, harness engineering, security, governance, and scaling.",
+        "• Taking AI systems from demo to production.\n• Working on architecture, scalability, security, governance, evals, and harness engineering.",
     },
     {
       company: "Google",
