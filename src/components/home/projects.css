@@ -120,12 +120,17 @@
     font-size: clamp(1.75rem, 1.5rem + 0.9vw, 2.25rem);
   }
 
+  /* The sample is sized to its card so that no line is cut */
+  .more article {
+    container-type: inline-size;
+  }
+
   .snippet {
     display: grid;
     align-items: center;
     padding: 1.5rem clamp(1.25rem, 3vw, 2.5rem);
     overflow-x: auto;
-    font: 400 clamp(0.8125rem, 0.6rem + 0.7vw, 1.0625rem) / 1.7 var(--mono);
+    font: 400 clamp(0.6875rem, 3.7cqi, 1.0625rem) / 1.7 var(--mono);
   }
 
   @media (min-width: 48rem) {
