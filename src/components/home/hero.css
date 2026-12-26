@@ -13,20 +13,33 @@
 
 @layer page {
   .hero {
+    --room: min(100vw - 2 * var(--gutter), var(--page));
+    /* The last part's name does not wrap */
+    --last: 10.6rem;
     /*
-     * The drawing takes the height the words leave on the first screen, up to
-     * the width of the page. One drawing unit is 1/480 of it.
+     * The drawing takes the height the words leave on the first screen, as
+     * long as its six parts fit the page. One drawing unit is 1/480 of it.
      */
+    --words: 31.25rem;
     --h: clamp(
       17rem,
       100svh -
       var(--words),
-      min(calc((100vw - 2 * var(--gutter)) / 3.12), 40rem)
+      (var(--room) - var(--last)) /
+      2.74
     );
-    --words: 31.25rem;
     --u: calc(var(--h) / 480);
     --face: calc(var(--h) * 0.62);
-    --part: calc(var(--u) * 185);
+    /*
+     * Six equal parts. In a short window they would be too narrow for their
+     * names, so the drawing stretches sideways, by a third at most.
+     */
+    --part: max(
+      var(--u) *
+      185,
+      min(8.5rem, (var(--room) - var(--face) - var(--last)) / 5.5)
+    );
+    --ux: calc(var(--part) / 185);
     position: relative;
     padding-bottom: 2rem;
   }
@@ -72,7 +85,7 @@
   .system {
     position: relative;
     display: grid;
-    grid-template-columns: var(--face) calc(var(--u) * 90) minmax(0, 1fr);
+    grid-template-columns: var(--face) calc(var(--ux) * 90) minmax(0, 1fr);
     grid-template-rows: var(--h) auto;
     margin-top: 1rem;
   }
@@ -112,7 +125,7 @@
   }
 
   .flow svg {
-    width: calc(var(--u) * 1900);
+    width: calc(var(--ux) * 1900);
     max-width: none;
     overflow: visible;
   }
@@ -122,14 +135,15 @@
     opacity: 0;
   }
 
-  .system-lines path,
   .flow canvas {
     transition: opacity 900ms var(--ease-in-out);
   }
 
   .system[data-live] {
+    /* Leaves only when the canvas covers it, so the lines never dim */
     .system-lines path:not(.stop) {
       opacity: 0;
+      transition: opacity 0s 900ms;
     }
 
     canvas {
@@ -198,7 +212,7 @@
   .areas {
     grid-area: 2 / 3;
     display: grid;
-    grid-template-columns: repeat(6, var(--part));
+    grid-template-columns: repeat(5, var(--part)) max(var(--part), var(--last));
     padding-top: 0.5rem;
   }
 
@@ -249,7 +263,7 @@
       oklch(0 0 0) var(--from) var(--to),
       var(--rest) var(--to)
     );
-    mask-size: calc(var(--u) * 1900) 100%;
+    mask-size: calc(var(--ux) * 1900) 100%;
     mask-repeat: no-repeat;
     transition:
       --from 160ms var(--ease-out),
@@ -354,6 +368,10 @@
       animation: grow 3.6s 900ms var(--ease-in-out) both;
     }
 
+    .system[data-opened] :is(.demo-line, .mark, .flow) {
+      animation: none;
+    }
+
     @keyframes demo {
       from {
         transform: scaleX(0);
@@ -362,27 +380,27 @@
 
     @keyframes grow {
       0% {
-        clip-path: inset(0 calc(100% - var(--u) * 70) 0 0);
+        clip-path: inset(0 calc(100% - var(--ux) * 70) 0 0);
       }
 
       14% {
-        clip-path: inset(0 calc(100% - var(--u) * 275) 0 0);
+        clip-path: inset(0 calc(100% - var(--ux) * 275) 0 0);
       }
 
       28% {
-        clip-path: inset(0 calc(100% - var(--u) * 460) 0 0);
+        clip-path: inset(0 calc(100% - var(--ux) * 460) 0 0);
       }
 
       42% {
-        clip-path: inset(0 calc(100% - var(--u) * 645) 0 0);
+        clip-path: inset(0 calc(100% - var(--ux) * 645) 0 0);
       }
 
       56% {
-        clip-path: inset(0 calc(100% - var(--u) * 830) 0 0);
+        clip-path: inset(0 calc(100% - var(--ux) * 830) 0 0);
       }
 
       70% {
-        clip-path: inset(0 calc(100% - var(--u) * 1015) 0 0);
+        clip-path: inset(0 calc(100% - var(--ux) * 1015) 0 0);
       }
 
       85%,
@@ -396,7 +414,8 @@
   @media (max-width: 68.74rem) {
     .hero {
       --h: clamp(9rem, 24vw, 13rem);
-      --u: calc(6.25rem / 185);
+      --part: 6.25rem;
+      --u: calc(var(--part) / 185);
       --face: min(var(--h), 9rem);
     }
 

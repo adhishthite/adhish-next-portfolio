@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { readRgb } from "@/lib/color";
 import { ROUTES, RUNS } from "@/lib/runs";
 
@@ -37,6 +37,8 @@ const whenIdle = (run: () => void) => {
 
 /** Wait until the demo has finished growing into the system. */
 const AFTER_INTRO = 4600;
+/** The opening plays once a visit. Coming back finds the finished drawing. */
+let opened = false;
 /** A slower average than this, in ms, and the still drawing comes back. */
 const TOO_SLOW = 30;
 
@@ -92,6 +94,7 @@ async function start(canvas: HTMLCanvasElement, seed: number, still: boolean) {
     frame = requestAnimationFrame(tick);
   };
   const end = () => {
+    if (signal.aborted) return;
     stop.abort();
     cancelAnimationFrame(frame);
     delete system.dataset.live;
@@ -155,6 +158,12 @@ async function start(canvas: HTMLCanvasElement, seed: number, still: boolean) {
 export function SystemCanvas({ seed }: { seed: number }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
+  // Before paint, so the opening never starts
+  useLayoutEffect(() => {
+    if (!opened) return;
+    ref.current?.closest("[data-system]")?.toggleAttribute("data-opened", true);
+  }, []);
+
   useEffect(() => {
     const canvas = ref.current;
     if (!canvas) return;
@@ -165,6 +174,7 @@ export function SystemCanvas({ seed }: { seed: number }) {
     let cancelIdle = () => {};
     const timer = setTimeout(
       () => {
+        opened = true;
         cancelIdle = whenIdle(() => {
           if (gone || reduce.matches) return;
           if (!still && (wantsStill() || !hasFastWebGL())) return;
@@ -178,7 +188,7 @@ export function SystemCanvas({ seed }: { seed: number }) {
             });
         });
       },
-      still ? 0 : AFTER_INTRO - Math.min(AFTER_INTRO, performance.now()),
+      still || opened ? 0 : AFTER_INTRO,
     );
     const onReduce = () => reduce.matches && end?.();
     reduce.addEventListener("change", onReduce);
