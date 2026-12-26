@@ -437,6 +437,11 @@
   animation-timing-function: var(--ease-out);
 }
 
+/* The page itself never changes size, so only its two pictures fade */
+::view-transition-group(root) {
+  animation: none;
+}
+
 ::view-transition-group(.morph),
 ::view-transition-group(.morph-title) {
   animation-duration: 290ms;

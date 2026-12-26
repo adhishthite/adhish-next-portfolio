@@ -158,23 +158,30 @@
  */
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   .system-stage:not([data-mounted]) .system-drawing {
-    animation: system-wait 6s step-end;
+    animation: system-show 0s 6s both;
   }
 
   .system-stage:not([data-mounted]) .system-dust {
-    animation: system-loose 6s step-end;
+    animation: system-hide 0s 6s both;
   }
 }
 
-@keyframes system-wait {
+/* An instant switch after a delay; nothing here is seen to move */
+@keyframes system-show {
   from {
     visibility: hidden;
   }
+  to {
+    visibility: visible;
+  }
 }
 
-@keyframes system-loose {
+@keyframes system-hide {
   from {
     visibility: visible;
+  }
+  to {
+    visibility: hidden;
   }
 }
 
