@@ -6,7 +6,9 @@ import {
   type ComponentType,
   isValidElement,
   type ReactNode,
+  ViewTransition,
 } from "react";
+import { morphName } from "@/lib/morph";
 import { getLocalImageSize } from "@/lib/rehype-image-size";
 import { CodeCopyButton } from "./code-copy-button";
 
@@ -72,6 +74,8 @@ interface ArticleImageProps {
   maxWidth?: number;
   /** Eager-load (the post's lead image when it sits in the body) */
   priority?: boolean;
+  /** The post's slug, on the lead image only, so a card picture morphs here */
+  morph?: string;
 }
 
 /**
@@ -86,6 +90,7 @@ function ArticleImage({
   height,
   maxWidth,
   priority = false,
+  morph,
 }: ArticleImageProps) {
   const display = Math.round(
     Math.min(
@@ -98,18 +103,26 @@ function ArticleImage({
   const sizes =
     display < 390 ? `${display}px` : `(min-width: 850px) ${display}px, 90vw`;
 
+  const picture = (
+    <Image
+      src={src}
+      alt={alt}
+      width={width}
+      height={height}
+      sizes={sizes}
+      priority={priority}
+      loading={priority ? undefined : "lazy"}
+      style={display < ARTICLE_WIDTH ? { maxWidth: display } : undefined}
+    />
+  );
+
   return (
     <span className="article-image">
-      <Image
-        src={src}
-        alt={alt}
-        width={width}
-        height={height}
-        sizes={sizes}
-        priority={priority}
-        loading={priority ? undefined : "lazy"}
-        style={display < ARTICLE_WIDTH ? { maxWidth: display } : undefined}
-      />
+      {morph ? (
+        <ViewTransition {...morphName("art", morph)}>{picture}</ViewTransition>
+      ) : (
+        picture
+      )}
     </span>
   );
 }
@@ -122,8 +135,9 @@ export function MDXImg({
   height,
   title: _title,
   priority,
+  morph,
   ...rest
-}: ComponentPropsWithoutRef<"img"> & { priority?: boolean }) {
+}: ComponentPropsWithoutRef<"img"> & { priority?: boolean; morph?: string }) {
   const w = toNumber(width);
   const h = toNumber(height);
   if (typeof src === "string" && src.startsWith("/") && w && h) {
@@ -134,6 +148,7 @@ export function MDXImg({
         width={w}
         height={h}
         priority={priority}
+        morph={morph}
       />
     );
   }
@@ -380,22 +395,25 @@ const baseComponents = {
  * loaded eagerly when it appears in the body, since the page then skips the
  * hero and that image is usually the largest paint.
  * Pass `mermaid` only on posts that contain diagrams so other posts do not
- * download the Mermaid client component chunk.
+ * download the Mermaid client component chunk. With `morphSlug`, the lead
+ * image is the target of the page transition.
  */
 export function createMdxComponents({
   leadImage,
   mermaid,
+  morphSlug,
 }: {
   leadImage?: string;
   mermaid?: MermaidComponent;
+  morphSlug?: string;
 } = {}) {
   // biome-ignore lint/correctness/noComponentHookFactories: server-only factory, no state to lose
-  const Img = (props: ComponentPropsWithoutRef<"img">) => (
-    <MDXImg
-      {...props}
-      priority={Boolean(leadImage) && props.src === leadImage}
-    />
-  );
+  const Img = (props: ComponentPropsWithoutRef<"img">) => {
+    const lead = Boolean(leadImage) && props.src === leadImage;
+    return (
+      <MDXImg {...props} priority={lead} morph={lead ? morphSlug : undefined} />
+    );
+  };
   // biome-ignore lint/correctness/noComponentHookFactories: server-only factory, no state to lose
   const JsxImage = (props: Parameters<typeof MDXImage>[0]) => (
     <MDXImage

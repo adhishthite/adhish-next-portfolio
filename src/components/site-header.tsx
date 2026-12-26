@@ -3,6 +3,7 @@ import Link from "next/link";
 import { HomeLink } from "@/components/home-link";
 import { ModeToggle } from "@/components/mode-toggle";
 import { DATA } from "@/data/resume";
+import { darkToken, lightToken } from "@/lib/tokens";
 
 const social = [
   { ...DATA.contact.social.GitHub, Icon: GithubLogo },
@@ -34,7 +35,9 @@ export function SiteHeader() {
               <Icon aria-hidden className="size-5.25" />
             </a>
           ))}
-          <ModeToggle />
+          <ModeToggle
+            grounds={{ light: lightToken("ground"), dark: darkToken("ground") }}
+          />
         </div>
       </div>
     </header>

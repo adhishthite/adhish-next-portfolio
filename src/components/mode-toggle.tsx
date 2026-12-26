@@ -1,24 +1,29 @@
 "use client";
 
 import { Moon, Sun } from "@phosphor-icons/react/ssr";
+import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
 import { useEffect } from "react";
 import { flushSync } from "react-dom";
-import { oklchToHex } from "@/lib/color";
 
-export function ModeToggle() {
+/** `grounds` are the two page colours as hex, for the browser chrome */
+export function ModeToggle({
+  grounds,
+}: {
+  grounds: { light: string; dark: string };
+}) {
   const { resolvedTheme, setTheme } = useTheme();
+  const pathname = usePathname();
 
-  // The browser chrome follows the page ground, including a manual switch
+  // The browser chrome follows the page ground, including a manual switch.
+  // Each navigation renders the media-specific values again.
   useEffect(() => {
     if (!resolvedTheme) return;
-    const ground = getComputedStyle(document.documentElement).getPropertyValue(
-      "--ground",
-    );
+    const ground = resolvedTheme === "dark" ? grounds.dark : grounds.light;
     for (const meta of document.querySelectorAll('meta[name="theme-color"]')) {
-      meta.setAttribute("content", oklchToHex(ground));
+      meta.setAttribute("content", ground);
     }
-  }, [resolvedTheme]);
+  }, [resolvedTheme, pathname, grounds.light, grounds.dark]);
 
   const toggle = () => {
     const next = resolvedTheme === "dark" ? "light" : "dark";

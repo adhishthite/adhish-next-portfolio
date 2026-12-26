@@ -84,6 +84,8 @@ export default function RootLayout({
     <html
       lang="en"
       className={cn(fontSans.variable, fontMono.variable)}
+      // Next.js turns smooth scrolling off while it changes pages
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
       <head>
