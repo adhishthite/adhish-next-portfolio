@@ -291,6 +291,11 @@
   color: inherit;
 }
 
+/* In tables, keep code whole and let .table-scroll take the overflow */
+.article :is(td, th) code {
+  white-space: nowrap;
+}
+
 /* ------------------------------------------------------ code blocks */
 
 .article .code-block {
@@ -425,6 +430,11 @@
 @media (hover: none) {
   .article .code-copy {
     opacity: 1;
+  }
+
+  /* The button is always visible here, so untitled blocks give it its own row */
+  .article .code-block:not([data-has-title]) pre {
+    padding-top: 3.25rem;
   }
 }
 
