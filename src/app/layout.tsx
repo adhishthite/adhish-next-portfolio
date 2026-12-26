@@ -1,6 +1,7 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { ScrollMemory } from "@/components/scroll-memory";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { SmoothScroll } from "@/components/smooth-scroll";
@@ -28,7 +29,6 @@ export const metadata: Metadata = {
   description: DATA.description,
   authors: [{ name: DATA.name, url: DATA.url }],
   alternates: {
-    canonical: "/",
     types: {
       "application/rss+xml": [{ url: "/rss.xml", title: DATA.name }],
     },
@@ -97,6 +97,7 @@ export default function RootLayout({
         <SiteHeader name={DATA.name} items={DATA.navbar} />
         {children}
         <SiteFooter />
+        <ScrollMemory />
         <SmoothScroll />
         <Analytics />
       </body>
