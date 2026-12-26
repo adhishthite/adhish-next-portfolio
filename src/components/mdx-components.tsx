@@ -104,7 +104,7 @@ function ArticleImage({
 }
 
 /** Markdown `![alt](src)` and raw-HTML <img>. Sizes come from rehype-image-size. */
-export function MDXImg({
+function MDXImg({
   src,
   alt = "",
   width,
@@ -142,7 +142,7 @@ export function MDXImg({
 }
 
 /** JSX <Image src alt width height /> used in older posts. */
-export function MDXImage({
+function MDXImage({
   src,
   alt = "",
   width,
@@ -244,15 +244,12 @@ function createHeading(Tag: "h2" | "h3") {
   return Heading;
 }
 
-export const MDXH2 = createHeading("h2");
-export const MDXH3 = createHeading("h3");
+const MDXH2 = createHeading("h2");
+const MDXH3 = createHeading("h3");
 
 /* ----------------------------------------------------------------- links */
 
-export function MDXLink({
-  href = "",
-  ...props
-}: ComponentPropsWithoutRef<"a">) {
+function MDXLink({ href = "", ...props }: ComponentPropsWithoutRef<"a">) {
   if (href.startsWith("/")) {
     return <Link href={href} {...props} />;
   }
@@ -267,7 +264,7 @@ export function MDXLink({
 type DataProps = Record<string, unknown> & { children?: ReactNode };
 
 /** rehype-pretty-code wraps every code block in a figure. */
-export function MDXFigure(props: DataProps) {
+function MDXFigure(props: DataProps) {
   if (props["data-rehype-pretty-code-figure"] === undefined) {
     return <figure {...props} />;
   }
@@ -291,17 +288,14 @@ export function MDXFigure(props: DataProps) {
   );
 }
 
-export function MDXPre({
-  children,
-  ...props
-}: ComponentPropsWithoutRef<"pre">) {
+function MDXPre({ children, ...props }: ComponentPropsWithoutRef<"pre">) {
   if (isMermaidBlock(children)) {
     return <Mermaid chart={extractTextContent(children).trim()} />;
   }
   return <pre {...props}>{children}</pre>;
 }
 
-export function MDXCode({
+function MDXCode({
   children,
   className,
   ...props
@@ -317,7 +311,7 @@ export function MDXCode({
 }
 
 /** Catches the <div data-mermaid-chart> nodes produced by remark-mermaid. */
-export function MDXDiv(props: DataProps) {
+function MDXDiv(props: DataProps) {
   if (props["data-mermaid-chart"] !== undefined) {
     const chart = extractTextContent(props.children)
       .replace(/&lt;/g, "<")
@@ -330,7 +324,7 @@ export function MDXDiv(props: DataProps) {
 
 /* ---------------------------------------------------------------- tables */
 
-export function MDXTable(props: ComponentPropsWithoutRef<"table">) {
+function MDXTable(props: ComponentPropsWithoutRef<"table">) {
   return (
     <div className="table-scroll">
       <table {...props} />

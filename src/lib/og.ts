@@ -9,7 +9,7 @@ export function siteOgImage(): string {
   return "/og/site.png";
 }
 
-export function postOgImage(slug: string): string {
+function postOgImage(slug: string): string {
   return `/og/blog/${slug}.png`;
 }
 

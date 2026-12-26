@@ -76,7 +76,6 @@ export const DATA = {
   ],
   contact: {
     email: "jobs.adhish@gmail.com",
-    tel: "+919209244552",
     social: {
       GitHub: "https://github.com/adhishthite",
       LinkedIn: "https://www.linkedin.com/in/adhish-thite/",
@@ -161,9 +160,9 @@ export const DATA = {
       start: "Apr 2026",
       end: "Present",
       points: [
-        "One of a small group of power users and community builders who support Codex adoption.",
-        "Test pre-release models and Codex changes, then send feedback straight to OpenAI's internal teams.",
-        "Run new releases on real engineering work and write about how I use them.",
+        "I am one of a small group of power users and community builders who support Codex adoption.",
+        "I test pre-release models and Codex changes, and my feedback goes straight to OpenAI's internal teams.",
+        "I also run new releases on real engineering work and write about how I use them.",
       ],
     },
     {
@@ -417,7 +416,6 @@ export const DATA = {
 export interface Project {
   slug: string;
   title: string;
-  year: string;
   url: string;
   description: string;
   stack: readonly string[];
@@ -436,7 +434,6 @@ export const PROJECTS: readonly Project[] = [
   {
     slug: "tok",
     title: "Tok",
-    year: "2026",
     url: "https://tok.adhishthite.vercel.app/",
     description:
       "Hold a key, speak, let go. The text lands at your cursor in any Mac app. It handles English, Hindi, Marathi and more, and you can teach it your own words. Audio goes from your Mac to Gemini with your own API key. There is no Tok account and no Tok server.",
@@ -455,7 +452,6 @@ export const PROJECTS: readonly Project[] = [
     post: "ocloc",
     postLabel: "How the first version began",
     title: "ocloc",
-    year: "2026",
     url: "https://github.com/adhishthite/ocloc",
     description:
       "Counts lines of code, Git churn and LLM tokens for 196 languages. It was the fastest lines-of-code counter in my December 2026 benchmarks, ahead of scc and tokei in all 35 runs on Linux and macOS.",
@@ -473,7 +469,6 @@ export const PROJECTS: readonly Project[] = [
     post: "menustat",
     postLabel: "Why I built MenuStat",
     title: "MenuStat",
-    year: "2026",
     url: "https://menustat.adhishthite.vercel.app/",
     description:
       "One live number in the Mac menu bar: CPU, memory, GPU, memory pressure or fan speed. Click it for the other four and the apps using the most. Free and open source.",
@@ -494,7 +489,6 @@ export const PROJECTS: readonly Project[] = [
     post: "observatory-dashboard",
     postLabel: "Where the $650 went",
     title: "Observatory",
-    year: "2026",
     url: "https://openclaw-personal-usage-dashboard.vercel.app",
     description:
       "My agent burned 457 million tokens and $650 before I could see where they went. This charts every call it makes, by model and by day.",
@@ -515,7 +509,6 @@ export const PROJECTS: readonly Project[] = [
     post: "convex-jina",
     postLabel: "Building a Convex component",
     title: "convex-jina",
-    year: "2026",
     url: "https://github.com/adhishthite/convex-jina",
     description:
       "Jina AI's Reader and Search APIs as a Convex component. It caches results, retries failed calls, and is listed in the official Convex directory.",
@@ -536,7 +529,6 @@ export const PROJECTS: readonly Project[] = [
     post: "dyson-mcp-server",
     postLabel: "Teaching Claude to run a Dyson",
     title: "Dyson MCP Server",
-    year: "2025",
     url: "https://github.com/adhishthite/dyson-control",
     description:
       "23 tools that let Claude run my air purifier. Ask for less noise and it turns the fan down. Commands never leave my local network.",
@@ -557,7 +549,6 @@ export const PROJECTS: readonly Project[] = [
     post: "glucowise",
     postLabel: "The blood report behind GlucoWise",
     title: "GlucoWise",
-    year: "2025",
     url: "https://glucowise.vercel.app",
     description:
       "Glucose, meals, weight and workouts on one timeline. A blood report scared me into building it.",

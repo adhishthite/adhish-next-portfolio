@@ -3,9 +3,9 @@
  * is the share cards and theme-color (toHex). In the browser it is WebGL and
  * Mermaid (readRgb). Everything else uses the CSS tokens directly.
  */
-export type Oklch = [lightness: number, chroma: number, hue: number];
+type Oklch = [lightness: number, chroma: number, hue: number];
 
-export function parseOklch(css: string): Oklch {
+function parseOklch(css: string): Oklch {
   const numbers = css.match(/oklch\(\s*([\d.]+)(%?)\s+([\d.]+)\s+([\d.-]+)/);
   if (!numbers) throw new Error(`Not an oklch() colour: ${css}`);
   const [, l, percent, c, h] = numbers;
@@ -13,7 +13,7 @@ export function parseOklch(css: string): Oklch {
 }
 
 /** Gamma-encoded sRGB, 0 to 1. Values outside the gamut are clipped. */
-export function toRgb([l, c, h]: Oklch): [number, number, number] {
+function toRgb([l, c, h]: Oklch): [number, number, number] {
   const a = c * Math.cos((h * Math.PI) / 180);
   const b = c * Math.sin((h * Math.PI) / 180);
   const L = (l + 0.3963377774 * a + 0.2158037573 * b) ** 3;

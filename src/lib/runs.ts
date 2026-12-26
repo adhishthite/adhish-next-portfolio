@@ -10,8 +10,8 @@
  */
 export const LENGTH = 1200;
 export const HEIGHT = 480;
-export const DEMO = 90;
-export const PART = (LENGTH - DEMO) / 6;
+const DEMO = 90;
+const PART = (LENGTH - DEMO) / 6;
 /** Lines carry on past the last part, so wide screens stay full. */
 export const BLEED = 700;
 

@@ -3,7 +3,7 @@ import path from "node:path";
 import { imageSize } from "image-size";
 import { visit } from "unist-util-visit";
 
-export interface ImageDimensions {
+interface ImageDimensions {
   width: number;
   height: number;
 }

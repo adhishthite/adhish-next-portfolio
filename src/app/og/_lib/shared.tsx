@@ -8,7 +8,7 @@ import { token } from "@/lib/tokens";
 
 export const OG_SIZE = { width: 1200, height: 630 } as const;
 
-export const INK = token("ink").light;
+const INK = token("ink").light;
 const QUIET = token("quiet").light;
 const GROUND = token("ground").light;
 const ROUTES = [1, 2, 3].map((n) => token(`route-${n}`).light);

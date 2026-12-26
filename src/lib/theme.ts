@@ -17,7 +17,7 @@ const systemScheme = (): Scheme =>
   matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 
 /** Reflect a stored choice, or null for "follow the system", in the page. */
-export function applyScheme(stored: string | null) {
+function applyScheme(stored: string | null) {
   const root = document.documentElement;
   const pinned = stored === "light" || stored === "dark" ? stored : null;
   if (pinned) root.dataset.theme = pinned;
