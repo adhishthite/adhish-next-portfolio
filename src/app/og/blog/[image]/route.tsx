@@ -3,10 +3,9 @@ import { getBlogPosts, getPost } from "@/data/blog";
 import { CURRENT_ROLE, DATA } from "@/data/resume";
 import { formatDate } from "@/lib/utils";
 import {
-  AccentDot,
   DOMAIN,
+  flowImage,
   loadOgFonts,
-  MonoLabel,
   OG_COLORS,
   OG_SIZE,
 } from "../../_lib/shared";
@@ -24,10 +23,10 @@ export async function generateStaticParams(): Promise<Params[]> {
 /** Step the title size down as it gets longer so it stays within three lines. */
 function titleSize(title: string): number {
   const length = title.length;
-  if (length <= 32) return 116;
-  if (length <= 56) return 100;
-  if (length <= 80) return 86;
-  return 72;
+  if (length <= 32) return 104;
+  if (length <= 56) return 88;
+  if (length <= 80) return 76;
+  return 64;
 }
 
 export async function GET(
@@ -51,36 +50,33 @@ export async function GET(
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
-        backgroundColor: OG_COLORS.paper,
+        position: "relative",
+        backgroundColor: OG_COLORS.ground,
         color: OG_COLORS.ink,
-        padding: "72px 80px",
+        fontFamily: "DM Sans",
+        padding: "64px 80px 56px",
       }}
     >
+      {/* biome-ignore lint/performance/noImgElement: ImageResponse renders plain img */}
+      <img
+        src={flowImage()}
+        alt=""
+        width={1280}
+        height={220}
+        style={{ position: "absolute", left: -40, bottom: 92 }}
+      />
       <div style={{ display: "flex", flexDirection: "column" }}>
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-          }}
-        >
-          <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-            <AccentDot />
-            <MonoLabel color={OG_COLORS.ink}>Writing</MonoLabel>
-          </div>
-          <MonoLabel>
-            {`${formatDate(publishedAt)} · ${post.readingTime} min read`}
-          </MonoLabel>
+        <div style={{ fontSize: 26, color: OG_COLORS.slate }}>
+          {`${formatDate(publishedAt)}, ${post.readingTime} min read`}
         </div>
-
         <div
           style={{
             display: "block",
-            marginTop: 56,
-            fontFamily: "Instrument Serif",
+            marginTop: 24,
             fontSize,
-            lineHeight: 1.04,
-            letterSpacing: "-0.02em",
+            fontWeight: 600,
+            lineHeight: 1.08,
+            letterSpacing: "-0.045em",
             lineClamp: 3,
           }}
         >
@@ -93,40 +89,16 @@ export async function GET(
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          paddingTop: 28,
-          borderTop: `1px solid ${OG_COLORS.rule}`,
+          fontSize: 28,
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-          <div
-            style={{
-              width: 40,
-              height: 3,
-              backgroundColor: OG_COLORS.accent,
-            }}
-          />
-          <div
-            style={{
-              display: "flex",
-              fontFamily: "Geist",
-              fontWeight: 500,
-              fontSize: 28,
-            }}
-          >
-            {DATA.name}
-          </div>
-          <div
-            style={{
-              display: "flex",
-              fontFamily: "Geist",
-              fontSize: 28,
-              color: OG_COLORS.muted,
-            }}
-          >
+          <div style={{ fontWeight: 600 }}>{DATA.name}</div>
+          <div style={{ color: OG_COLORS.slate }}>
             {`${CURRENT_ROLE.title} at ${CURRENT_ROLE.company}`}
           </div>
         </div>
-        <MonoLabel>{DOMAIN}</MonoLabel>
+        <div style={{ color: OG_COLORS.action }}>{DOMAIN}</div>
       </div>
     </div>,
     { ...OG_SIZE, fonts },

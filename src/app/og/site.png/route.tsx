@@ -3,10 +3,9 @@ import path from "node:path";
 import { ImageResponse } from "next/og";
 import { CURRENT_ROLE, DATA } from "@/data/resume";
 import {
-  AccentDot,
   DOMAIN,
+  flowImage,
   loadOgFonts,
-  MonoLabel,
   OG_COLORS,
   OG_SIZE,
 } from "../_lib/shared";
@@ -26,32 +25,30 @@ export async function GET() {
         width: "100%",
         height: "100%",
         display: "flex",
-        backgroundColor: OG_COLORS.paper,
+        flexDirection: "column",
+        position: "relative",
+        backgroundColor: OG_COLORS.ground,
         color: OG_COLORS.ink,
-        padding: 72,
-        gap: 64,
+        fontFamily: "DM Sans",
+        padding: "64px 80px",
       }}
     >
-      <div
-        style={{
-          flex: 1,
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-        }}
-      >
-        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-          <AccentDot />
-          <MonoLabel>{DOMAIN}</MonoLabel>
-        </div>
-
+      {/* biome-ignore lint/performance/noImgElement: ImageResponse renders plain img */}
+      <img
+        src={flowImage()}
+        alt=""
+        width={1280}
+        height={300}
+        style={{ position: "absolute", left: -40, bottom: -36 }}
+      />
+      <div style={{ display: "flex", justifyContent: "space-between" }}>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div
             style={{
-              fontFamily: "Instrument Serif",
-              fontSize: 132,
-              lineHeight: 0.95,
-              letterSpacing: "-0.025em",
+              fontSize: 112,
+              fontWeight: 600,
+              lineHeight: 1,
+              letterSpacing: "-0.06em",
             }}
           >
             {DATA.name}
@@ -59,48 +56,31 @@ export async function GET() {
           <div
             style={{
               marginTop: 28,
-              fontFamily: "Geist",
-              fontSize: 34,
-              lineHeight: 1.3,
-              color: OG_COLORS.muted,
+              fontSize: 36,
+              fontWeight: 500,
+              letterSpacing: "-0.03em",
             }}
           >
             {`${CURRENT_ROLE.title} at ${CURRENT_ROLE.company}`}
           </div>
+          <div style={{ marginTop: 14, fontSize: 28, color: OG_COLORS.slate }}>
+            {DATA.intro}
+          </div>
+          <div style={{ marginTop: 36, fontSize: 24, color: OG_COLORS.action }}>
+            {DOMAIN}
+          </div>
         </div>
-
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: 20,
-            paddingTop: 28,
-            borderTop: `1px solid ${OG_COLORS.rule}`,
-          }}
-        >
-          <MonoLabel>{DATA.location}</MonoLabel>
-          <MonoLabel color={OG_COLORS.rule}>/</MonoLabel>
-          <MonoLabel>Agentic AI in production</MonoLabel>
-        </div>
-      </div>
-
-      <div
-        style={{
-          display: "flex",
-          width: 363,
-          height: 486,
-          borderRadius: 28,
-          overflow: "hidden",
-          border: `1px solid ${OG_COLORS.rule}`,
-        }}
-      >
         {/* biome-ignore lint/performance/noImgElement: ImageResponse renders plain img */}
         <img
           src={portraitSrc}
           alt=""
-          width={363}
-          height={486}
-          style={{ width: 363, height: 486, objectFit: "cover" }}
+          width={232}
+          height={232}
+          style={{
+            borderRadius: 232,
+            objectFit: "cover",
+            objectPosition: "center 28%",
+          }}
         />
       </div>
     </div>,

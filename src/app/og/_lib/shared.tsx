@@ -1,88 +1,45 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { drawSystem, VIEW_BOX } from "@/components/home/hero/system-form";
 import { DATA } from "@/data/resume";
+import { lightToken } from "@/lib/tokens";
 
 /** Shared pieces for the generated Open Graph cards (1200×630). */
 
 export const OG_SIZE = { width: 1200, height: 630 } as const;
 
+/** The renderer cannot parse oklch(), so tokens arrive converted to sRGB. */
 export const OG_COLORS = {
-  paper: "#fbfaf8",
-  ink: "#181715",
-  muted: "#6b6964",
-  rule: "#e3e0da",
-  accent: "#c8381c",
+  ground: lightToken("ground"),
+  ink: lightToken("ink"),
+  slate: lightToken("slate"),
+  edge: lightToken("edge"),
+  action: lightToken("action"),
+  second: lightToken("second"),
 } as const;
 
 export const DOMAIN = new URL(DATA.url).hostname.replace(/^www\./, "");
 
 const FONT_DIR = path.join(process.cwd(), "src/assets/fonts");
 
-type OgFont = {
-  name: string;
-  data: Buffer;
-  weight: 400 | 500;
-  style: "normal" | "italic";
-};
-
-async function font(
-  file: string,
-  name: string,
-  weight: 400 | 500,
-  style: "normal" | "italic" = "normal",
-): Promise<OgFont> {
-  return {
-    name,
-    data: await readFile(path.join(FONT_DIR, file)),
-    weight,
-    style,
-  };
-}
-
-export function loadOgFonts(): Promise<OgFont[]> {
-  return Promise.all([
-    font("InstrumentSerif-Regular.woff", "Instrument Serif", 400),
-    font("InstrumentSerif-Italic.woff", "Instrument Serif", 400, "italic"),
-    font("Geist-Regular.woff", "Geist", 400),
-    font("Geist-Medium.woff", "Geist", 500),
-    font("GeistMono-Regular.woff", "Geist Mono", 400),
-  ]);
-}
-
-/** Small vermilion dot, the same mark the site header uses. */
-export function AccentDot({ size = 14 }: { size?: number }) {
-  return (
-    <div
-      style={{
-        width: size,
-        height: size,
-        borderRadius: size,
-        backgroundColor: OG_COLORS.accent,
-      }}
-    />
+export function loadOgFonts() {
+  return Promise.all(
+    ([400, 500, 600] as const).map(async (weight) => ({
+      name: "DM Sans",
+      data: await readFile(path.join(FONT_DIR, `DMSans-${weight}.woff`)),
+      weight,
+      style: "normal" as const,
+    })),
   );
 }
 
-/** Mono, uppercase, tracked label. */
-export function MonoLabel({
-  children,
-  color = OG_COLORS.muted,
-}: {
-  children: React.ReactNode;
-  color?: string;
-}) {
-  return (
-    <div
-      style={{
-        display: "flex",
-        fontFamily: "Geist Mono",
-        fontSize: 22,
-        letterSpacing: "0.12em",
-        textTransform: "uppercase",
-        color,
-      }}
-    >
-      {children}
-    </div>
+/** The hero's request flow with one path, as an image for the card. */
+export function flowImage(): string {
+  const tones = [OG_COLORS.action, OG_COLORS.second, OG_COLORS.ink];
+  const lines = drawSystem(0).replace(
+    /class="t(\d)( line)?"/g,
+    (_, tone) => `stroke="${tones[Number(tone)]}"`,
   );
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${VIEW_BOX}" preserveAspectRatio="none" width="820" height="500" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-dasharray="0.1 3.4">${lines}</svg>`;
+  return `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`;
 }
