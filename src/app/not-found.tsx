@@ -2,7 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import "./not-found.css";
 
-export const metadata: Metadata = { title: "Page not found" };
+export const metadata: Metadata = {
+  title: "Page not found",
+  robots: { index: false },
+  // Without this it would carry the home page's address
+  openGraph: { title: "Page not found" },
+};
 
 export default function NotFound() {
   return (
