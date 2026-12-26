@@ -2,11 +2,15 @@ import Link from "next/link";
 import { Story } from "@/components/blog/story";
 import { getBlogPosts } from "@/data/blog";
 import { buildWritingTimeline } from "@/data/medium";
+import { DATA } from "@/data/resume";
+import { postSlug } from "@/lib/morph";
 import "./writing.css";
 
 const SHOWN = 5;
 
 export async function Writing() {
+  // Projects above already carry the names of their posts
+  const projects = DATA.projects.map((project) => postSlug(project.href));
   const items = buildWritingTimeline(await getBlogPosts()).slice(0, SHOWN);
   return (
     <section id="writing" aria-labelledby="writing-title" className="writing">
@@ -21,7 +25,11 @@ export async function Writing() {
         </div>
         <ol>
           {items.map((item) => (
-            <Story key={item.key} item={item} />
+            <Story
+              key={item.key}
+              item={item}
+              morph={!projects.includes(postSlug(item.href))}
+            />
           ))}
         </ol>
       </div>

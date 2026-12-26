@@ -93,23 +93,50 @@
 
 /* ----------------------------------------------------------- benchmark */
 
-.bench {
-  max-width: 30rem;
-  margin-top: 1rem;
-  font-size: 0.875rem;
+/* The same shape as the screenshot beside it, so nothing is ever cut */
+.showcase .media-frame {
+  aspect-ratio: 1.6;
 }
 
-.projects .card .bench p {
-  margin-bottom: 0.375rem;
-  font-size: 0.875rem;
+.bench {
+  container-type: inline-size;
+}
+
+.bench-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  padding: 7% 8%;
+  color: var(--slate);
+  font-size: clamp(0.8125rem, 3.1cqw, 1.125rem);
+  font-variant-numeric: tabular-nums;
+}
+
+.projects .card .bench-card p {
+  color: inherit;
+  font-size: inherit;
+  line-height: 1.4;
+}
+
+.projects .card .bench-card .bench-label {
+  color: var(--ink);
+  font-size: clamp(1.125rem, 5.55cqw, 2rem);
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.05em;
+}
+
+.projects .card .bench-card .bench-detail {
+  margin: 0.25em 0 1.5em;
 }
 
 .bench li {
   display: grid;
-  grid-template-columns: 2.75rem 1fr 3.75rem;
+  grid-template-columns: 3.4em 1fr 3.8em;
   align-items: center;
-  gap: 0.75rem;
-  line-height: 1.5rem;
+  gap: 1em;
+  line-height: 2.25em;
 }
 
 .bench li > :last-child {
@@ -117,20 +144,19 @@
 }
 
 .bench-track {
-  height: 0.5rem;
+  height: 0.9em;
 }
 
 .bench-bar {
   display: block;
   height: 100%;
-  border-radius: 2px;
   background: var(--slate);
   transform-origin: left;
 }
 
 .bench li:first-child {
   color: var(--action);
-  font-weight: 610;
+  font-weight: 680;
 }
 
 .bench li:first-child .bench-bar {
@@ -168,6 +194,10 @@
 
   .media-panel {
     aspect-ratio: 1.68;
+  }
+
+  .bench-card {
+    padding: 6% 7%;
   }
 
   .project-row {

@@ -24,7 +24,6 @@ export function Education() {
                 src={entry.logoUrl}
                 name={entry.school}
                 scale={entry.logoScale}
-                size={46}
               />
             </span>
             <p className="timeline-dates">

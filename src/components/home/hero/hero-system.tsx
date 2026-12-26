@@ -1,69 +1,70 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { HeroCanvas } from "./hero-canvas";
-import { drawSystem, FULL_SYSTEM, VIEW_BOX } from "./system-form";
+import {
+  dustSvg,
+  FULL_SYSTEM,
+  posterSvg,
+  VIEW_BOX,
+} from "@/lib/motion/geometry";
 
-interface Area {
-  label: string;
-  effect: string;
-}
+/* Built here, on both sides, so the markup is not repeated in the page data */
+const POSTER = posterSvg(FULL_SYSTEM);
+const DUST = dustSvg();
 
 /**
- * The theme drawing and its six switches. The server renders the full system;
- * each button takes its area out of the flow or puts it back.
+ * Markup of the theme drawing and its six switches, showing the full running
+ * system. src/lib/motion/hero.ts drives it after hydration: it owns the
+ * buttons' pressed state, the status line and the play control, so this
+ * component holds no state and never renders twice.
  */
-export function HeroSystem({ areas }: { areas: readonly Area[] }) {
-  const [state, setState] = useState(FULL_SYSTEM);
-  const [touched, setTouched] = useState(false);
-  const drawing = useMemo(() => drawSystem(state), [state]);
-  const active = areas.filter((_, i) => state & (1 << i));
-
+export function HeroSystem({ areas }: { areas: readonly string[] }) {
   return (
-    <figure className="system" data-hero-system>
+    <figure className="system">
       <div className="system-stage" data-hero-stage aria-hidden>
         <svg
           className="system-drawing"
-          data-hero-fallback
+          data-hero-poster
           viewBox={VIEW_BOX}
           preserveAspectRatio="none"
           focusable="false"
-          dangerouslySetInnerHTML={{ __html: drawing }}
+          dangerouslySetInnerHTML={{ __html: POSTER }}
         />
-        <HeroCanvas state={state} touched={touched} onStateChange={setState} />
+        <svg
+          className="system-dust"
+          viewBox={VIEW_BOX}
+          preserveAspectRatio="none"
+          focusable="false"
+          dangerouslySetInnerHTML={{ __html: DUST }}
+        />
+        <canvas data-hero-canvas />
       </div>
       <figcaption className="system-note">
-        <span>
-          Simulated requests.
-          <span className="needs-js"> Switch any area off or on.</span>
-        </span>
-        {/* The pause or replay control of the animated drawing goes here */}
-        <span data-hero-controls />
+        <span className="needs-js">Choose how simulated requests move.</span>
+        <span className="no-js">Simulated requests.</span>
+        <button
+          type="button"
+          className="control system-play"
+          data-hero-play
+          hidden
+        >
+          Replay
+        </button>
       </figcaption>
       <ul className="areas" aria-label="Areas in the drawing">
-        {areas.map((area, i) => (
-          <li key={area.label}>
+        {areas.map((label) => (
+          <li key={label}>
             <button
               type="button"
               className="control area"
-              aria-pressed={Boolean(state & (1 << i))}
-              data-area={i}
-              onClick={() => {
-                setTouched(true);
-                setState((current) => current ^ (1 << i));
-              }}
+              aria-pressed="true"
+              data-area
             >
-              {area.label}
+              {label}
             </button>
           </li>
         ))}
       </ul>
-      <p className="sr-only" role="status">
-        {touched
-          ? active.map((area) => area.effect).join(" ") ||
-            "Requests follow one path."
-          : ""}
-      </p>
+      <p className="sr-only" role="status" aria-live="off" data-hero-status />
     </figure>
   );
 }

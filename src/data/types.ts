@@ -11,7 +11,7 @@ export interface WorkEntry {
   /** Bullets separated by newlines, each starting with "• " */
   description: string;
   logoUrl?: string;
-  /** Share of the logo tile the mark fills; 1 for marks with their own ground */
+  /** Share of the logo tile the mark fills, when not the usual 0.64 */
   logoScale?: number;
   /** Name shown on the page when it differs from `company` */
   heading?: string;
@@ -33,6 +33,8 @@ export interface EducationEntry {
 
 export interface ProjectBenchmark {
   label: string;
+  /** What was measured, on what */
+  detail: string;
   runs: readonly { tool: string; ms: number; value: string }[];
 }
 

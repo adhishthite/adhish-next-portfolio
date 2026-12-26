@@ -16,25 +16,19 @@ export const DATA = {
   intro: "I take AI systems from demo to production.",
   /** What follows it there */
   background:
-    "Earlier I led AI engineering at Elastic and spent four years on fraud and identity models at Synapse. I also build my own tools, including Tok, ocloc and MenuStat.",
+    "I led AI engineering at Elastic and spent four years building fraud and identity models at Synapse. I also make my own tools, including Tok, ocloc and MenuStat.",
   avatarUrl: "/portrait.jpg",
   /**
    * The six areas the hero drawing switches on. Order matters: it is the bit
-   * order of the drawing state in src/components/home/hero/system-form.ts.
+   * order of the drawing state in src/lib/motion/geometry.ts.
    */
   areas: [
     { label: "Architecture", effect: "Requests split and rejoin." },
-    { label: "Scalability", effect: "Additional lanes carry more requests." },
-    { label: "Security", effect: "A gate redirects blocked requests." },
-    { label: "Governance", effect: "The log records each request." },
-    {
-      label: "Evals",
-      effect: "A check sends answers back for another pass.",
-    },
-    {
-      label: "Harness engineering",
-      effect: "The flow calls tools and reads memory.",
-    },
+    { label: "Scalability", effect: "Parallel paths carry more requests." },
+    { label: "Security", effect: "Security checks requests." },
+    { label: "Governance", effect: "Governance records each request." },
+    { label: "Evals", effect: "Evals check answers." },
+    { label: "Harness engineering", effect: "The harness calls tools." },
   ],
   /**
    * Headline areas of expertise, shown as the large blocks in the Expertise
@@ -201,7 +195,7 @@ export const DATA = {
       location: "Mumbai, India",
       title: "Sr. Forward Deployed Engineer (AI)",
       logoUrl: "/google.svg",
-      logoScale: 0.6,
+      logoScale: 0.62,
       note: "Taking AI systems from demo to production. Working on architecture, scalability, security, governance, evals, and harness engineering.",
       start: "Jan 2027",
       end: "Present",
@@ -217,8 +211,8 @@ export const DATA = {
       location: "Mumbai, India",
       title: "Sr. AI Architect",
       logoUrl: "/google.svg",
-      logoScale: 0.6,
-      note: "As Sr. AI Architect, I helped enterprise teams deploy Gemini on Google Cloud.",
+      logoScale: 0.62,
+      note: "I helped teams deploy Gemini on Google Cloud.",
       start: "Jun 2026",
       end: "Dec 2026",
       summary:
@@ -234,7 +228,6 @@ export const DATA = {
       title: "Codex Ambassador",
       logoUrl: "/openai.svg",
       logoScale: 0.62,
-      heading: "OpenAI Codex Ambassador",
       note: "I test early Codex releases on my own engineering work and give feedback to OpenAI.",
       start: "Apr 2026",
       end: "Present",
@@ -252,7 +245,7 @@ export const DATA = {
       logoUrl: "/elastic.svg",
       logoScale: 0.66,
       heading: "Elastic",
-      note: "As Lead AI Engineer, I helped lead ElasticGPT, our internal assistant, which had passed 80,000 conversations by June 2025.",
+      note: "I helped lead ElasticGPT, our internal assistant, which had passed 80,000 conversations by June 2025.",
       start: "Feb 2024",
       end: "May 2026",
       summary:
@@ -268,7 +261,7 @@ export const DATA = {
       title: "Senior Machine Learning Engineer",
       logoUrl: "/synapse.jpeg",
       heading: "Synapse Financial Technologies",
-      note: "As a Senior Machine Learning Engineer, I built models to assess sign-up risk, detect fraud and verify identities.",
+      note: "I built models to assess sign-up risk, detect fraud and verify identities.",
       start: "Nov 2019",
       end: "Feb 2024",
       summary:
@@ -331,7 +324,7 @@ export const DATA = {
       location: "Charlotte, NC",
       title: "Graduate Research Assistant",
       logoUrl: "/uncc.png",
-      logoScale: 0.72,
+      logoScale: 0.66,
       compact: true,
       start: "Feb 2018",
       end: "June 2018",
@@ -378,7 +371,7 @@ export const DATA = {
       href: "https://charlotte.edu",
       degree: "Master of Science in Computer Science",
       logoUrl: "/uncc.png",
-      logoScale: 0.72,
+      logoScale: 0.66,
       start: "2017",
       end: "2019",
     },
@@ -387,7 +380,7 @@ export const DATA = {
       href: "http://www.unipune.ac.in",
       degree: "Bachelor of Engineering in Computer Engineering",
       logoUrl: "/unipune.jpg",
-      logoScale: 0.86,
+      logoScale: 0.72,
       start: "2010",
       end: "2014",
     },
@@ -567,11 +560,10 @@ export const DATA = {
       description:
         "ocloc was the fastest lines-of-code counter in my December 2026 benchmarks. It beat scc and tokei in 35 of 35 runs on Linux and macOS.",
       href: "/blog/ocloc/",
-      image: "/projects/ocloc-benchmarks.webp",
-      darkImage: "/projects/ocloc-benchmarks-dark.webp",
       /** ocloc 2.1.0 README, 8-vCPU Linux machine */
       benchmark: {
-        label: "Time to count the Linux kernel",
+        label: "Counting the Linux kernel",
+        detail: "85,300 files on 8 vCPUs",
         runs: [
           { tool: "ocloc", ms: 236, value: "236 ms" },
           { tool: "scc", ms: 824, value: "824 ms" },
@@ -579,6 +571,7 @@ export const DATA = {
         ],
       },
       links: [
+        { label: "How I built the first version", href: "/blog/ocloc/" },
         {
           label: "Code on GitHub",
           href: "https://github.com/adhishthite/ocloc",
@@ -593,7 +586,7 @@ export const DATA = {
       title: "MenuStat",
       year: "2026",
       description:
-        "I keep one live number in my Mac’s menu bar. A click shows the other four readings and the apps using the most.",
+        "I keep one live number in my Mac’s menu bar. A click shows the other four readings and which apps are using the most CPU and memory.",
       href: "/blog/menustat/",
       image: "/projects/menustat-panel.webp",
       links: [
@@ -615,7 +608,7 @@ export const DATA = {
       title: "convex-jina",
       year: "2026",
       description:
-        "A Convex component that caches the pages and search results it fetches through Jina AI.",
+        "Convex caches the pages and search results I fetch with Jina.",
       href: "/blog/convex-jina/",
       links: [],
     },

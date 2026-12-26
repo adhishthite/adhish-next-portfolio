@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MDXRemote, type MDXRemoteProps } from "next-mdx-remote/rsc";
+import { ViewTransition } from "react";
 import rehypePrettyCode, {
   type Options as PrettyCodeOptions,
 } from "rehype-pretty-code";
@@ -24,6 +25,7 @@ import { LazyMermaid } from "@/components/mermaid-loader";
 import { getAdjacentPosts, getBlogPosts, getPost } from "@/data/blog";
 import { CURRENT_ROLE, DATA } from "@/data/resume";
 import { codeTheme } from "@/lib/code-theme";
+import { morphName } from "@/lib/morph";
 import { postShareImage } from "@/lib/og";
 import { getLocalImageSize, rehypeImageSize } from "@/lib/rehype-image-size";
 import { remarkMermaid } from "@/lib/remark-mermaid";
@@ -161,16 +163,18 @@ function HeroImage({
     Math.min(HERO_WIDTH, (MAX_HERO_HEIGHT * size.width) / size.height),
   );
   return (
-    <div className="post-hero" data-project={slug}>
-      <Image
-        src={src}
-        alt={alt}
-        width={size.width}
-        height={size.height}
-        preload
-        sizes={`(min-width: 850px) ${display}px, 90vw`}
-        style={{ maxWidth: display }}
-      />
+    <div className="post-hero">
+      <ViewTransition {...morphName("art", slug)}>
+        <Image
+          src={src}
+          alt={alt}
+          width={size.width}
+          height={size.height}
+          preload
+          sizes={`(min-width: 850px) ${display}px, 90vw`}
+          style={{ maxWidth: display }}
+        />
+      </ViewTransition>
     </div>
   );
 }
@@ -239,11 +243,13 @@ export default async function BlogPostPage({ params }: { params: Params }) {
               <Link href="/blog/" className="control text-link !justify-start">
                 All writing
               </Link>
-              <h1>{title}</h1>
+              <ViewTransition {...morphName("title", slug)}>
+                <h1>{title}</h1>
+              </ViewTransition>
               {summary && <p className="post-summary">{summary}</p>}
               <div className="byline">
                 <Avatar size={44} />
-                <p>
+                <p className="byline-name">
                   <strong>{DATA.name}</strong>
                   <span>
                     {CURRENT_ROLE.title} at {CURRENT_ROLE.company}

@@ -78,7 +78,7 @@
 }
 
 /* The name takes the room beside the portrait, so it never drops under it */
-.byline p:first-of-type {
+.byline-name {
   flex: 1 1 12rem;
   min-width: 0;
 }
@@ -90,7 +90,7 @@
   object-position: center 28%;
 }
 
-.byline strong {
+.byline-name strong {
   display: block;
   font-weight: 640;
 }

@@ -6,7 +6,7 @@ interface LogoProps {
   src?: string;
   /** Only used for the initial; the name is always printed beside the logo */
   name: string;
-  /** Share of the tile the mark fills; 1 for marks with their own ground */
+  /** Share of the tile the mark fills */
   scale?: number;
   /** Tile edge in px */
   size?: number;
@@ -21,7 +21,7 @@ interface LogoProps {
 export function Logo({
   src,
   name,
-  scale = 1,
+  scale = 0.64,
   size = 44,
   className,
 }: LogoProps) {
@@ -38,7 +38,7 @@ export function Logo({
           alt=""
           width={inner}
           height={inner}
-          className="object-contain"
+          className="rounded-[5px] object-contain"
           style={{ width: inner, height: inner }}
         />
       ) : (

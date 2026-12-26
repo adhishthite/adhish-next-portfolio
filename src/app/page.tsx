@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Education } from "@/components/home/education";
 import { Experience } from "@/components/home/experience";
 import { Hero } from "@/components/home/hero/hero";
+import { HomeMotion } from "@/components/home/home-motion";
 import { Projects } from "@/components/home/projects";
 import { Writing } from "@/components/home/writing";
 import { DATA } from "@/data/resume";
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   return (
-    <main>
+    <main data-home>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -30,6 +31,7 @@ export default function HomePage() {
       <Experience />
       <Writing />
       <Education />
+      <HomeMotion effects={DATA.areas.map((area) => area.effect)} />
     </main>
   );
 }

@@ -118,6 +118,7 @@ export default async function BlogIndexPage() {
                   item={item}
                   dateOptions={{ month: "short", day: "numeric" }}
                   showReadingTime
+                  morph={!pinned.some((post) => item.key === post.slug)}
                 />
               ))}
             </ol>

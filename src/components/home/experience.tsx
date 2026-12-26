@@ -16,13 +16,8 @@ function bullets(description: string): string[] {
 
 function Node({ entry }: { entry: WorkEntry }) {
   return (
-    <span className="timeline-node" data-timeline-node>
-      <Logo
-        src={entry.logoUrl}
-        name={entry.company}
-        scale={entry.logoScale}
-        size={entry.compact ? 34 : 46}
-      />
+    <span className="timeline-node">
+      <Logo src={entry.logoUrl} name={entry.company} scale={entry.logoScale} />
     </span>
   );
 }
@@ -40,7 +35,8 @@ function Role({ entry }: { entry: WorkEntry }) {
       <Dates entry={entry} />
       <div className="timeline-body">
         <h3>{entry.heading ?? entry.company}</h3>
-        <p>{entry.note ?? entry.title}</p>
+        <p className="timeline-title">{entry.title}</p>
+        {entry.note && <p>{entry.note}</p>}
       </div>
     </>
   );
@@ -83,13 +79,11 @@ export function Experience() {
       <h2 id="experience-title" className="section-title">
         Experience
       </h2>
-      {/*
-        Hooks for motion: [data-timeline] is the list, [data-timeline-line]
-        draws down it (scale it on the Y axis, origin top), and each
-        [data-timeline-item] carries a [data-timeline-node] on the line.
-      */}
       <div className="timeline" data-timeline>
-        <span aria-hidden className="timeline-line" data-timeline-line />
+        {/* The line draws down it as the page scrolls */}
+        <span aria-hidden className="timeline-track">
+          <span className="timeline-line" data-timeline-line />
+        </span>
         <ol>
           {work.map((entry) => (
             <li
@@ -97,7 +91,6 @@ export function Experience() {
               className={
                 entry.compact ? "timeline-item compact" : "timeline-item"
               }
-              data-timeline-item
             >
               {entry.compact ? (
                 <CompactRole entry={entry} />

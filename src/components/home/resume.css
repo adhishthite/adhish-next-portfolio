@@ -7,23 +7,39 @@
   padding: 4.6875rem 0;
 }
 
-/*
- * Columns: dates, logo, text. The logo column carries the timeline line, so
- * the DOM order (logo, dates, text) is placed with grid areas.
- */
-.timeline-row {
+/* Columns: logo on the line, dates, text */
+.timeline,
+.schools {
   --node-column: 2.875rem;
-  --date-column: 9.375rem;
+  --date-column: 9.5625rem;
+  --column-gap: 1rem;
+}
+
+.timeline-row {
+  position: relative;
   display: grid;
-  grid-template-columns: var(--date-column) var(--node-column) minmax(0, 1fr);
-  grid-template-areas: "dates node body";
-  column-gap: 1.25rem;
+  grid-template-columns: var(--node-column) var(--date-column) minmax(0, 1fr);
+  grid-template-areas: "node dates body";
+  column-gap: var(--column-gap);
   align-items: start;
+}
+
+/* A rule under the dates and text of each full row, clear of the line */
+.timeline-item:not(.compact, :last-child) .timeline-row::after,
+.schools li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: calc(var(--node-column) + var(--column-gap));
+  height: 1px;
+  background: var(--edge);
 }
 
 .timeline-node {
   grid-area: node;
   position: relative;
+  z-index: 1;
   display: flex;
   justify-content: center;
   padding-top: 1.25rem;
@@ -42,7 +58,6 @@
   grid-area: body;
   min-width: 0;
   padding: 1.25rem 0;
-  border-bottom: 1px solid var(--edge);
 }
 
 .timeline-body h3 {
@@ -60,38 +75,47 @@
   text-wrap: pretty;
 }
 
+.timeline-body .timeline-title {
+  margin-top: 0.125rem;
+}
+
 .timeline {
   position: relative;
 }
 
-/* Centred under the logo column: dates + gap + half a node */
-.timeline-line {
+/* From the centre of the first logo to the centre of the last */
+.timeline-track {
   position: absolute;
-  top: 2.5rem;
-  bottom: 1.5rem;
-  left: calc(9.375rem + 1.25rem + 2.875rem / 2 - 1px);
+  top: 2.625rem;
+  bottom: 1.75rem;
+  left: calc(var(--node-column) / 2 - 1px);
   width: 2px;
-  border-radius: 1px;
   background: var(--edge);
+}
+
+.timeline-line {
+  display: block;
+  height: 100%;
+  background: var(--action);
   transform-origin: top;
 }
 
 /* ------------------------------------------------------------- compact */
 
+.compact .timeline-row {
+  align-items: center;
+}
+
 .compact .timeline-node {
-  padding-top: 0.5rem;
+  padding-block: 0.25rem;
 }
 
 .compact .timeline-dates {
-  padding-top: 0.875rem;
+  padding-top: 0;
 }
 
 .compact .timeline-body {
-  display: flex;
-  align-items: center;
-  min-height: 3.125rem;
   padding: 0.375rem 0;
-  border: 0;
 }
 
 .compact .timeline-body h3 {
@@ -134,7 +158,7 @@
 }
 
 .timeline-details {
-  margin-left: calc(9.375rem + 2.875rem + 2.5rem);
+  margin-left: calc(2.875rem + 9.5625rem + 2rem);
   padding: 0.125rem 0 1rem;
   color: var(--slate);
   font-size: 1rem;
@@ -151,14 +175,59 @@
   margin-top: 0.25rem;
 }
 
-/* ----------------------------------------------------------- education */
+/* Dates move above the text when the column gets narrow */
+@media (max-width: 70rem) {
+  .timeline-row {
+    grid-template-columns: var(--node-column) minmax(0, 1fr);
+    grid-template-areas:
+      "node dates"
+      "node body";
+    grid-template-rows: auto 1fr;
+    column-gap: 0.875rem;
+  }
 
-.schools .timeline-row {
-  grid-template-columns: var(--date-column) var(--node-column) minmax(0, 1fr);
-}
+  .timeline,
+  .schools {
+    --column-gap: 0.875rem;
+  }
 
-.schools li:last-child .timeline-body {
-  border-bottom: 0;
+  .timeline-node {
+    align-self: start;
+    padding-top: 1rem;
+  }
+
+  .timeline-track {
+    top: 2.375rem;
+  }
+
+  .timeline-dates {
+    padding-top: 0.875rem;
+    font-size: 0.875rem;
+  }
+
+  .timeline-body {
+    padding: 0.125rem 0 0.9375rem;
+  }
+
+  .compact .timeline-row {
+    align-items: start;
+  }
+
+  .compact .timeline-node {
+    padding-block: 0.5rem 0.25rem;
+  }
+
+  .compact .timeline-dates {
+    padding-top: 0.5rem;
+  }
+
+  .compact .timeline-body {
+    padding: 0 0 0.625rem;
+  }
+
+  .timeline-details {
+    margin-left: 3.75rem;
+  }
 }
 
 @media (max-width: 53.124rem) {
@@ -171,51 +240,7 @@
     margin-bottom: 1.5rem;
   }
 
-  /* Logo on the left, dates above the text */
-  .timeline-row,
-  .schools .timeline-row {
-    --node-column: 2.875rem;
-    grid-template-columns: var(--node-column) minmax(0, 1fr);
-    grid-template-areas:
-      "node dates"
-      "node body";
-    grid-template-rows: auto 1fr;
-    column-gap: 0.875rem;
-  }
-
-  .timeline-node {
-    align-self: start;
-    padding-top: 0.875rem;
-  }
-
-  .timeline-dates,
-  .compact .timeline-dates {
-    padding-top: 0.875rem;
-    font-size: 0.875rem;
-  }
-
-  .timeline-body {
-    padding: 0.125rem 0 0.9375rem;
-  }
-
   .timeline-body p {
     font-size: 1rem;
-  }
-
-  .compact .timeline-node {
-    padding-top: 0.875rem;
-  }
-
-  .compact .timeline-body {
-    min-height: 0;
-    padding: 0 0 0.625rem;
-  }
-
-  .timeline-line {
-    left: calc(2.875rem / 2 - 1px);
-  }
-
-  .timeline-details {
-    margin-left: 3.75rem;
   }
 }

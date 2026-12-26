@@ -1,38 +1,47 @@
 import Image from "next/image";
+import { ViewTransition } from "react";
 import type { Project } from "@/data/types";
+import { morphName } from "@/lib/morph";
 import { cn } from "@/lib/utils";
 
-/**
- * A project's picture in a fixed frame.
- *
- * Hooks for motion: [data-media-frame] clips, [data-media-layer] is free to
- * move inside it, and data-project names the pair for view transitions.
- */
+/** A project's picture in a fixed frame. */
 export function ProjectMedia({
   project,
   sizes,
   className,
+  motion,
+  morphTo,
 }: {
   project: Project;
   sizes: string;
   className?: string;
+  /** How the picture moves on scroll; see src/lib/motion/project-media.ts */
+  motion: "settle" | "rise";
+  /** Slug of the post whose lead image this picture morphs into */
+  morphTo?: string;
 }) {
-  const { image, darkImage, title } = project;
+  const { image, darkImage } = project;
   if (!image) return null;
+  const picture = (
+    <Image
+      src={image}
+      alt=""
+      fill
+      sizes={sizes}
+      className={darkImage ? "dark:hidden" : undefined}
+      data-motion={motion}
+    />
+  );
   return (
-    <span
-      className={cn("media-frame", className)}
-      data-media-frame
-      data-project={title}
-    >
-      <span className="media-layer" data-media-layer>
-        <Image
-          src={image}
-          alt=""
-          fill
-          sizes={sizes}
-          className={darkImage ? "dark:hidden" : undefined}
-        />
+    <span className={cn("media-frame", className)} data-media-frame>
+      <span className="media-layer">
+        {morphTo ? (
+          <ViewTransition {...morphName("art", morphTo)}>
+            {picture}
+          </ViewTransition>
+        ) : (
+          picture
+        )}
         {darkImage && (
           <Image
             src={darkImage}
@@ -40,6 +49,7 @@ export function ProjectMedia({
             fill
             sizes={sizes}
             className="hidden dark:block"
+            data-motion={motion}
           />
         )}
       </span>

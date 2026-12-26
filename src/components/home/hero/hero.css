@@ -13,13 +13,13 @@
   position: relative;
   z-index: 1;
   min-width: 0;
-  padding: 2.6875rem 0 3.75rem;
+  padding: 1.6875rem 0 2.8125rem;
 }
 
 .hero-portrait {
-  width: 7.625rem;
-  height: 7.625rem;
-  margin-bottom: 1.75rem;
+  width: 6.8125rem;
+  height: 6.8125rem;
+  margin-bottom: 1.375rem;
   border-radius: 50%;
   object-fit: cover;
   object-position: center 28%;
@@ -35,7 +35,7 @@
 
 .hero-role {
   max-width: 23em;
-  margin: 1.1875rem 0 0.25rem;
+  margin: 0.9375rem 0 0;
   font-size: clamp(1.25rem, 1.7vw, 1.5625rem);
   font-weight: 560;
   line-height: 1.35;
@@ -48,28 +48,28 @@
 
 .hero-employer img {
   display: inline-block;
-  width: 0.8em;
-  height: 0.8em;
-  margin-right: 0.18em;
-  vertical-align: -0.03em;
+  width: 0.86em;
+  height: 0.86em;
+  margin-right: 0.16em;
+  vertical-align: -0.1em;
 }
 
 .hero-sentence {
-  max-width: 24em;
-  margin: 0.875rem 0 0.5rem;
-  font-size: clamp(1.125rem, 1.43vw, 1.3125rem);
-  font-weight: 520;
-  line-height: 1.45;
-  letter-spacing: -0.022em;
-  text-wrap: pretty;
+  max-width: 94%;
+  margin: 1.5rem 0 0.5625rem;
+  font-size: clamp(1.3125rem, 1.82vw, 1.75rem);
+  font-weight: 590;
+  line-height: 1.24;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
 }
 
 .hero-background {
-  max-width: 31em;
-  margin-bottom: 1.5rem;
+  max-width: min(94%, 53ch);
+  margin-bottom: 1.4375rem;
   color: var(--slate);
-  font-size: clamp(1rem, 1.15vw, 1.0625rem);
-  line-height: 1.55;
+  font-size: clamp(1rem, 1.27vw, 1.1875rem);
+  line-height: 1.49;
   text-wrap: pretty;
 }
 
@@ -84,18 +84,20 @@
 /* ------------------------------------------------------------- drawing */
 
 .system {
-  align-self: center;
+  align-self: start;
   min-width: 0;
   margin: 0;
   padding: 0 0 2.75rem;
 }
 
+/* Scroll depth turns and advances the whole stage */
 .system-stage {
   position: relative;
   width: 126%;
   margin-left: -4%;
   aspect-ratio: 820 / 420;
   pointer-events: none;
+  transform-origin: 5% 100%;
 }
 
 .system-stage > * {
@@ -106,37 +108,74 @@
   height: 100%;
 }
 
-/* The request stream fades in at its start instead of beginning on an edge */
-.system-drawing {
-  mask-image: linear-gradient(to right, transparent, var(--ink) 9%);
-}
-
-.system-stage[data-live] .system-drawing {
-  visibility: hidden;
-}
-
-/* Dashed round caps draw each line as a row of points */
 .system-drawing polyline {
   fill: none;
-  stroke-width: 2.4;
+}
+
+.system-dust {
+  visibility: hidden;
+  opacity: 0.48;
+}
+
+.system-dust path {
+  stroke-width: 3.2;
   stroke-linecap: round;
-  stroke-dasharray: 0.1 3.1;
 }
 
-.system-drawing .line {
-  stroke-dasharray: 0.1 3;
-}
-
-.system-drawing .t0 {
+.system-stage :is(polyline, path).t0 {
   stroke: var(--action);
 }
 
-.system-drawing .t1 {
+.system-stage :is(polyline, path).t1 {
   stroke: var(--second);
 }
 
-.system-drawing .t2 {
-  stroke: var(--ink);
+.system-stage canvas {
+  visibility: hidden;
+}
+
+/* The opening starts from loose points; then the particle scene takes over */
+.system-stage[data-state="opening"] .system-drawing {
+  visibility: hidden;
+}
+
+.system-stage[data-state="opening"] .system-dust {
+  visibility: visible;
+}
+
+.system-stage[data-state="live"] .system-drawing {
+  visibility: hidden;
+}
+
+.system-stage[data-state="live"] canvas {
+  visibility: visible;
+}
+
+/*
+ * Before the script arrives, show the loose points where the opening will
+ * play, so the finished drawing does not flash first. If the script never
+ * comes, the drawing appears after six seconds.
+ */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .system-stage:not([data-mounted]) .system-drawing {
+    animation: system-wait 6s step-end;
+  }
+
+  .system-stage:not([data-mounted]) .system-dust {
+    animation: system-loose 6s step-end;
+  }
+}
+
+@keyframes system-wait {
+  from {
+    visibility: hidden;
+  }
+}
+
+@keyframes system-loose {
+  from {
+    visibility: visible;
+  }
 }
 
 .system-note {
@@ -148,6 +187,39 @@
   min-height: 2.75rem;
   color: var(--slate);
   font-size: 0.875rem;
+}
+
+.system-note .no-js {
+  display: none;
+}
+
+.system-play {
+  flex: none;
+  justify-content: flex-start;
+  gap: 0.375rem;
+  width: 5.875rem;
+  color: var(--action);
+  font-weight: 610;
+  white-space: nowrap;
+}
+
+.system-play::before {
+  content: "↻" / "";
+  display: grid;
+  place-items: center;
+  width: 1.125rem;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.system-play[data-playing]::before {
+  content: "Ⅱ" / "";
+  font-size: 0.9375rem;
+}
+
+.system-play[data-paused]::before {
+  content: "▷" / "";
+  font-size: 0.9375rem;
 }
 
 .areas {
@@ -179,6 +251,7 @@
   height: 0.875rem;
   border: 1.5px solid currentColor;
   border-radius: 3px;
+  transition: transform 140ms var(--ease-out);
 }
 
 .area[aria-pressed="true"] {
@@ -187,8 +260,27 @@
 }
 
 .area[aria-pressed="true"]::before {
+  border: 0;
   background: var(--action);
   clip-path: polygon(0 41%, 14% 29%, 38% 53%, 84% 5%, 100% 21%, 39% 87%);
+  transform: scale(1.11);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .area:hover::before {
+    transform: scale(1.18);
+  }
+
+  .system-play:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .area::before {
+    transition: none;
+  }
 }
 
 @media (max-width: 70rem) {
@@ -212,13 +304,13 @@
   }
 
   .hero-intro {
-    padding: 1.1875rem 0 0;
+    padding: 0.875rem 0 0;
   }
 
   .hero-portrait {
-    width: 5.375rem;
-    height: 5.375rem;
-    margin-bottom: 1rem;
+    width: 4.875rem;
+    height: 4.875rem;
+    margin-bottom: 0.875rem;
   }
 
   .hero-name {
@@ -228,28 +320,30 @@
   }
 
   .hero-role {
-    margin-top: 0.8125rem;
+    margin-top: 0.625rem;
     font-size: 1.1875rem;
   }
 
   .hero-sentence {
-    max-width: 28em;
-    margin: 0.625rem 0 0.375rem;
-    font-size: 1.0625rem;
+    max-width: 100%;
+    margin: 1.125rem 0 0.4375rem;
+    font-size: 1.3125rem;
   }
 
   .hero-background {
+    max-width: 51ch;
     margin-bottom: 1rem;
-    font-size: 0.9375rem;
+    font-size: 1rem;
+    line-height: 1.43;
   }
 
   .system {
-    padding: 0.375rem 0 1.5625rem;
+    padding: 1rem 0 1.5625rem;
   }
 
   .system-stage {
-    width: 116%;
-    margin-left: -6%;
+    width: 108%;
+    margin-left: -2%;
     aspect-ratio: 820 / 436;
   }
 
@@ -279,8 +373,12 @@
 
 /* Without JavaScript the switches are a plain list of the six areas */
 @media (scripting: none) {
-  .system .needs-js {
+  .system-note .needs-js {
     display: none;
+  }
+
+  .system-note .no-js {
+    display: inline;
   }
 
   .area {

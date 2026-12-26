@@ -1,14 +1,17 @@
 import Link from "next/link";
+import { ViewTransition } from "react";
 import { ProjectMedia } from "@/components/project-media";
 import { DATA } from "@/data/resume";
 import type { Project, ProjectBenchmark } from "@/data/types";
+import { morphName, postSlug } from "@/lib/morph";
 import "./projects.css";
 
 const projects: readonly Project[] = DATA.projects;
 
 function TitleLink({ project }: { project: Project }) {
   const external = project.href.startsWith("http");
-  return (
+  const slug = postSlug(project.href);
+  const heading = (
     <h3 className="card-title">
       <Link
         href={project.href}
@@ -19,50 +22,66 @@ function TitleLink({ project }: { project: Project }) {
       </Link>
     </h3>
   );
+  if (!slug) return heading;
+  return (
+    <ViewTransition {...morphName("title", slug)}>{heading}</ViewTransition>
+  );
 }
 
-function ExtraLinks({ title, links }: { title: string; links: Project["links"] }) {
-  if (links.length === 0) return null;
+function ExtraLinks({ project }: { project: Project }) {
+  if (project.links.length === 0) return null;
   return (
     <ul className="project-links">
-      {links.map((link) => (
-        <li key={link.href} className="card-extra">
-          <a
-            href={link.href}
-            target="_blank"
-            rel="noopener"
-            className="text-link inline-flex min-h-8 items-center"
-          >
-            {link.label}
-            <span className="sr-only">: {title}</span>
-          </a>
-        </li>
-      ))}
+      {project.links.map((link) => {
+        const className = "text-link inline-flex min-h-8 items-center";
+        return (
+          <li key={link.href} className="card-extra">
+            {link.href.startsWith("http") ? (
+              <a
+                href={link.href}
+                target="_blank"
+                rel="noopener"
+                className={className}
+              >
+                {link.label}
+                <span className="sr-only">: {project.title}</span>
+              </a>
+            ) : (
+              <Link href={link.href} className={className}>
+                {link.label}
+              </Link>
+            )}
+          </li>
+        );
+      })}
     </ul>
   );
 }
 
-/** Bars in proportion to the measured times. */
+/** The measured times as bars in proportion, standing in for a picture. */
 function Benchmark({ benchmark }: { benchmark: ProjectBenchmark }) {
   const slowest = Math.max(...benchmark.runs.map((run) => run.ms));
   return (
-    <div className="bench" data-benchmark>
-      <p>{benchmark.label}</p>
-      <ul>
-        {benchmark.runs.map((run) => (
-          <li key={run.tool}>
-            <span>{run.tool}</span>
-            <span aria-hidden className="bench-track">
-              <span
-                className="bench-bar"
-                data-bar
-                style={{ transform: `scaleX(${run.ms / slowest})` }}
-              />
-            </span>
-            <span className="tabular-nums">{run.value}</span>
-          </li>
-        ))}
-      </ul>
+    <div className="media-frame bench" data-media-frame>
+      <div className="bench-card" data-motion="chart">
+        <p className="bench-label">{benchmark.label}</p>
+        <p className="bench-detail">{benchmark.detail}</p>
+        <ul>
+          {benchmark.runs.map((run) => (
+            <li key={run.tool}>
+              <span>{run.tool}</span>
+              <span aria-hidden className="bench-track">
+                <span
+                  className="bench-bar"
+                  data-bar={run.ms}
+                  style={{ width: `${(run.ms / slowest) * 100}%` }}
+                />
+              </span>
+              <span>{run.value}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }
@@ -92,14 +111,18 @@ export function Projects() {
       <div className="showcase">
         {[first, second].map((project) => (
           <article key={project.title} className="card">
-            <ProjectMedia
-              project={project}
-              sizes="(min-width: 850px) min(41vw, 600px), 88vw"
-            />
+            {project.benchmark ? (
+              <Benchmark benchmark={project.benchmark} />
+            ) : (
+              <ProjectMedia
+                project={project}
+                motion="settle"
+                sizes="(min-width: 850px) min(41vw, 600px), 88vw"
+              />
+            )}
             <TitleLink project={project} />
             <p>{project.description}</p>
-            {project.benchmark && <Benchmark benchmark={project.benchmark} />}
-            <ExtraLinks title={project.title} links={project.links} />
+            <ExtraLinks project={project} />
           </article>
         ))}
       </div>
@@ -107,13 +130,15 @@ export function Projects() {
       <article className="card project-wide">
         <ProjectMedia
           project={third}
+          motion="rise"
           sizes="(min-width: 850px) min(31vw, 450px), 66vw"
           className="media-panel"
+          morphTo={postSlug(third.href)}
         />
         <div>
           <TitleLink project={third} />
           <p>{third.description}</p>
-          <ExtraLinks title={third.title} links={third.links} />
+          <ExtraLinks project={third} />
         </div>
       </article>
 

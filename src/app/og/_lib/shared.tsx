@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { drawSystem, VIEW_BOX } from "@/components/home/hero/system-form";
 import { DATA } from "@/data/resume";
+import { posterSvg, VIEW_BOX } from "@/lib/motion/geometry";
 import { lightToken } from "@/lib/tokens";
 
 /** Shared pieces for the generated Open Graph cards (1200×630). */
@@ -33,13 +33,13 @@ export function loadOgFonts() {
   );
 }
 
-/** The hero's request flow with one path, as an image for the card. */
+/** The hero's request stream without its loops, as an image for the card. */
 export function flowImage(): string {
-  const tones = [OG_COLORS.action, OG_COLORS.second, OG_COLORS.ink];
-  const lines = drawSystem(0).replace(
-    /class="t(\d)( line)?"/g,
+  const tones = [OG_COLORS.action, OG_COLORS.second];
+  const lines = posterSvg(0).replace(
+    /class="t(\d)"/g,
     (_, tone) => `stroke="${tones[Number(tone)]}"`,
   );
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${VIEW_BOX}" preserveAspectRatio="none" width="820" height="500" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-dasharray="0.1 3.4">${lines}</svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${VIEW_BOX}" preserveAspectRatio="none" width="820" height="500" fill="none">${lines}</svg>`;
   return `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`;
 }

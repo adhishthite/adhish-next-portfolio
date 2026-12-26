@@ -49,7 +49,7 @@ export function Hero() {
             </a>
           </div>
         </div>
-        <HeroSystem areas={DATA.areas} />
+        <HeroSystem areas={DATA.areas.map((area) => area.label)} />
       </div>
     </section>
   );

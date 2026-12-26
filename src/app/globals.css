@@ -157,7 +157,7 @@
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    border-radius: 10px;
+    border-radius: 50%;
     background: var(--tile);
     color: var(--tile-ink);
   }
@@ -244,10 +244,6 @@
     flex-wrap: wrap;
     column-gap: 1.625rem;
     font-weight: 580;
-  }
-
-  .site-footer-row .control {
-    min-width: 1.5rem;
   }
 
   @media (max-width: 70rem) {
@@ -339,6 +335,11 @@
     font-weight: 580;
   }
 
+  /* Text decides the width, so the gaps between links are equal */
+  .site-footer-row .control {
+    min-width: 0;
+  }
+
   /* An inline text link in the action colour */
   .text-link {
     color: var(--action);
@@ -427,11 +428,50 @@
 }
 
 /*
- * Theme switch: the toggle runs it through the View Transitions API, so the
- * whole page crossfades once.
+ * View transitions. The theme toggle runs one, so the whole page crossfades
+ * once. Page changes morph a post's picture and title (src/lib/morph.ts).
  */
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation-duration: 160ms;
   animation-timing-function: var(--ease-out);
+}
+
+::view-transition-group(.morph),
+::view-transition-group(.morph-title) {
+  animation-duration: 290ms;
+  animation-timing-function: var(--ease-in-out);
+}
+
+/* The picture and the title keep their shape while the box changes */
+::view-transition-old(.morph),
+::view-transition-new(.morph) {
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+::view-transition-old(.morph-title) {
+  display: none;
+}
+
+::view-transition-new(.morph-title) {
+  height: 100%;
+  object-fit: contain;
+  object-position: left top;
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    /* biome-ignore lint/complexity/noImportantStyles: must beat every morph rule */
+    animation: none !important;
+  }
+}
+
+/* Lenis eases the scroll itself on the home page */
+html.lenis {
+  scroll-behavior: auto;
 }
