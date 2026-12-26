@@ -84,6 +84,11 @@
     outline-offset: 3px;
     border-radius: 5px;
   }
+
+  /* A section that took focus from an in-page link is not a control */
+  [data-hash-target]:focus {
+    outline: none;
+  }
 }
 
 @layer components {

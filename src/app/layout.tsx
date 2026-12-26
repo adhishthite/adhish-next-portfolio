@@ -2,6 +2,7 @@ import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { DM_Mono, DM_Sans } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
+import { HashLinks } from "@/components/hash-links";
 import { SiteHeader } from "@/components/site-header";
 import { ThemeProvider } from "@/components/theme-provider";
 import { CURRENT_ROLE, DATA } from "@/data/resume";
@@ -102,6 +103,7 @@ export default function RootLayout({
           <SiteHeader />
           <div id="main">{children}</div>
           <SiteFooter />
+          <HashLinks />
         </ThemeProvider>
         <Analytics />
       </body>
