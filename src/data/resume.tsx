@@ -10,7 +10,7 @@ export const DATA = {
   url: "https://www.adhishthite.com",
   location: "Pune, India",
   locationLink: "https://www.google.com/maps/place/pune",
-  description: `Sr. AI Architect at Google. ${YEARS_OF_EXPERIENCE}+ years in applied AI, now focused on enterprise AI architecture and agentic AI in production.`,
+  description: `Sr. Forward Deployed Engineer (AI) at Google. ${YEARS_OF_EXPERIENCE}+ years in applied AI, now focused on enterprise AI architecture and agentic AI in production.`,
   summary: `I help enterprises put Gemini and the rest of Google's AI stack into production. Most of my work starts where the demo ends: architecture, evaluation, latency and cost, the things that decide whether a model or a harness holds up in front of real customers. Before Google I led AI engineering at Elastic and spent four years building fraud, sign-up risk and identity-verification models at Synapse. I'm also one of OpenAI's Codex Ambassadors, testing pre-release models against real engineering work.`,
   avatarUrl: "/portrait.jpg",
   /**
@@ -177,14 +177,28 @@ export const DATA = {
       href: "https://google.com",
       badges: [],
       location: "Mumbai, India",
+      title: "Sr. Forward Deployed Engineer (AI)",
+      logoUrl: "/google.svg",
+      start: "Jan 2027",
+      end: "Present",
+      summary:
+        "Building AI systems with Google's enterprise customers across architecture, evals, harness engineering, security, governance, and scaling.",
+      description:
+        "• Building AI systems with Google's enterprise customers.\n• Working on architecture, evals, harness engineering, security, governance, and scaling.",
+    },
+    {
+      company: "Google",
+      href: "https://google.com",
+      badges: [],
+      location: "Mumbai, India",
       title: "Sr. AI Architect",
       logoUrl: "/google.svg",
       start: "Jun 2026",
-      end: "Present",
+      end: "Dec 2026",
       summary:
-        "Helping enterprises adopt Google's AI platform, bringing Gemini and the wider Google AI stack into production.",
+        "Helped enterprises adopt Google's AI platform, bringing Gemini and the wider Google AI stack into production.",
       description:
-        "• Working with enterprise teams to architect and deliver AI solutions on Google Cloud, centered on Gemini and Google's latest models.\n• Translating Google's AI research and platform capabilities into production systems that fit real business needs.",
+        "• Worked with enterprise teams to architect and deliver AI solutions on Google Cloud, centered on Gemini and Google's latest models.\n• Translated Google's AI research and platform capabilities into production systems that fit real business needs.",
     },
     {
       company: "OpenAI",

@@ -38,9 +38,9 @@ The `work` array is **ordered newest-first by start date**. Each entry:
   href: "https://google.com",          // company site or LinkedIn
   badges: [],                          // e.g. ["Internship"], ["Ambassador"]
   location: "Mumbai, India",           // or "Remote"
-  title: "Sr. AI Architect",
+  title: "Sr. Forward Deployed Engineer (AI)",
   logoUrl: "/google.svg",              // local file in public/ (see Logos)
-  start: "Jun 2026",                   // "Mon YYYY"
+  start: "Jan 2027",                   // "Mon YYYY"
   end: "Present",                      // "Present" for current, else "Mon YYYY"
   summary: "One-line role scope.",
   description:
