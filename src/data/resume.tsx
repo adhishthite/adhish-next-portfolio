@@ -224,9 +224,9 @@ export const DATA = {
       start: "Feb 2024",
       end: "May 2026",
       summary:
-        "Leading the design and deployment of innovative AI solutions that drive generative AI initiatives.",
+        "Led the design and deployment of innovative AI solutions that drove generative AI initiatives.",
       description:
-        "• Leading the design and deployment of innovative AI solutions that drive generative AI initiatives.\n• Steering teams to integrate advanced machine learning techniques with customer-centric software features.\n• Shaping product strategy and influencing the broader technical roadmap at Elastic.",
+        "• Helped lead ElasticGPT, Elastic's internal AI assistant, which had passed 80,000 conversations by June 2025.\n• Led the design and deployment of innovative AI solutions that drove generative AI initiatives.\n• Steered teams to integrate advanced machine learning techniques with customer-centric software features.\n• Shaped product strategy and influenced the broader technical roadmap at Elastic.",
     },
     {
       company: "Synapse Financial Technologies Inc.",
