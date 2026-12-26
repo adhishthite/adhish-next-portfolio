@@ -1,0 +1,452 @@
+/* The visible window over the drawing. Pointing at a part narrows it. */
+@property --from {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 0%;
+}
+
+@property --to {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 100%;
+}
+
+@layer page {
+  .hero {
+    /* Height of the drawing. One drawing unit is 1/300 of it. */
+    --h: min(calc((100vw - 2 * var(--gutter)) / 4.66), 38svh, 25rem);
+    --u: calc(var(--h) / 300);
+    --face: calc(var(--h) * 0.66);
+    --part: calc(var(--u) * 185);
+    position: relative;
+    padding-bottom: 3rem;
+  }
+
+  .intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    column-gap: 3rem;
+    padding-top: clamp(1.5rem, 5svh, 4rem);
+  }
+
+  .hero h1 {
+    grid-column: 1 / -1;
+    max-width: 11.6em;
+    font-size: clamp(2.75rem, 1.35rem + 5vw, 6.25rem);
+    line-height: 0.94;
+    letter-spacing: -0.022em;
+  }
+
+  .hero .role {
+    margin-top: 1.5rem;
+    font-size: 1.375rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .hero .summary {
+    grid-column: 1;
+    max-width: 39rem;
+    margin-top: 0.35rem;
+    font-size: 1.1875rem;
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+
+  .acts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .system {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--face) calc(var(--u) * 90) minmax(0, 1fr);
+    grid-template-rows: var(--h) auto;
+    margin-top: clamp(1rem, 3svh, 2.5rem);
+  }
+
+  .portrait {
+    grid-area: 1 / 1;
+    align-self: center;
+    position: relative;
+    z-index: 2;
+    width: var(--face);
+    height: var(--face);
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: 50% 26%;
+    scale: 1;
+  }
+
+  .drawing {
+    grid-area: 1 / 2 / 2 / 4;
+    position: relative;
+    height: var(--h);
+    width: calc(100% + (100vw - 100%) / 2);
+  }
+
+  .flow {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+
+  .flow svg,
+  .flow canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+  }
+
+  .flow svg {
+    width: calc(var(--u) * 1900);
+    max-width: none;
+    overflow: visible;
+  }
+
+  .flow canvas {
+    width: 100%;
+    opacity: 0;
+  }
+
+  .system-lines path,
+  .flow canvas {
+    transition: opacity 900ms var(--ease-in-out);
+  }
+
+  .system[data-live] {
+    .system-lines path:not(.stop) {
+      opacity: 0;
+    }
+
+    canvas {
+      opacity: 1;
+    }
+  }
+
+  .pause {
+    margin-top: -0.7rem;
+    color: var(--ink);
+  }
+
+  .system:not([data-live]) .pause {
+    visibility: hidden;
+  }
+
+  .flow path,
+  .flow rect {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.15;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .flow .route-1 {
+    color: var(--route-1);
+  }
+
+  .flow .route-2 {
+    color: var(--route-2);
+  }
+
+  .flow .route-3 {
+    color: var(--route-3);
+  }
+
+  .flow .stop {
+    stroke-width: 7;
+    stroke-linecap: round;
+  }
+
+  .flow .bars {
+    stroke-width: 4;
+    stroke-linecap: round;
+  }
+
+  .flow .node {
+    fill: var(--ground);
+    stroke-width: 3;
+  }
+
+  .flow .checks {
+    stroke-width: 7;
+    stroke-linecap: round;
+  }
+
+  .demo-line {
+    position: absolute;
+    inset: calc(50% - 2px) 0 auto 0;
+    height: 4px;
+    margin-left: -2px;
+    background: var(--ink);
+    transform-origin: 0 50%;
+  }
+
+  .areas {
+    grid-area: 2 / 3;
+    display: grid;
+    grid-template-columns: repeat(6, var(--part));
+    padding-top: 0.75rem;
+  }
+
+  .areas li {
+    padding-right: 1.1rem;
+  }
+
+  .areas h2 {
+    font-size: 1.1875rem;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  .areas li:last-child h2 {
+    white-space: nowrap;
+  }
+
+  .areas a {
+    display: inline-block;
+    padding-block: 0.3rem;
+    color: var(--quiet);
+    font-size: 1rem;
+    line-height: 1.35;
+    text-wrap: pretty;
+  }
+
+  .legend {
+    grid-area: 2 / 1 / 3 / 3;
+    display: flex;
+    align-items: start;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem 0 0;
+    color: var(--quiet);
+    font-size: 1rem;
+    line-height: 1.35;
+  }
+
+  .legend p {
+    max-width: 10rem;
+  }
+
+  /* Point at a part, or tab to its link, and the others step back */
+  .flow {
+    --rest: oklch(0 0 0 / 0.2);
+    mask-image: linear-gradient(
+      90deg,
+      var(--rest) var(--from),
+      oklch(0 0 0) var(--from) var(--to),
+      var(--rest) var(--to)
+    );
+    mask-size: calc(var(--u) * 1900) 100%;
+    mask-repeat: no-repeat;
+    transition:
+      --from 160ms var(--ease-out),
+      --to 160ms var(--ease-out);
+  }
+
+  .system:has(.areas li:nth-child(1) :focus-visible) .flow {
+    --from: 4.74%;
+    --to: 14.47%;
+  }
+
+  .system:has(.areas li:nth-child(2) :focus-visible) .flow {
+    --from: 14.47%;
+    --to: 24.21%;
+  }
+
+  .system:has(.areas li:nth-child(3) :focus-visible) .flow {
+    --from: 24.21%;
+    --to: 33.95%;
+  }
+
+  .system:has(.areas li:nth-child(4) :focus-visible) .flow {
+    --from: 33.95%;
+    --to: 43.68%;
+  }
+
+  .system:has(.areas li:nth-child(5) :focus-visible) .flow {
+    --from: 43.68%;
+    --to: 53.42%;
+  }
+
+  .system:has(.areas li:nth-child(6) :focus-visible) .flow {
+    --from: 53.42%;
+    --to: 64%;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .system:has(.areas li:nth-child(1):hover) .flow {
+      --from: 4.74%;
+      --to: 14.47%;
+    }
+
+    .system:has(.areas li:nth-child(2):hover) .flow {
+      --from: 14.47%;
+      --to: 24.21%;
+    }
+
+    .system:has(.areas li:nth-child(3):hover) .flow {
+      --from: 24.21%;
+      --to: 33.95%;
+    }
+
+    .system:has(.areas li:nth-child(4):hover) .flow {
+      --from: 33.95%;
+      --to: 43.68%;
+    }
+
+    .system:has(.areas li:nth-child(5):hover) .flow {
+      --from: 43.68%;
+      --to: 53.42%;
+    }
+
+    .system:has(.areas li:nth-child(6):hover) .flow {
+      --from: 53.42%;
+      --to: 64%;
+    }
+  }
+
+  /* The demo runs first, then the parts arrive one at a time */
+  @media (prefers-reduced-motion: no-preference) {
+    .demo-line {
+      animation: demo 700ms var(--ease-in-out) both;
+    }
+
+    .flow {
+      animation: grow 3.6s 900ms var(--ease-in-out) both;
+    }
+
+    @keyframes demo {
+      from {
+        transform: scaleX(0);
+      }
+    }
+
+    @keyframes grow {
+      0% {
+        clip-path: inset(0 calc(100% - var(--u) * 90) 0 0);
+      }
+
+      14% {
+        clip-path: inset(0 calc(100% - var(--u) * 275) 0 0);
+      }
+
+      28% {
+        clip-path: inset(0 calc(100% - var(--u) * 460) 0 0);
+      }
+
+      42% {
+        clip-path: inset(0 calc(100% - var(--u) * 645) 0 0);
+      }
+
+      56% {
+        clip-path: inset(0 calc(100% - var(--u) * 830) 0 0);
+      }
+
+      70% {
+        clip-path: inset(0 calc(100% - var(--u) * 1015) 0 0);
+      }
+
+      85%,
+      100% {
+        clip-path: inset(0 0 0 0);
+      }
+    }
+  }
+
+  /* Narrow: the same drawing turned to run down the page */
+  @media (max-width: 68.74rem) {
+    .hero {
+      --h: clamp(8.5rem, 22vw, 10.5rem);
+      --face: calc(var(--h) * 0.8);
+    }
+
+    .intro {
+      display: block;
+    }
+
+    .hero .role {
+      margin-top: 1.25rem;
+      font-size: 1.25rem;
+    }
+
+    .acts {
+      margin-top: 1.5rem;
+    }
+
+    .system {
+      grid-template-columns: var(--h) minmax(0, 1fr);
+      grid-template-rows: auto calc(var(--h) * 4);
+      column-gap: 1.25rem;
+      margin-top: 2.5rem;
+    }
+
+    .portrait {
+      grid-area: 1 / 1;
+      justify-self: center;
+    }
+
+    .legend {
+      grid-area: 1 / 2;
+      align-items: center;
+      align-self: center;
+      padding: 0;
+    }
+
+    .pause {
+      margin-block: 0;
+    }
+
+    .demo-line {
+      height: 3px;
+    }
+
+    .flow .bars {
+      stroke-width: 3;
+    }
+
+    .flow .node {
+      stroke-width: 2.5;
+    }
+
+    .flow .checks {
+      stroke-width: 5;
+    }
+
+    .drawing {
+      grid-area: 2 / 1;
+      left: 100%;
+      width: calc(var(--h) * 4);
+      transform-origin: 0 0;
+      rotate: 90deg;
+    }
+
+    /* The lines leave under the last part */
+    .drawing::after {
+      content: "";
+      position: absolute;
+      inset: 0 0 0 auto;
+      width: 12%;
+      background: linear-gradient(90deg in oklch, transparent, var(--ground));
+    }
+
+    .areas {
+      grid-area: 2 / 2;
+      grid-template-columns: minmax(0, 1fr);
+      grid-auto-rows: var(--part);
+      padding-top: calc(var(--u) * 90);
+    }
+
+    .areas li {
+      align-content: center;
+      padding-right: 0;
+    }
+
+    .areas a {
+      padding-block: 0.2rem;
+    }
+  }
+}

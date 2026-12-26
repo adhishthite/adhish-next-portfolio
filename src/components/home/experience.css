@@ -1,0 +1,302 @@
+@layer page {
+  .work {
+    --line: 5px;
+  }
+
+  .role-item {
+    color: var(--ink);
+  }
+
+  .role-item[data-kind="job"] {
+    --hue: var(--route-2);
+  }
+
+  .role-item[data-kind="study"] {
+    --hue: var(--route-3);
+  }
+
+  .role-item[data-kind="community"] {
+    --hue: var(--route-1);
+  }
+
+  .role-item h3 {
+    font-size: 2.625rem;
+  }
+
+  .role-item:first-child h3 {
+    font-size: clamp(2.75rem, 1.9rem + 2.4vw, 4.5rem);
+  }
+
+  .role-item.older h3 {
+    font-size: 2rem;
+  }
+
+  .role-item .where {
+    margin-top: 0.4rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .role-item .when {
+    color: var(--quiet);
+    font-size: 1rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .role-item .what {
+    max-width: 34rem;
+    margin-top: 0.6rem;
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+
+  .branch {
+    fill: none;
+    stroke: var(--hue);
+    stroke-width: 4;
+  }
+
+  /* A list down the line. Also what reduced motion and no JS get. */
+  .work .pin {
+    max-width: calc(var(--page) + 2 * var(--gutter));
+    margin-inline: auto;
+    padding: clamp(3rem, 8svh, 6rem) var(--gutter);
+  }
+
+  .work .track {
+    position: relative;
+    margin-top: 2rem;
+  }
+
+  .work .axis {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: var(--line);
+    background: var(--ink);
+  }
+
+  .work ol {
+    display: grid;
+    gap: 2.75rem;
+  }
+
+  .role-item {
+    position: relative;
+    padding-left: 3rem;
+  }
+
+  .role-item .branch {
+    position: absolute;
+    top: -0.55rem;
+    left: 2px;
+    width: 40px;
+    height: 28px;
+    scale: 1 1;
+  }
+
+  /* Tall windows have room for larger text */
+  @media (min-width: 68.75rem) and (min-height: 52rem) {
+    .role-item {
+      font-size: 1.25rem;
+    }
+
+    .role-item h3 {
+      font-size: 3.25rem;
+    }
+
+    .role-item:first-child h3 {
+      font-size: 5rem;
+    }
+
+    .role-item.older h3 {
+      font-size: 2.5rem;
+    }
+
+    .role-item .when {
+      font-size: 1.125rem;
+    }
+
+    .role-item .what {
+      max-width: 36rem;
+    }
+  }
+
+  /* Sideways: the page scrolls down and the roles move left */
+  @media (min-width: 68.75rem) and (min-height: 46rem) and (prefers-reduced-motion: no-preference) {
+    :root[data-axis] .work {
+      --track: calc(221rem + 2 * var(--gutter));
+      --travel: calc(var(--track) - 100vw);
+      --mid: max(51svh, 26.5rem);
+      height: calc(100svh + var(--travel));
+      view-timeline: --work block;
+
+      .pin {
+        position: sticky;
+        top: 0;
+        max-width: none;
+        height: 100svh;
+        padding: 0;
+        overflow: hidden;
+      }
+
+      .section-title {
+        position: absolute;
+        top: clamp(1.25rem, 4svh, 2.75rem);
+        left: var(--gutter);
+      }
+
+      .track {
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: var(--track);
+        margin: 0;
+        will-change: transform;
+      }
+
+      .axis {
+        inset: calc(var(--mid) - var(--line) / 2) 0 auto 0;
+        width: auto;
+        height: var(--line);
+        transform-origin: 0 50%;
+      }
+
+      ol {
+        display: block;
+      }
+
+      .role-item {
+        position: absolute;
+        left: calc(var(--gutter) + var(--at) * 1rem);
+        width: calc(var(--wide) * 1rem);
+        padding: 0 0 0 56px;
+      }
+
+      /* Below the line, then above it, in turn */
+      .role-item:nth-child(odd) {
+        top: var(--mid);
+        padding-top: 3.4rem;
+      }
+
+      .role-item:nth-child(even) {
+        bottom: calc(100% - var(--mid));
+        padding-bottom: 3.4rem;
+      }
+
+      .branch {
+        top: 0;
+        left: 0;
+        width: 56px;
+        height: 40px;
+        overflow: visible;
+      }
+
+      .role-item:nth-child(even) .branch {
+        top: auto;
+        bottom: 0;
+        scale: 1 -1;
+      }
+
+      .role-item::before {
+        content: "";
+        position: absolute;
+        left: 54px;
+        right: 2.5rem;
+        top: 37px;
+        height: 4px;
+        border-radius: 3px;
+        background: var(--hue);
+      }
+
+      .role-item:nth-child(even)::before {
+        top: auto;
+        bottom: 37px;
+      }
+
+      .role-item:nth-child(1) {
+        --at: 0;
+        --wide: 48;
+      }
+
+      .role-item:nth-child(2) {
+        --at: 28;
+        --wide: 34;
+      }
+
+      .role-item:nth-child(3) {
+        --at: 50;
+        --wide: 35;
+      }
+
+      .role-item:nth-child(4) {
+        --at: 66;
+        --wide: 38;
+      }
+
+      .role-item:nth-child(5) {
+        --at: 87;
+        --wide: 38;
+      }
+
+      .role-item:nth-child(6) {
+        --at: 107;
+        --wide: 28;
+      }
+
+      .role-item:nth-child(7) {
+        --at: 124;
+        --wide: 30;
+      }
+
+      .role-item:nth-child(8) {
+        --at: 141;
+        --wide: 31;
+      }
+
+      .role-item:nth-child(9) {
+        --at: 155;
+        --wide: 30;
+      }
+
+      .role-item:nth-child(10) {
+        --at: 176;
+        --wide: 36;
+      }
+
+      .role-item:nth-child(11) {
+        --at: 186;
+        --wide: 35;
+      }
+    }
+
+    :root[data-axis="css"] .work {
+      .track {
+        animation: sideways linear both;
+        animation-timeline: --work;
+        /* A short rest on the newest role and on the oldest */
+        animation-range: contain 5% contain 97%;
+      }
+
+      .axis {
+        animation: extend linear both;
+        animation-timeline: --work;
+        animation-range: entry 35% entry 100%;
+      }
+    }
+
+    :root[data-axis="js"] .work .track {
+      transform: translate3d(calc(var(--progress, 0) * -1 * var(--travel)), 0, 0);
+    }
+
+    @keyframes sideways {
+      to {
+        transform: translate3d(calc(-1 * var(--travel)), 0, 0);
+      }
+    }
+
+    @keyframes extend {
+      from {
+        transform: scaleX(0);
+      }
+    }
+  }
+}

@@ -1,55 +1,45 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import localFont from "next/font/local";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { ThemeProvider } from "@/components/theme-provider";
-import { MEDIUM_PROFILE_URL } from "@/data/medium";
+import { SmoothScroll } from "@/components/smooth-scroll";
 import { CURRENT_ROLE, DATA } from "@/data/resume";
 import { siteOgImage } from "@/lib/og";
-import { cn } from "@/lib/utils";
+import { jsonLd, personNode, websiteNode } from "@/lib/structured-data";
+import { GROUND, HEAD_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
-const fontSans = Geist({
-  subsets: ["latin"],
-  variable: "--font-geist-sans",
+/** Anek Latin by Ek Type, cut down to the widths and weights used here. */
+const anek = localFont({
+  src: "../assets/fonts/AnekLatin-Variable.woff2",
+  variable: "--font-anek",
+  weight: "400 700",
+  declarations: [{ prop: "font-stretch", value: "75% 100%" }],
+  display: "swap",
 });
 
-const fontMono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-geist-mono",
-});
-
-const fontSerif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-instrument-serif",
-});
-
-const siteTitle = `${DATA.name} · ${CURRENT_ROLE.title}`;
+const siteTitle = `${DATA.name}, ${CURRENT_ROLE.title} at ${CURRENT_ROLE.company}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(DATA.url),
-  title: {
-    default: siteTitle,
-    template: `%s · ${DATA.name}`,
-  },
+  title: { default: siteTitle, template: `%s | ${DATA.name}` },
   description: DATA.description,
+  authors: [{ name: DATA.name, url: DATA.url }],
   alternates: {
     canonical: "/",
     types: {
-      "application/rss+xml": [{ url: "/rss.xml", title: `${DATA.name}` }],
+      "application/rss+xml": [{ url: "/rss.xml", title: DATA.name }],
     },
   },
   openGraph: {
     title: siteTitle,
     description: DATA.description,
-    url: DATA.url,
+    url: "/",
     siteName: DATA.name,
     locale: "en_US",
     type: "website",
-    images: [{ url: siteOgImage(), width: 1200, height: 630, alt: DATA.name }],
+    images: [{ url: siteOgImage(), width: 1200, height: 630, alt: siteTitle }],
   },
   twitter: {
     card: "summary_large_image",
@@ -73,65 +63,38 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fbfaf8" },
-    { media: "(prefers-color-scheme: dark)", color: "#100f0e" },
+    { media: "(prefers-color-scheme: light)", color: GROUND.light },
+    { media: "(prefers-color-scheme: dark)", color: GROUND.dark },
   ],
-};
-
-const personJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: DATA.name,
-  url: DATA.url,
-  image: `${DATA.url}${DATA.avatarUrl}`,
-  sameAs: [
-    DATA.contact.social.GitHub.url,
-    DATA.contact.social.LinkedIn.url,
-    DATA.contact.social.X.url,
-    MEDIUM_PROFILE_URL,
-  ],
-  jobTitle: CURRENT_ROLE.title,
-  worksFor: { "@type": "Organization", name: CURRENT_ROLE.company },
-  alumniOf: DATA.education.map((school) => ({
-    "@type": "EducationalOrganization",
-    name: school.school,
-  })),
-  knowsAbout: DATA.expertise.map((area) => area.title),
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
       lang="en"
-      className={cn(fontSans.variable, fontMono.variable, fontSerif.variable)}
+      className={anek.variable}
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: HEAD_SCRIPT }} />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+          dangerouslySetInnerHTML={{
+            __html: jsonLd(personNode(), websiteNode()),
+          }}
         />
       </head>
-      <body className="relative min-h-dvh bg-background font-sans">
-        <div
-          aria-hidden
-          className="grain pointer-events-none fixed inset-0 -z-10"
-        />
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          <a
-            href="#main"
-            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-foreground focus:px-4 focus:py-2 focus:text-sm focus:text-background"
-          >
-            Skip to content
-          </a>
-          <SiteHeader />
-          <div id="main">{children}</div>
-          <SiteFooter />
-        </ThemeProvider>
+      <body>
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
+        <SiteHeader name={DATA.name} items={DATA.navbar} />
+        {children}
+        <SiteFooter />
+        <SmoothScroll />
         <Analytics />
       </body>
     </html>

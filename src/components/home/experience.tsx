@@ -1,49 +1,48 @@
 import { DATA } from "@/data/resume";
-import { type ExperienceEntry, ExperienceItem } from "./experience-item";
-import { SectionHeading, sectionClass } from "./section-heading";
+import { Track } from "./track";
+import "./experience.css";
 
-const isEarlyRole = (entry: { badges: readonly string[] }) =>
-  entry.badges.some(
-    (badge) => badge === "Internship" || badge === "Assistantship",
-  );
+/** Roles from here on show one line of detail. */
+const OLDER = 5;
 
-const roles: ExperienceEntry[] = DATA.work.filter((w) => !isEarlyRole(w));
-const earlyRoles: ExperienceEntry[] = DATA.work.filter(isEarlyRole);
+const kind = (badge?: string) =>
+  badge === "Ambassador" ? "community" : badge ? "study" : "job";
 
 export function Experience() {
   return (
-    <section aria-labelledby="work-title" className={sectionClass}>
-      <SectionHeading
-        id="work-title"
-        anchor="work"
-        label="Experience"
-        title="Where I've worked"
-      />
-
-      <ul className="border-y border-border/60">
-        {roles.map((entry, index) => (
-          <ExperienceItem
-            key={`${entry.company}-${entry.start}`}
-            entry={entry}
-            defaultOpen={index === 0}
-          />
-        ))}
-      </ul>
-
-      {earlyRoles.length > 0 ? (
-        <div className="mt-12">
-          <h3 className="eyebrow mb-3">Internships &amp; research</h3>
-          <ul className="border-y border-border/60">
-            {earlyRoles.map((entry) => (
-              <ExperienceItem
-                key={`${entry.company}-${entry.start}`}
-                entry={entry}
-                compact
-              />
-            ))}
-          </ul>
-        </div>
-      ) : null}
-    </section>
+    <Track>
+      <h2 id="work-title" className="display section-title">
+        Experience
+      </h2>
+      <div className="track">
+        <div className="axis" />
+        <ol>
+          {DATA.work.map((role, i) => (
+            <li
+              key={`${role.company} ${role.start}`}
+              className={i < OLDER ? "role-item" : "role-item older"}
+              data-kind={kind(role.badges[0])}
+            >
+              <svg className="branch" viewBox="0 0 56 40" aria-hidden="true">
+                <path d="M0 0C28 0 20 39 56 39" />
+              </svg>
+              <h3 className="display">{role.title}</h3>
+              <p className="where">
+                <a href={role.href}>{role.company}</a>
+                {role.badges[0] === "Internship" && ", internship"}
+                {role.badges[0] === "Assistantship" && ", assistantship"}
+              </p>
+              <p className="when">
+                {role.start} to {role.end === "Present" ? "now" : role.end},{" "}
+                {role.location.replace(" [Remote]", ", remote")}
+              </p>
+              <p className="what">
+                {(i < OLDER ? role.points : role.points.slice(0, 1)).join(" ")}
+              </p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </Track>
   );
 }

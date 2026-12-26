@@ -1,162 +1,76 @@
-@import "tailwindcss" source(none);
-@source "../";
-@source "../../content";
+@import "./tokens.css";
 
-@plugin "@tailwindcss/typography";
+@layer reset, base, parts, page;
 
-/* `dark:` follows the .dark class that next-themes sets on <html> */
-@custom-variant dark (&:is(.dark *));
-
-/* The --font-geist-* and --font-instrument-serif values come from next/font */
-@theme static {
-  --font-sans:
-    var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif,
-    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-  --font-serif:
-    var(--font-instrument-serif), ui-serif, Georgia, Cambria, "Times New Roman",
-    Times, serif;
-  --font-mono:
-    var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco,
-    Consolas, "Liberation Mono", "Courier New", monospace;
-  --tracking-display: -0.035em;
-
-  /*
-   * Fixed rem line heights, so children with a smaller font size inherit the
-   * same line box. Tailwind's defaults are ratios.
-   */
-  --text-xs--line-height: 1rem;
-  --text-sm--line-height: 1.25rem;
-  --text-base--line-height: 1.5rem;
-  --text-lg--line-height: 1.75rem;
-  --text-xl--line-height: 1.75rem;
-  --text-2xl--line-height: 2rem;
-  --text-3xl--line-height: 2.25rem;
-  --text-4xl--line-height: 2.5rem;
-}
-
-/* `inline` so utilities resolve the token where they are used */
-@theme inline {
-  --color-border: hsl(var(--border));
-  --color-input: hsl(var(--input));
-  --color-ring: hsl(var(--ring));
-  --color-background: hsl(var(--background));
-  --color-foreground: hsl(var(--foreground));
-  --color-primary: hsl(var(--primary));
-  --color-primary-foreground: hsl(var(--primary-foreground));
-  --color-secondary: hsl(var(--secondary));
-  --color-secondary-foreground: hsl(var(--secondary-foreground));
-  --color-destructive: hsl(var(--destructive));
-  --color-destructive-foreground: hsl(var(--destructive-foreground));
-  --color-muted: hsl(var(--muted));
-  --color-muted-foreground: hsl(var(--muted-foreground));
-  --color-accent: hsl(var(--accent));
-  --color-accent-foreground: hsl(var(--accent-foreground));
-  --color-popover: hsl(var(--popover));
-  --color-popover-foreground: hsl(var(--popover-foreground));
-  --color-card: hsl(var(--card));
-  --color-card-foreground: hsl(var(--card-foreground));
-  --color-code: hsl(var(--code-bg));
-
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-lg: var(--radius);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-sm: calc(var(--radius) - 4px);
-}
-
-/*
- * Design tokens
- * Paper & ink neutrals with a single vermilion accent.
- * Values are HSL channels, exposed to Tailwind as hsl(var(--x)) above.
- * --accent is tuned to pass WCAG AA as text on --background in both themes.
- */
-@layer base {
-  :root {
-    --background: 40 20% 98%;
-    --foreground: 30 8% 9%;
-
-    --card: 0 0% 100%;
-    --card-foreground: 30 8% 9%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 30 8% 9%;
-
-    --primary: 30 8% 9%;
-    --primary-foreground: 40 20% 98%;
-
-    --secondary: 40 10% 94%;
-    --secondary-foreground: 30 8% 9%;
-
-    --muted: 40 10% 94%;
-    --muted-foreground: 30 4% 40%;
-
-    --accent: 9 76% 45%;
-    --accent-foreground: 0 0% 100%;
-
-    --destructive: 0 72% 45%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 40 8% 88%;
-    --input: 40 8% 88%;
-    --ring: 9 76% 45%;
-
-    --radius: 0.75rem;
-
-    --code-bg: 40 14% 96%;
-  }
-
-  .dark {
-    --background: 30 6% 6%;
-    --foreground: 40 12% 92%;
-
-    --card: 30 5% 8.5%;
-    --card-foreground: 40 12% 92%;
-
-    --popover: 30 5% 9%;
-    --popover-foreground: 40 12% 92%;
-
-    --primary: 40 12% 92%;
-    --primary-foreground: 30 6% 6%;
-
-    --secondary: 30 4% 12%;
-    --secondary-foreground: 40 12% 92%;
-
-    --muted: 30 4% 12%;
-    --muted-foreground: 35 5% 62%;
-
-    --accent: 12 95% 64%;
-    --accent-foreground: 30 6% 6%;
-
-    --destructive: 0 62% 50%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 30 4% 16%;
-    --input: 30 4% 16%;
-    --ring: 12 95% 64%;
-
-    --code-bg: 30 5% 8.5%;
-  }
-}
-
-@layer base {
+@layer reset {
   *,
-  ::after,
   ::before,
-  ::backdrop,
-  ::file-selector-button {
-    @apply border-border;
+  ::after {
+    box-sizing: border-box;
   }
 
-  button:not(:disabled),
-  [role="button"]:not(:disabled) {
+  body,
+  h1,
+  h2,
+  h3,
+  p,
+  ul,
+  ol,
+  dl,
+  dd,
+  figure,
+  blockquote,
+  pre {
+    margin: 0;
+  }
+
+  ul,
+  ol {
+    padding: 0;
+    list-style: none;
+  }
+
+  img,
+  svg,
+  video,
+  canvas {
+    display: block;
+    max-width: 100%;
+  }
+
+  img,
+  video {
+    height: auto;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
     cursor: pointer;
   }
 
-  /* 18px root: all type and rem spacing scale from here */
+  h1,
+  h2,
+  h3 {
+    font: inherit;
+  }
+}
+
+@layer base {
+  :root {
+    --gutter: clamp(1.25rem, 4vw, 4rem);
+    --page: 90rem;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  }
+
   html {
-    font-size: 112.5%;
     -webkit-text-size-adjust: 100%;
-    text-rendering: optimizeLegibility;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 2rem;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -166,73 +80,223 @@
   }
 
   body {
-    @apply bg-background text-foreground antialiased;
-    font-feature-settings:
-      "ss01" 1,
-      "cv11" 1;
+    background: var(--ground);
+    color: var(--ink);
+    font: 400 1.125rem / 1.5 var(--font-anek), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
   }
 
-  ::selection {
-    background: hsl(var(--accent) / 0.18);
-    color: hsl(var(--foreground));
+  main {
+    overflow-x: clip;
+  }
+
+  a {
+    color: inherit;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    text-decoration-color: color-mix(in oklch, currentColor 45%, transparent);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    a:hover {
+      text-decoration-thickness: 2px;
+      text-decoration-color: currentColor;
+    }
   }
 
   :focus-visible {
-    outline: 2px solid hsl(var(--ring));
+    outline: 3px solid var(--action);
     outline-offset: 3px;
-    border-radius: 4px;
+    border-radius: 3px;
+  }
+
+  ::selection {
+    background: color-mix(in oklch, var(--action) 26%, transparent);
   }
 }
 
-@layer components {
-  /* Page-width container used by every section */
-  .container-page {
-    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+@layer parts {
+  .wrap {
+    width: 100%;
+    max-width: calc(var(--page) + 2 * var(--gutter));
+    margin-inline: auto;
+    padding-inline: var(--gutter);
   }
 
-  /* Small monospace label above section titles */
-  .eyebrow {
-    @apply font-mono text-[0.6875rem] font-medium uppercase tracking-[0.16em] text-muted-foreground;
+  /* Display type: the condensed width of the same family */
+  .display {
+    font-weight: 600;
+    font-stretch: 75%;
+    letter-spacing: -0.018em;
+    line-height: 0.96;
+    text-wrap: balance;
   }
 
-  /* Underlined text link with an accent underline that thickens on hover */
-  .link-underline {
-    @apply underline decoration-accent/40 decoration-1 underline-offset-[5px] transition-colors hover:decoration-accent;
+  .section-title {
+    font-size: clamp(2.75rem, 1.9rem + 3.6vw, 5.25rem);
   }
 
-  /* Faint film grain, layered behind content for a printed-paper feel */
-  .grain {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
-    opacity: 0.035;
+  .button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 3rem;
+    padding: 0 1.4rem;
+    border: 2px solid var(--action);
+    border-radius: 3rem;
+    color: var(--action);
+    font-weight: 500;
+    text-decoration: none;
+    transition:
+      scale 140ms var(--ease-out),
+      background-color 140ms var(--ease-out);
   }
 
-  .dark .grain {
-    opacity: 0.05;
-  }
-}
-
-@layer utilities {
-  /*
-   * Entrance animation. Runs in CSS so content never depends on JS to appear,
-   * and moves without fading so server-rendered content is visible (and can
-   * count as the Largest Contentful Paint) from the first frame.
-   */
-  .animate-rise {
-    animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  .button.solid {
+    background: var(--action);
+    color: var(--on-action);
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .animate-rise {
-      animation: none;
+  @media (hover: hover) and (pointer: fine) {
+    .button:hover {
+      background: color-mix(in oklch, var(--action) 12%, transparent);
+    }
+
+    .button.solid:hover {
+      background: color-mix(in oklch, var(--action) 88%, var(--ink));
     }
   }
-}
 
-@keyframes rise {
-  from {
-    transform: translateY(10px);
+  .button:active,
+  .icon-button:active {
+    scale: 0.97;
   }
-  to {
-    transform: none;
+
+  .icon-button {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    transition: scale 140ms var(--ease-out);
+  }
+
+  /* Links that sit in a row under a project, a role or a post */
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+  }
+
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+    color: var(--action);
+    font-weight: 500;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .skip-link {
+    position: absolute;
+    z-index: 20;
+    top: 0.75rem;
+    left: var(--gutter);
+    padding: 0.75rem 1.25rem;
+    border-radius: 3rem;
+    background: var(--action);
+    color: var(--on-action);
+  }
+
+  .skip-link:not(:focus) {
+    clip-path: inset(50%);
+  }
+
+  /* One of the two is shown, by the scheme in force */
+  .when-dark {
+    display: none;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) .when-light {
+      display: none;
+    }
+
+    :root:not([data-theme]) .when-dark {
+      display: block;
+    }
+  }
+
+  :root[data-theme="dark"] .when-light {
+    display: none;
+  }
+
+  :root[data-theme="dark"] .when-dark {
+    display: block;
+  }
+
+  .site-header {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    max-width: calc(var(--page) + 2 * var(--gutter));
+    min-height: 4.75rem;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  .site-header .brand {
+    margin-right: auto;
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  .site-header a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    text-decoration: none;
+  }
+
+  .site-header ul {
+    display: flex;
+  }
+
+  .site-header li a {
+    padding-inline: 0.8rem;
+  }
+
+  .site-header a[aria-current] {
+    text-decoration: underline 2px;
+    text-underline-offset: 0.4em;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .site-header li a:hover {
+      text-decoration: underline 2px;
+      text-underline-offset: 0.4em;
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .site-header .wide {
+      display: none;
+    }
+
+    .site-header li a {
+      padding-inline: 0.55rem;
+    }
+
+    .site-header .icon-button {
+      margin-right: -0.7rem;
+    }
   }
 }
