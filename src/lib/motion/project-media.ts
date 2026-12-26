@@ -2,7 +2,7 @@
  * Project pictures move a little inside their frames as they scroll into
  * view. At rest each one sits exactly in its frame:
  *
- * - `settle`: the screenshot grows into the frame, never beyond it
+ * - `settle`: the screenshot and its frame grow to size together
  * - `chart`: the benchmark card rises and its bars run
  * - `rise`: the app panel slides up
  */
@@ -19,8 +19,6 @@ export function mediaTrack({
   rise: HTMLElement[];
 }): Track {
   const bars = [...(chart?.querySelectorAll<HTMLElement>("[data-bar]") ?? [])];
-  const times = bars.map((bar) => Number(bar.dataset.bar));
-  const slowest = Math.max(...times);
   const items = [...settle, ...(chart ? [chart] : []), ...rise];
   let frames: [top: number, height: number][] = [];
 
@@ -31,6 +29,8 @@ export function mediaTrack({
   return {
     measure() {
       frames = items.map((element) => {
+        // A settling frame scales itself, so read it unscaled
+        element.style.transform = "";
         const frame = element.closest("[data-media-frame]") ?? element;
         const box = frame.getBoundingClientRect();
         return [box.top + scrollY, box.height];
@@ -50,11 +50,11 @@ export function mediaTrack({
         const left = 1 - entered;
         if (element === chart) {
           element.style.transform = `translateY(${14 * left * depth}px)`;
-          // Equal speed for every bar, so the fastest finishes first
-          bars.forEach((bar, j) => {
-            const run = clamp(((entered - 0.12) * slowest) / (times[j] * 0.82));
-            bar.style.transform = `scaleX(${run})`;
-          });
+          // One factor for all bars keeps their lengths in true proportion at
+          // every moment; they are complete once 85% of the chart is in view
+          const shown = (viewport + y - top) / Math.min(height, viewport);
+          const run = clamp((shown - 0.2) / 0.65);
+          for (const bar of bars) bar.style.transform = `scaleX(${run})`;
         } else if (settle.includes(element)) {
           element.style.transform = `scale(${1 - 0.065 * left * depth})`;
         } else {

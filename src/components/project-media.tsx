@@ -18,7 +18,12 @@ export function ProjectMedia({
   const { image, darkImage } = project;
   if (!image) return null;
   return (
-    <span className={cn("media-frame", className)} data-media-frame>
+    // "settle" scales the frame with its picture, so no gap opens inside it
+    <span
+      className={cn("media-frame", className)}
+      data-media-frame
+      data-motion={motion === "settle" ? motion : undefined}
+    >
       <span className="media-layer">
         <Image
           src={image}
@@ -26,7 +31,7 @@ export function ProjectMedia({
           fill
           sizes={sizes}
           className={darkImage ? "dark:hidden" : undefined}
-          data-motion={motion}
+          data-motion={motion === "rise" ? motion : undefined}
         />
         {darkImage && (
           <Image

@@ -73,7 +73,7 @@ function Benchmark({ benchmark }: { benchmark: ProjectBenchmark }) {
               <span aria-hidden className="bench-track">
                 <span
                   className="bench-bar"
-                  data-bar={run.ms}
+                  data-bar
                   style={{ width: `${(run.ms / slowest) * 100}%` }}
                 />
               </span>
