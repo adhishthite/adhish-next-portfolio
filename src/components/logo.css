@@ -16,13 +16,12 @@
   }
 
   .logo img {
-    width: 100%;
-    height: 100%;
+    width: 66%;
+    height: 66%;
     object-fit: contain;
   }
 
-  .logo:not([data-fills]) img {
-    width: 66%;
-    height: 66%;
+  .logo[data-icon] img {
+    border-radius: 20%;
   }
 }
