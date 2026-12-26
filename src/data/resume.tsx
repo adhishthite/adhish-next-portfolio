@@ -539,7 +539,7 @@ export const DATA = {
         "A full-stack tracker for glucose, weight, meals, and workouts. A blood report scared me into building it when existing apps fell short.",
       tags: ["Convex", "Next.js"],
       image: "/blog/glucowise/landing-page.png",
-      links: [{ label: "Website", href: "https://glucowise.app" }],
+      links: [{ label: "Website", href: "https://glucowise.vercel.app" }],
     },
     {
       title: "Dyson MCP Server",
