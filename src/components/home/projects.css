@@ -80,7 +80,7 @@
     width: calc(var(--share) * (100% - 5rem));
     height: 2.5rem;
     border-radius: 0 4px 4px 0;
-    background: color-mix(in oklch, var(--ink) 34%, var(--ground));
+    background: color-mix(in oklch, var(--ink) 48%, var(--ground));
     transform-origin: 0 50%;
   }
 

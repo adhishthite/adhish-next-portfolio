@@ -4,7 +4,7 @@ import type { WritingItem } from "@/data/medium";
 import { formatDate } from "@/lib/dates";
 import "./post-list.css";
 
-/** Posts, newest first. The line under a title is as long as its read. */
+/** Posts, newest first. The line beside a reading time is as long as the read. */
 export function PostList({
   items,
   heading: Heading,
@@ -38,7 +38,7 @@ export function PostList({
                 className="length"
                 style={{ "--minutes": item.readingTime } as CSSProperties}
               >
-                {item.readingTime} min read
+                <span>{item.readingTime} min read</span>
               </p>
             ) : (
               <p className="length">On Medium</p>

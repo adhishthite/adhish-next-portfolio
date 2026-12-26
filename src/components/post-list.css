@@ -35,7 +35,13 @@
     white-space: nowrap;
   }
 
-  .length[style]::before {
+  /* The label comes first, so nothing waits for the line to grow */
+  .length span {
+    min-width: 5.75rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .length[style]::after {
     content: "";
     width: calc(var(--minutes) * min(1.5rem, 5vw));
     height: 4px;
@@ -45,7 +51,7 @@
 
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
-      .length[style]::before {
+      .length[style]::after {
         animation: lengthen linear both;
         animation-timeline: view();
         animation-range: entry 100% cover 38%;
