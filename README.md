@@ -6,11 +6,10 @@ Personal portfolio website showcasing my work in AI/ML engineering, product deve
 
 ## Tech Stack
 
-- **Framework:** Next.js 15 (App Router) with React 19
+- **Framework:** Next.js 16 (App Router) with React 19
 - **Language:** TypeScript
-- **Styling:** TailwindCSS with [shadcn/ui](https://ui.shadcn.com/) and [magic-ui](https://magicui.design/)
+- **Styling:** Tailwind CSS 4 with [shadcn/ui](https://ui.shadcn.com/) and [magic-ui](https://magicui.design/)
 - **Content:** MDX with syntax highlighting (Shiki)
-- **Animations:** Framer Motion
 - **Code Quality:** Biome (linting + formatting)
 - **Deployment:** Vercel
 
@@ -45,7 +44,7 @@ make dev
 
 1. **Edit Personal Data** — Update [`src/data/resume.tsx`](./src/data/resume.tsx) with your info
 2. **Add Blog Posts** — Create `.mdx` files in the `content/` directory
-3. **Modify Styling** — Adjust TailwindCSS classes or theme in `tailwind.config.ts`
+3. **Modify Styling** — Adjust Tailwind classes, or the theme in [`src/app/globals.css`](./src/app/globals.css)
 4. **Add Components** — Use shadcn/ui CLI: `pnpm dlx shadcn@latest add [component]`
 
 ## Available Commands
@@ -86,7 +85,7 @@ Vercel handles the build configuration automatically for Next.js projects. Manua
 
 - **Build command:** `make build` or `pnpm build`
 - **Output directory:** `.next`
-- **Node version:** 18+
+- **Node version:** 20.9+
 
 ## License
 

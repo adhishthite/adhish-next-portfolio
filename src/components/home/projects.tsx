@@ -32,7 +32,7 @@ function GridCover({ project }: { project: Project }) {
     <div className={cn(coverFrame, "flex flex-col justify-between p-6 sm:p-8")}>
       <div
         aria-hidden
-        className="absolute inset-0 bg-[linear-gradient(to_right,hsl(var(--border)/0.6)_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border)/0.6)_1px,transparent_1px)] bg-[size:28px_28px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]"
+        className="absolute inset-0 bg-[linear-gradient(to_right,hsl(var(--border)/0.6)_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border)/0.6)_1px,transparent_1px)] bg-size-[28px_28px] mask-[radial-gradient(ellipse_at_center,black_30%,transparent_75%)]"
       />
       <span className="relative font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-muted-foreground">
         {project.tags.join(" / ")}
@@ -59,7 +59,7 @@ function RuledCover({ project }: { project: Project }) {
       {/* Ruled lines with a line-number gutter, fading out to the right */}
       <div
         aria-hidden
-        className="absolute inset-0 bg-[linear-gradient(to_bottom,transparent_1.6875rem,hsl(var(--border)/0.7)_1.6875rem)] bg-[size:100%_1.75rem] [mask-image:linear-gradient(to_right,black_35%,transparent_95%)]"
+        className="absolute inset-0 bg-[linear-gradient(to_bottom,transparent_1.6875rem,hsl(var(--border)/0.7)_1.6875rem)] bg-size-[100%_1.75rem] mask-[linear-gradient(to_right,black_35%,transparent_95%)]"
       />
       <div
         aria-hidden
@@ -80,7 +80,7 @@ function RuledCover({ project }: { project: Project }) {
         <span className="block font-mono text-[0.6875rem] uppercase leading-7 tracking-[0.16em] text-muted-foreground">
           {project.tags.join(" / ")}
         </span>
-        <span className="block font-serif text-5xl leading-[3.5rem] tracking-tight sm:text-6xl sm:leading-[3.5rem]">
+        <span className="block font-serif text-5xl leading-14 tracking-tight sm:text-6xl sm:leading-14">
           {project.title}
           <span className="text-accent">.</span>
         </span>
@@ -131,7 +131,7 @@ function ProjectCard({ project }: { project: Project }) {
         rel="noopener noreferrer"
         tabIndex={-1}
         aria-hidden
-        className="relative block aspect-[16/10] overflow-hidden rounded-xl border border-border/70 bg-secondary shadow-[0_1px_2px_rgb(0_0_0/0.04)] transition-colors group-hover:border-foreground/20"
+        className="relative block aspect-16/10 overflow-hidden rounded-xl border border-border/70 bg-secondary shadow-[0_1px_2px_rgb(0_0_0/0.04)] transition-colors group-hover:border-foreground/20"
       >
         <ProjectMedia project={project} />
       </Link>

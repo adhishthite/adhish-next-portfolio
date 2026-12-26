@@ -146,6 +146,7 @@
   opacity: 1;
 }
 
+/* biome-ignore lint/style/noDescendingSpecificity: the higher-specificity rule above styles other states or elements */
 .article .heading-anchor:hover {
   color: hsl(var(--accent));
 }
@@ -411,6 +412,7 @@
   opacity: 1;
 }
 
+/* biome-ignore lint/style/noDescendingSpecificity: the higher-specificity rule above styles other states or elements */
 .article .code-copy:hover {
   color: hsl(var(--foreground));
   border-color: hsl(var(--foreground) / 0.25);
@@ -504,6 +506,12 @@
   width: 100%;
   max-width: 100%;
   height: auto;
+}
+
+/* Edge labels as plain text, without the bordered tag */
+.mermaid-svg .edgeLabel rect,
+.mermaid-dialog-svg .edgeLabel rect {
+  stroke: none;
 }
 
 .article .mermaid-frame[data-zoomable] {
@@ -620,6 +628,7 @@
   margin: auto;
 }
 
+/* biome-ignore lint/style/noDescendingSpecificity: the higher-specificity rule above styles other states or elements */
 .mermaid-dialog-svg svg {
   display: block;
   width: 100%;

@@ -317,8 +317,21 @@ export function Mermaid({ chart }: MermaidProps) {
           theme: "base",
           securityLevel: "strict",
           themeVariables: readThemeVariables(),
-          flowchart: { curve: "basis", padding: 14 },
-          sequence: { mirrorActors: false },
+          // Spacing, wrapping and text sizes keep diagrams compact: Mermaid
+          // 13's own layout engine draws taller ones by default
+          flowchart: {
+            curve: "basis",
+            padding: 14,
+            wrappingWidth: 320,
+            nodeSpacing: 40,
+            rankSpacing: 24,
+          },
+          sequence: {
+            mirrorActors: false,
+            actorFontSize: 16,
+            messageFontSize: 16,
+            noteFontSize: 16,
+          },
         });
         const renderId = `mermaid-${id}-${themeClass}`;
         const result = await mermaid.render(renderId, chart);

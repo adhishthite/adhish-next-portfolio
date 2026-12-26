@@ -59,12 +59,12 @@ export function SectionHeading({
         <SectionEyebrow label={label} />
         <h2
           id={id}
-          className="mt-4 font-serif text-4xl leading-[1.05] tracking-tight sm:text-5xl"
+          className="mt-4 font-serif text-4xl leading-[1.05] tracking-tight sm:text-5xl sm:leading-none"
         >
           {title}
         </h2>
         {intro ? (
-          <p className="mt-4 max-w-xl text-[0.9375rem] leading-relaxed text-muted-foreground sm:text-base">
+          <p className="mt-4 max-w-xl text-[0.9375rem] leading-relaxed text-muted-foreground sm:text-base sm:leading-6">
             {intro}
           </p>
         ) : null}

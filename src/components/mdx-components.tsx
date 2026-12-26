@@ -184,6 +184,7 @@ export function MDXImage({
 
 /** A paragraph holding nothing but one image becomes a captioned figure. */
 function createParagraph(imageComponent: unknown) {
+  // biome-ignore lint/correctness/noComponentHookFactories: server-only factory, no state to lose
   return function MDXParagraph({
     children,
     ...props
@@ -359,12 +360,14 @@ export function createMdxComponents({
 }: {
   leadImage?: string;
 } = {}) {
+  // biome-ignore lint/correctness/noComponentHookFactories: server-only factory, no state to lose
   const Img = (props: ComponentPropsWithoutRef<"img">) => (
     <MDXImg
       {...props}
       priority={Boolean(leadImage) && props.src === leadImage}
     />
   );
+  // biome-ignore lint/correctness/noComponentHookFactories: server-only factory, no state to lose
   const JsxImage = (props: Parameters<typeof MDXImage>[0]) => (
     <MDXImage
       {...props}

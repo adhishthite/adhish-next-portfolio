@@ -12,19 +12,19 @@ import "./globals.css";
 
 const fontSans = Geist({
   subsets: ["latin"],
-  variable: "--font-sans",
+  variable: "--font-geist-sans",
 });
 
 const fontMono = Geist_Mono({
   subsets: ["latin"],
-  variable: "--font-mono",
+  variable: "--font-geist-mono",
 });
 
 const fontSerif = Instrument_Serif({
   subsets: ["latin"],
   weight: "400",
   style: ["normal", "italic"],
-  variable: "--font-serif",
+  variable: "--font-instrument-serif",
 });
 
 const siteTitle = `${DATA.name} · ${CURRENT_ROLE.title}`;
@@ -105,21 +105,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      className={cn(fontSans.variable, fontMono.variable, fontSerif.variable)}
+      suppressHydrationWarning
+    >
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
       </head>
-      <body
-        className={cn(
-          "relative min-h-dvh bg-background font-sans",
-          fontSans.variable,
-          fontMono.variable,
-          fontSerif.variable,
-        )}
-      >
+      <body className="relative min-h-dvh bg-background font-sans">
         <div
           aria-hidden
           className="grain pointer-events-none fixed inset-0 -z-10"

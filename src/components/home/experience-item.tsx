@@ -135,7 +135,7 @@ export function ExperienceItem({
                 aria-expanded={open}
                 aria-controls={panelId}
                 onClick={() => setOpen((value) => !value)}
-                className="text-left after:absolute after:-inset-x-3 after:inset-y-1 after:rounded-lg after:content-[''] focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-ring"
+                className="text-left after:absolute after:-inset-x-3 after:inset-y-1 after:rounded-lg after:content-[''] focus-visible:outline-hidden focus-visible:after:outline-solid focus-visible:after:outline-2 focus-visible:after:outline-ring"
               >
                 {entry.title}
               </button>
@@ -197,13 +197,8 @@ export function ExperienceItem({
         )}
       >
         <div className="overflow-hidden">
-          <div
-            className={cn(
-              "pb-6 pl-[2.875rem] sm:pl-[calc(9.5rem+1.5rem)]",
-              compact && "sm:pb-5",
-            )}
-          >
-            <div className="sm:pl-[2.875rem]">
+          <div className={cn("pb-6 pl-11.5 sm:pl-44", compact && "sm:pb-5")}>
+            <div className="sm:pl-11.5">
               <p className="mb-3 text-[0.8125rem] text-muted-foreground md:hidden">
                 {entry.location}
               </p>

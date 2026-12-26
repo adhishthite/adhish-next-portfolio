@@ -12,7 +12,7 @@ export function Contact() {
         <SectionEyebrow label="Contact" />
         <h2
           id="contact-title"
-          className="mt-5 text-balance font-serif text-5xl leading-[1.02] tracking-display sm:text-6xl lg:text-7xl"
+          className="mt-5 text-balance font-serif text-5xl leading-[1.02] tracking-display sm:text-6xl sm:leading-none lg:text-7xl"
         >
           Have something in <em className="italic">mind?</em>
         </h2>
