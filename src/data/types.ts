@@ -1,6 +1,5 @@
 export interface WorkEntry {
   company: string;
-  href: string;
   title: string;
   location: string;
   badges: readonly string[];
@@ -24,7 +23,6 @@ export interface WorkEntry {
 export interface EducationEntry {
   school: string;
   degree: string;
-  href: string;
   logoUrl?: string;
   logoScale?: number;
   start: string;
@@ -40,12 +38,10 @@ export interface ProjectBenchmark {
 
 export interface Project {
   title: string;
-  year: string;
   description: string;
   /** What the whole entry opens */
   href: string;
   image?: string;
-  darkImage?: string;
   benchmark?: ProjectBenchmark;
   links: readonly { label: string; href: string }[];
 }

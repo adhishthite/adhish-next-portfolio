@@ -13,8 +13,7 @@ import { PERSON_ID } from "@/lib/structured-data";
 import "./index.css";
 
 const title = "Writing";
-const description =
-  "Adhish Thite's notes from building with LLMs and agents, write-ups of his side projects, and a few setup guides.";
+const description = DATA.writingDescription;
 
 export const metadata: Metadata = {
   title,
@@ -36,6 +35,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title,
     description,
+    creator: "@xadhish",
     images: [siteOgImage()],
   },
 };

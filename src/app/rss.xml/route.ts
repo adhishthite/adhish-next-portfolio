@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { getBlogPosts } from "@/data/blog";
-import { CURRENT_ROLE, DATA } from "@/data/resume";
+import { DATA } from "@/data/resume";
 import { postShareImage } from "@/lib/og";
 
 export const dynamic = "force-static";
@@ -96,7 +96,7 @@ export async function GET() {
   <channel>
     <title>${escapeXml(DATA.name)}</title>
     <link>${escapeXml(`${siteUrl}/blog/`)}</link>
-    <description>${escapeXml(`Writing by ${DATA.name}, ${CURRENT_ROLE.title} at ${CURRENT_ROLE.company}, on agents, LLMs, and the tools he builds.`)}</description>
+    <description>${escapeXml(DATA.writingDescription)}</description>
     <language>en-us</language>
     <lastBuildDate>${lastBuildDate}</lastBuildDate>
     <atom:link href="${escapeXml(feedUrl)}" rel="self" type="application/rss+xml" />

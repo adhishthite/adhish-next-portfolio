@@ -15,7 +15,7 @@ export function ProjectMedia({
   /** How the picture moves on scroll; see src/lib/motion/project-media.ts */
   motion: "settle" | "rise";
 }) {
-  const { image, darkImage } = project;
+  const { image } = project;
   if (!image) return null;
   return (
     // "settle" scales the frame with its picture, so no gap opens inside it
@@ -30,19 +30,8 @@ export function ProjectMedia({
           alt=""
           fill
           sizes={sizes}
-          className={darkImage ? "dark:hidden" : undefined}
           data-motion={motion === "rise" ? motion : undefined}
         />
-        {darkImage && (
-          <Image
-            src={darkImage}
-            alt=""
-            fill
-            sizes={sizes}
-            className="hidden dark:block"
-            data-motion={motion}
-          />
-        )}
       </span>
     </span>
   );

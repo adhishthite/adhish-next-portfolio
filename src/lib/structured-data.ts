@@ -23,10 +23,7 @@ export const personJsonLd = {
     "@type": "EducationalOrganization",
     name: school.school,
   })),
-  knowsAbout: [
-    ...DATA.expertise.map((area) => area.title),
-    ...DATA.areas.map((area) => area.label),
-  ],
+  knowsAbout: [...DATA.expertise, ...DATA.areas.map((area) => area.label)],
 };
 
 export const profilePageJsonLd = {
