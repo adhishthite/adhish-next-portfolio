@@ -465,6 +465,14 @@
   display: none;
 }
 
+/*
+ * A picture whose partner is off screen has nowhere to go; left alone it would
+ * fade out unclipped over the next page's header.
+ */
+::view-transition-old(.morph):only-child {
+  display: none;
+}
+
 ::view-transition-new(.morph-title) {
   height: 100%;
   object-fit: contain;

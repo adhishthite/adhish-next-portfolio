@@ -133,7 +133,6 @@ export function Projects() {
           motion="rise"
           sizes="(min-width: 850px) min(31vw, 450px), 66vw"
           className="media-panel"
-          morphTo={postSlug(third.href)}
         />
         <div>
           <TitleLink project={third} />

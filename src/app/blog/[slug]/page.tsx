@@ -278,7 +278,6 @@ export default async function BlogPostPage({ params }: { params: Params }) {
                 components={createMdxComponents({
                   leadImage: image,
                   mermaid,
-                  morphSlug: showHero ? undefined : slug,
                 })}
                 options={{
                   mdxOptions: hasMermaid ? mdxOptionsWithMermaid : mdxOptions,
