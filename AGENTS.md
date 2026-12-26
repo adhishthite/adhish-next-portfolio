@@ -4,8 +4,8 @@
 
 - `src/app`: Next.js App Router (routes, `layout.tsx`, `page.tsx`, global CSS).
 - `src/components`: Shared components (site header/footer, MDX renderers, mermaid, theme toggle).
-- `src/components/home`: Homepage sections. `src/components/blog`: blog index/post pieces (TOC, reading progress, prev/next).
-- `src/lib`: Utilities (`utils.ts`, `og.ts`, remark/rehype plugins).
+- `src/components/home`: Homepage sections. `src/components/blog`: the table of contents, with reading progress. The rest of the blog lives in `src/app/blog`.
+- `src/lib`: Utilities (colour and tokens, dates, `og.ts`, structured data, the hero curves, remark/rehype plugins).
 - `src/data`: Typed content feeds (`blog.ts`, `resume.ts`, `medium.ts` for off-site Medium posts).
 - `content`: MDX posts/articles.
 - `public`: Static assets (images, icons).
@@ -31,7 +31,7 @@ Alternative: Use pnpm directly (see `packageManager`):
 
 - Language: TypeScript + React (function components), Next.js App Router.
 - Indent 2 spaces; use semicolons and double quotes.
-- Components: PascalCase files (e.g., `ProjectCard.tsx`); hooks/utilities: camelCase.
+- Files are kebab-case (`site-header.tsx`, `run-field.ts`). Components are PascalCase in code, functions camelCase.
 - Plain CSS, no Tailwind: one stylesheet beside each component or route, in the `reset, base, parts, page` cascade layers. Colours only as `oklch()` tokens in `tokens.css`.
 - Prefer colocating component-specific styles and keeping logic in `src/lib` when shared.
 - Run `make check` before pushing to verify formatting and linting.
