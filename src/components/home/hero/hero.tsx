@@ -30,6 +30,7 @@ export function Hero() {
             </span>
           </p>
           <p className="hero-sentence">{DATA.intro}</p>
+          <p className="hero-background">{DATA.background}</p>
           <div className="hero-actions">
             <a
               href={`mailto:${DATA.contact.email}`}

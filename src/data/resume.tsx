@@ -11,9 +11,12 @@ export const DATA = {
   url: "https://www.adhishthite.com",
   location: "Pune, India",
   locationLink: "https://www.google.com/maps/place/pune",
-  description: `Sr. Forward Deployed Engineer (AI) at Google with ${YEARS_OF_EXPERIENCE}+ years in applied AI. I build AI systems with Google's enterprise customers.`,
-  /** The one sentence under the name and role on the home page */
-  intro: "I build AI systems with Google’s enterprise customers.",
+  description: `Sr. Forward Deployed Engineer (AI) at Google with ${YEARS_OF_EXPERIENCE}+ years in applied AI. I take AI systems from demo to production, and I build my own tools, including Tok, ocloc and MenuStat.`,
+  /** The main line under the name and role on the home page */
+  intro: "I take AI systems from demo to production.",
+  /** What follows it there */
+  background:
+    "Earlier I led AI engineering at Elastic and spent four years on fraud and identity models at Synapse. I also build my own tools, including Tok, ocloc and MenuStat.",
   avatarUrl: "/portrait.jpg",
   /**
    * The six areas the hero drawing switches on. Order matters: it is the bit
@@ -199,6 +202,7 @@ export const DATA = {
       title: "Sr. Forward Deployed Engineer (AI)",
       logoUrl: "/google.svg",
       logoScale: 0.6,
+      note: "Taking AI systems from demo to production. Working on architecture, scalability, security, governance, evals, and harness engineering.",
       start: "Jan 2027",
       end: "Present",
       summary:
