@@ -98,7 +98,8 @@ const mdxOptionsWithMermaid: MdxOptions = {
   rehypePlugins,
 };
 
-const MERMAID_PATTERN = /```\s*mermaid\b|language-mermaid|data-mermaid-chart/;
+const MERMAID_PATTERN =
+  /(?:```|~~~)\s*mermaid\b|language-mermaid|data-mermaid-chart|data-language=["']mermaid/;
 
 export async function generateMetadata({
   params,

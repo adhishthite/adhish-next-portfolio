@@ -21,7 +21,7 @@ function TitleLink({ project }: { project: Project }) {
   );
 }
 
-function ExtraLinks({ links }: { links: Project["links"] }) {
+function ExtraLinks({ title, links }: { title: string; links: Project["links"] }) {
   if (links.length === 0) return null;
   return (
     <ul className="project-links">
@@ -34,6 +34,7 @@ function ExtraLinks({ links }: { links: Project["links"] }) {
             className="text-link inline-flex min-h-8 items-center"
           >
             {link.label}
+            <span className="sr-only">: {title}</span>
           </a>
         </li>
       ))}
@@ -98,7 +99,7 @@ export function Projects() {
             <TitleLink project={project} />
             <p>{project.description}</p>
             {project.benchmark && <Benchmark benchmark={project.benchmark} />}
-            <ExtraLinks links={project.links} />
+            <ExtraLinks title={project.title} links={project.links} />
           </article>
         ))}
       </div>
@@ -112,7 +113,7 @@ export function Projects() {
         <div>
           <TitleLink project={third} />
           <p>{third.description}</p>
-          <ExtraLinks links={third.links} />
+          <ExtraLinks title={third.title} links={third.links} />
         </div>
       </article>
 
