@@ -240,8 +240,12 @@ function ProjectCard({
                 )}
               >
                 {link.label}
+                <span className="sr-only">: {project.title}</span>
                 {external ? (
-                  <ArrowUpRight className="size-3.5 opacity-60 transition-all duration-200 group-hover/link:-translate-y-px group-hover/link:translate-x-px group-hover/link:opacity-100" />
+                  <ArrowUpRight
+                    aria-hidden
+                    className="size-3.5 opacity-60 transition-all duration-200 group-hover/link:-translate-y-px group-hover/link:translate-x-px group-hover/link:opacity-100"
+                  />
                 ) : null}
               </Link>
             );

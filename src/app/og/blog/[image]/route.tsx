@@ -110,7 +110,7 @@ export async function GET(
               display: "flex",
               fontFamily: "Geist",
               fontWeight: 500,
-              fontSize: 28,
+              fontSize: 25,
             }}
           >
             {DATA.name}
@@ -119,7 +119,7 @@ export async function GET(
             style={{
               display: "flex",
               fontFamily: "Geist",
-              fontSize: 28,
+              fontSize: 25,
               color: OG_COLORS.muted,
             }}
           >
