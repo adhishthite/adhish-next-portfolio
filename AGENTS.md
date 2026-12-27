@@ -100,7 +100,7 @@ Check these before shipping any UI change. They target defaults nobody chose; a 
 - **Behaviour:** the full row is the click target and shades on hover. No nested dialogs. Reserve space for anything that loads late. Buttons name their action.
 - **Layout:** every page uses `.shell`; text columns share one left edge.
 
-Deliberate exceptions, chosen by the owner: the honey cursor halo, coloured company logos, "@" in the short role line, the centred phone layout.
+Deliberate exceptions, chosen by the owner: the honey cursor halo, coloured company logos, "@" in the short role line, the centred phone layout, warm syntax highlighting in code samples (set beside the code styles in `src/app/blog/article.css`).
 
 ## Writing Voice
 
