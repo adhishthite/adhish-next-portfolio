@@ -1,3 +1,4 @@
+import { ArrowUpRight, CaretRight } from "@phosphor-icons/react/ssr";
 import Link from "next/link";
 import { ViewTransition } from "react";
 import type { WritingItem } from "@/data/medium";
@@ -33,9 +34,11 @@ export function WritingRow({ item }: { item: WritingItem }) {
         )}
         {item.summary && <span className="row-note">{item.summary}</span>}
       </span>
-      <span aria-hidden className="row-cue">
-        {external ? "↗" : "→"}
-      </span>
+      {external ? (
+        <ArrowUpRight aria-hidden weight="bold" className="row-cue" />
+      ) : (
+        <CaretRight aria-hidden weight="bold" className="row-cue" />
+      )}
     </>
   );
 

@@ -87,6 +87,21 @@ ogImage: "/blog/slug/social.jpg" # Optional: share card for Open Graph, Twitter,
 - `ogImage` must be 1200×630px (1.91:1) and under 300 KB (JPEG). Make it with a crop of the artwork, never a stretch
 - Without `ogImage` the post is shared with the generated title card (`/og/blog/<slug>.png`). `image` is never used for sharing, because artwork can be several MB and any shape
 
+## Interface Rules
+
+Check these before shipping any UI change. They target defaults nobody chose; a deliberate exception is fine if it is listed here.
+
+- **Copy:** plain labels ("Projects", "Page not found"). No helper paragraph under a heading, no eyebrow labels, no captions that repeat the picture. An opened row adds facts; it never repeats the closed row.
+- **Numbers and dates:** only real figures with a source. One format per column: years for Experience and Education, "Dec 2026" for Projects and Writing, one unit per table.
+- **Type:** 16, 20, 34 (28 on phones), the year (68) and the name. Posts add 14 for code, 17 for body, 24 for headings and the post title. No sizes in between.
+- **Colour:** neutral at rest; honey answers hover and focus only. No gradients, glows, coloured accent strips or status dots.
+- **Lines and boxes:** hairlines between rows and sections. No box around content inside a row, no left borders.
+- **Icons:** Phosphor line icons only. No emoji, sparkles or arrow characters. Down chevron opens in place, right chevron goes to a page, up-right arrow leaves the site.
+- **Behaviour:** the full row is the click target and shades on hover. No nested dialogs. Reserve space for anything that loads late. Buttons name their action.
+- **Layout:** every page uses `.shell`; text columns share one left edge.
+
+Deliberate exceptions, chosen by the owner: the honey cursor halo, coloured company logos, "@" in the short role line, the centred phone layout.
+
 ## Writing Voice
 
 Blog posts must read like a human wrote them, not a model. Drafts (often from Codex/Claude) carry recognizable AI-writing tells; strip them before publishing. The signature tell is **rhythm and shape**, not vocabulary.

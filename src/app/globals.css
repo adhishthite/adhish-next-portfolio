@@ -113,12 +113,17 @@
     }
   }
 
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--rule-strong) transparent;
+  }
+
   body {
     min-height: 100dvh;
     background-color: var(--bg);
     color: var(--ink);
     font-family: var(--font-sans);
-    font-size: 1.0625rem;
+    font-size: 1rem;
     line-height: 1.6;
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;

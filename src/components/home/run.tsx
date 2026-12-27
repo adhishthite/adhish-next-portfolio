@@ -34,7 +34,7 @@ export function Run({
 }
 
 /**
- * A row that opens in place. Native <details>, so it works without JavaScript
+ * A row, which opens in place if it has more to show. Native <details>, so it works without JavaScript
  * and find-in-page opens the right row.
  */
 export function Row({
@@ -43,7 +43,6 @@ export function Row({
   title,
   note,
   year,
-  featured,
   lead,
   logo,
   children,
@@ -54,38 +53,38 @@ export function Row({
   note: string;
   /** Experience only: the year the left rail rolls to */
   year?: string;
-  featured?: boolean;
   /** Keeps the heavier title weight on phones */
   lead?: boolean;
   /** Experience only: shown before the title */
   logo?: ReactNode;
-  children: ReactNode;
+  /** What the row opens to; without it the row is plain text */
+  children?: ReactNode;
 }) {
+  const cells = (
+    <>
+      <span className="row-date">{date}</span>
+      <span className="row-name">
+        {logo}
+        <span className="row-title" data-text={title}>
+          {title}
+        </span>
+      </span>
+      <span className="row-note">{note}</span>
+    </>
+  );
   return (
-    <li
-      id={id}
-      className="item"
-      data-year={year}
-      data-featured={featured || undefined}
-      data-lead={lead || undefined}
-    >
-      <details>
-        <summary className="row">
-          <span className="row-date">{date}</span>
-          <span className="row-name">
-            {logo}
-            <span className="row-title" data-text={title}>
-              {title}
-            </span>
-          </span>
-          <span className="row-note">{note}</span>
-          <span aria-hidden className="row-cue">
-            <span>+</span>
-            <CaretDown weight="bold" />
-          </span>
-        </summary>
-        {children}
-      </details>
+    <li id={id} className="item" data-year={year} data-lead={lead || undefined}>
+      {children ? (
+        <details>
+          <summary className="row">
+            {cells}
+            <CaretDown aria-hidden weight="bold" className="row-cue" />
+          </summary>
+          {children}
+        </details>
+      ) : (
+        <div className="row">{cells}</div>
+      )}
     </li>
   );
 }

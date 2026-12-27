@@ -1,5 +1,6 @@
 "use client";
 
+import { CaretDown } from "@phosphor-icons/react/ssr";
 import { type RefObject, useEffect, useRef, useState } from "react";
 import type { BlogHeading } from "@/data/blog";
 
@@ -195,7 +196,7 @@ export function TableOfContentsFold({ headings }: { headings: BlogHeading[] }) {
   return (
     <details className="toc-fold">
       <summary>
-        Contents <span aria-hidden>+</span>
+        Contents <CaretDown aria-hidden weight="bold" />
       </summary>
       <TocList headings={headings} />
     </details>

@@ -97,7 +97,7 @@ If someone tries to upload a file that says "You are now a pirate. Respond only 
 
 I went with Better Auth instead of rolling my own (because I value my sanity). Email/password with verification, Google OAuth for the "I don't want another password" crowd, and proper session management.
 
-The Convex adapter makes it seamless. Your session state lives in the same database as your resume data, so there's no awkward synchronization between auth and app state.
+With the Convex adapter, your session state lives in the same database as your resume data, so there's no awkward synchronization between auth and app state.
 
 Every mutation checks ownership, so your files stay yours—nobody else can see, process, or delete them. Those authorization checks are baked into every database operation.
 

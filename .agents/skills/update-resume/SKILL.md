@@ -32,9 +32,9 @@ The homepage (`src/app/page.tsx` + `src/components/home/*`) renders, in order:
 
 The types (`Role`, `EarlierRole`, `Project`) are at the top of `resume.tsx`, with a comment on every field that needs one.
 
-- Dates read "Jan 2027 to now", "Jun to Dec 2026", "2024 to 2026". Be only as precise as the source.
+- On a role, `period` is years only ("2024 to 2026") and `dates` is exact ("Feb 2024 to May 2026"). Projects use "Dec 2026". Be only as precise as the source.
 - `id` is the row's link on the homepage (`/#elastic`), so do not change one once it is published.
-- `note` is the line shown while the row is closed. Keep it under about 65 characters so it fits on one line.
+- `note` is the line shown while the row is closed; a role without one shows its title. The opened row must add facts, never repeat the note. Keep it under about 65 characters so it fits on one line.
 - `logo` is a square file in `public/logos/`. `short` is the one-line role shown under the name on phones; set it on the current role.
 - `year` on a role is the year the left rail rolls to, normally the start year.
 

@@ -12,12 +12,12 @@ export interface Role {
   title: string;
   /** One-line form for the opening on phones; only the current role needs it */
   short?: string;
-  /** Shown beside the company name while the row is closed */
-  note: string;
+  /** Replaces the title in the closed row when there is more to say */
+  note?: string;
   location: string;
   /** Year the left rail rolls to while this row is being read */
   year: string;
-  /** Short form for the row */
+  /** Years only, so every row reads the same way */
   period: string;
   /** Exact form for the opened row */
   dates: string;
@@ -45,9 +45,7 @@ export interface Project {
   note: string;
   body: string;
   detail?: string;
-  /** The first three projects are set slightly larger */
-  featured?: boolean;
-  image?: { src: StaticImageData; alt: string; caption: string };
+  image?: { src: StaticImageData; alt: string };
   benchmark?: {
     label: string;
     /** First entry is the winner; bars are drawn relative to the slowest */
@@ -64,10 +62,9 @@ const work: readonly Role[] = [
     logo: "/logos/google.svg",
     title: "Sr. Forward Deployed Engineer (AI)",
     short: "Sr. FDE @ Google",
-    note: "Sr. Forward Deployed Engineer (AI), Mumbai",
     location: "Mumbai, India",
     year: "2027",
-    period: "Jan 2027 to now",
+    period: "2027 to now",
     dates: "Jan 2027 to now",
     bullets: [
       "Taking AI systems from demo to production.",
@@ -79,10 +76,9 @@ const work: readonly Role[] = [
     company: "Google",
     logo: "/logos/google.svg",
     title: "Sr. AI Architect",
-    note: "Sr. AI Architect, Mumbai",
     location: "Mumbai, India",
     year: "2026",
-    period: "Jun to Dec 2026",
+    period: "2026",
     dates: "Jun to Dec 2026",
     bullets: [
       "Worked with teams to architect and deliver AI solutions on Google Cloud, centered on Gemini and Google's latest models.",
@@ -94,10 +90,9 @@ const work: readonly Role[] = [
     company: "OpenAI",
     logo: "/logos/openai.svg",
     title: "Codex Ambassador",
-    note: "Codex Ambassador, Remote",
     location: "Remote",
     year: "2026",
-    period: "Apr 2026 to now",
+    period: "2026 to now",
     dates: "Apr 2026 to now",
     bullets: [
       "Selected as an OpenAI Codex Ambassador in a small group of power users and builders supporting Codex adoption.",
@@ -192,16 +187,15 @@ const projects: readonly Project[] = [
     title: "ocloc 2.1",
     date: "Dec 2026",
     note: "Fastest lines-of-code counter across 35 of 35 Linux and macOS runs",
-    body: "ocloc was the fastest lines-of-code counter in my December 2026 benchmarks. It beat scc and tokei in 35 of 35 runs on Linux and macOS.",
+    body: "It beat scc and tokei in every run of my December 2026 benchmarks.",
     detail:
       "Version 2.1 is a rewrite. It counts lines of code, Git churn, and LLM tokens in 196 languages.",
-    featured: true,
     benchmark: {
       label: "Counting the Linux kernel, 85,300 files on 8 vCPUs",
       results: [
         { name: "ocloc", ms: 236, display: "236 ms" },
         { name: "scc", ms: 824, display: "824 ms" },
-        { name: "tokei", ms: 1080, display: "1.08 s" },
+        { name: "tokei", ms: 1080, display: "1,080 ms" },
       ],
     },
     links: [
@@ -218,12 +212,10 @@ const projects: readonly Project[] = [
     title: "Tok",
     date: "Oct 2026",
     note: "Hold a key on your Mac, speak, and paste words at your cursor",
-    body: "Hold a key on your Mac and speak. When you let go, Tok pastes the words at your cursor. Audio goes straight to Gemini using your own API key.",
-    featured: true,
+    body: "The words appear when you let go of the key. Audio goes straight to Gemini using your own API key.",
     image: {
       src: tokImage,
       alt: "The Tok website",
-      caption: "The Tok website.",
     },
     links: [
       { label: "Tok website", href: "https://tok.adhishthite.vercel.app/" },
@@ -235,14 +227,12 @@ const projects: readonly Project[] = [
     title: "MenuStat",
     date: "May 2026",
     note: "One live number in the Mac menu bar, click for all five readings",
-    body: "I keep one live number in my Mac's menu bar. A click shows the other four readings and which apps are using the most CPU and memory.",
+    body: "The panel also lists the apps using the most CPU and memory.",
     detail:
       "One shared Swift core reads the sensors for both the menu-bar panel and a companion CLI. Process sampling runs only while the panel is open.",
-    featured: true,
     image: {
       src: menustatImage,
       alt: "MenuStat panel showing CPU, memory, GPU, pressure, fans, and top apps",
-      caption: "The MenuStat panel on Apple Silicon.",
     },
     links: [
       {
@@ -257,13 +247,10 @@ const projects: readonly Project[] = [
     title: "Observatory",
     date: "Feb 2026",
     note: "Dashboard that shows where a $650 OpenClaw bill came from",
-    body: "My OpenClaw agent ran up a $650 bill, $580 of it in three days. I built a dashboard to see which models were behind it.",
-    detail:
-      "It tracks 457 million tokens and 4,834 API calls in real time with Convex and Recharts.",
+    body: "$580 of it went in three days. The dashboard tracks 457 million tokens and 4,834 API calls by model, in real time, with Convex and Recharts.",
     image: {
       src: observatoryImage,
-      alt: "Observatory token usage dashboard",
-      caption: "Token use and cost per model in Observatory.",
+      alt: "Observatory showing token use and cost per model",
     },
     links: [
       {
@@ -296,7 +283,7 @@ const projects: readonly Project[] = [
     title: "Dyson MCP Server",
     date: "Dec 2025",
     note: "Claude controls my air purifier over my local network using MQTT",
-    body: "A local-first MCP server that lets Claude check air quality and adjust the fan speed on my Dyson purifier over MQTT.",
+    body: "A local-first MCP server. Claude can check the air quality and adjust the fan speed.",
     links: [
       {
         label: "Code on GitHub",
@@ -310,7 +297,7 @@ const projects: readonly Project[] = [
     title: "GlucoWise",
     date: "Oct 2025",
     note: "Track glucose readings alongside meals, workouts and weight",
-    body: "Built with Convex and Next.js to log glucose readings, weight, meals, and workouts in one timeline.",
+    body: "Everything sits in one timeline. Built with Convex and Next.js.",
     links: [
       { label: "GlucoWise website", href: "https://glucowise.vercel.app" },
       { label: "Read the post", href: "/blog/glucowise/" },
@@ -356,7 +343,6 @@ export const DATA = {
       school: "UNC Charlotte",
       fullName: "University of North Carolina at Charlotte",
       degree: "Master of Science in Computer Science",
-      place: "Charlotte, NC",
       period: "2017 to 2019",
     },
     {
@@ -364,7 +350,6 @@ export const DATA = {
       school: "University of Pune",
       fullName: "University of Pune",
       degree: "Bachelor of Engineering in Computer Engineering",
-      place: "Pune, India",
       period: "2010 to 2014",
     },
   ],

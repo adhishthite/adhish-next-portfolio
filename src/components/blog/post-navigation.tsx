@@ -1,3 +1,4 @@
+import { CaretRight } from "@phosphor-icons/react/ssr";
 import Link from "next/link";
 import type { BlogPost } from "@/data/blog";
 
@@ -27,9 +28,7 @@ export function PostNavigation({
                 >
                   <span className="row-date">{label}</span>
                   <span className="row-title">{post.metadata.title}</span>
-                  <span aria-hidden className="row-cue">
-                    →
-                  </span>
+                  <CaretRight aria-hidden weight="bold" className="row-cue" />
                 </Link>
               </li>
             ),

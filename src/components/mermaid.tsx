@@ -200,7 +200,7 @@ function useFittedDiagram(
 /**
  * Diagrams are rendered on the client and Mermaid is a heavy import (graph
  * layout runs on the main thread), so wait until the placeholder is within a
- * screen or so of the viewport instead of rendering every diagram on load.
+ * couple of screens of the viewport instead of rendering every diagram on load.
  */
 function useNearViewport(ref: RefObject<HTMLElement | null>) {
   const [near, setNear] = useState(false);
@@ -219,7 +219,7 @@ function useNearViewport(ref: RefObject<HTMLElement | null>) {
           observer.disconnect();
         }
       },
-      { rootMargin: "800px 0px" },
+      { rootMargin: "1600px 0px" },
     );
     observer.observe(el);
     return () => observer.disconnect();

@@ -11,13 +11,7 @@ export function Education() {
           date={school.period}
           title={school.school}
           note={school.degree}
-        >
-          <div className="panel">
-            <p className="panel-text">
-              {school.fullName}, {school.place}. {school.degree}.
-            </p>
-          </div>
-        </Row>
+        />
       ))}
     </Run>
   );

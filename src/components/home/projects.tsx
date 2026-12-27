@@ -59,7 +59,6 @@ export function Projects() {
           date={project.date}
           title={project.title}
           note={project.note}
-          featured={project.featured}
           lead={index === 0}
         >
           <div
@@ -79,14 +78,13 @@ export function Projects() {
             </div>
             {project.benchmark && <Benchmark {...project.benchmark} />}
             {project.image && (
-              <figure className="panel-media">
+              <div className="panel-media">
                 <Image
                   src={project.image.src}
                   alt={project.image.alt}
                   sizes="(max-width: 680px) 100vw, 420px"
                 />
-                <figcaption>{project.image.caption}</figcaption>
-              </figure>
+              </div>
             )}
           </div>
         </Row>

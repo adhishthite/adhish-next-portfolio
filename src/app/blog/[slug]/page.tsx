@@ -1,3 +1,4 @@
+import { CaretLeft } from "@phosphor-icons/react/ssr";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -192,7 +193,8 @@ export default async function BlogPostPage({ params }: { params: Params }) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <Link href="/blog/" className="back-link">
-        ← All writing
+        <CaretLeft aria-hidden weight="bold" />
+        All writing
       </Link>
       <article>
         <ViewTransition name={`post-${slug}`} share="post-title" default="none">

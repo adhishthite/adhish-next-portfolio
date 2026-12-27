@@ -5,8 +5,6 @@ import { buildWritingTimeline } from "@/data/medium";
 import { siteOgImage } from "@/lib/og";
 
 const title = "Writing";
-const intro =
-  "Notes from building with LLMs and agents, write-ups of my side projects, and a few setup guides.";
 const description =
   "Adhish Thite's notes from building with LLMs and agents, write-ups of his side projects, and a few setup guides.";
 
@@ -34,7 +32,6 @@ export default async function BlogIndexPage() {
   return (
     <main id="main" className="shell inner">
       <h1 className="page-title list-title">{title}</h1>
-      <p className="page-meta list-title">{intro}</p>
       <ol className="rows">
         {items.map((item) => (
           <WritingRow key={item.key} item={item} />

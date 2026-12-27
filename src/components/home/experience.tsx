@@ -47,9 +47,8 @@ export function Experience() {
           id={role.id}
           date={role.period}
           title={role.company}
-          note={role.note}
+          note={role.note ?? role.title}
           year={role.year}
-          featured={index === 0}
           lead={index === 0}
           logo={<Logo src={role.logo} />}
         >

@@ -21,7 +21,7 @@ export default async function NotFound() {
         </div>
         <hr className="hero-rule" />
         <h1 className="lost-line">
-          Nothing lives at that address. Here are the five newest posts.
+          Page not found. Here are the five newest posts.
         </h1>
         <ol className="rows">
           {items.map((item) => (

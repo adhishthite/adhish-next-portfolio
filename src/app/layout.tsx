@@ -49,13 +49,13 @@ const description = `${CURRENT_ROLE.title} at ${CURRENT_ROLE.company}. ${DATA.st
  */
 const bootScript = `(function(d){d.classList.add("js");if(location.pathname==="/"&&!location.hash){d.classList.add("intro");setTimeout(function(){d.classList.remove("intro")},1000)}})(document.documentElement)`;
 
-const siteTitle = `${DATA.name} · ${CURRENT_ROLE.title}`;
+const siteTitle = `${DATA.name} | ${CURRENT_ROLE.title}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(DATA.url),
   title: {
     default: siteTitle,
-    template: `%s · ${DATA.name}`,
+    template: `%s | ${DATA.name}`,
   },
   description,
   alternates: {
