@@ -274,6 +274,15 @@
     display: none;
   }
 
+  /* One line per load; opening.tsx swaps in the one that was picked */
+  .opening {
+    display: none;
+  }
+
+  .opening[data-line="0"] {
+    display: contents;
+  }
+
   .hero-statement {
     max-width: 36ch;
     margin-top: 0.65rem;
@@ -288,6 +297,7 @@
     max-width: 56ch;
     margin-top: 0.85rem;
     color: var(--ink-muted);
+    text-wrap: balance;
   }
 
   .hero-links {
@@ -982,7 +992,6 @@
     .hero-focus {
       order: 3;
       margin-top: 1.4rem;
-      text-wrap: balance;
     }
 
     .hero-links {

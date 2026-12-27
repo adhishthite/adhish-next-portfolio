@@ -18,7 +18,7 @@ All profile/résumé content is structured data in **`src/data/resume.tsx`** (th
 
 The homepage (`src/app/page.tsx` + `src/components/home/*`) renders, in order:
 
-- **Opening**: `name`, `avatarUrl`, `CURRENT_ROLE` (always the first role of the first `work` entry), `location`, `statement`, `focus` and the contact links.
+- **Opening**: `name`, `avatarUrl`, `CURRENT_ROLE` (always the first role of the first `work` entry), `location`, one of `openings` at random on each page load, and the contact links. The first opening is also the text for search results and the share card, so keep the most formal one there. Every line has to work alone; visitors usually see only one.
 - **Experience**: `DATA.work`, one row per company with its roles inside, then `DATA.earlierRoles` together in one row at the end.
 - **Community & OSS**: `DATA.community`, ongoing community roles first, then projects. Phones show the first five until "Show all".
 - **Writing**: the six newest posts, automatic (four on phones).

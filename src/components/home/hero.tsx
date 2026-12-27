@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { IconLink } from "@/components/icon-link";
 import { CURRENT_ROLE, DATA } from "@/data/resume";
+import { Opening } from "./opening";
 
 /**
  * The opening. The name and photo are the same elements that dock into the
@@ -38,8 +39,7 @@ export function Hero() {
               {CURRENT_ROLE.short ?? CURRENT_ROLE.title}
             </span>
           </p>
-          <p className="hero-statement">{DATA.statement}</p>
-          <p className="hero-focus">{DATA.focus}</p>
+          <Opening />
           <div className="hero-links">
             <a href={`mailto:${DATA.contact.email}`}>{DATA.contact.email}</a>
             <div>

@@ -10,7 +10,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { ThemeProvider } from "@/components/theme-provider";
 import { MEDIUM_PROFILE_URL } from "@/data/medium";
-import { CURRENT_ROLE, DATA } from "@/data/resume";
+import { CURRENT_ROLE, DATA, MAIN_OPENING } from "@/data/resume";
 import { siteOgImage } from "@/lib/og";
 import { cn } from "@/lib/utils";
 import "./globals.css";
@@ -41,13 +41,14 @@ const mono = IBM_Plex_Mono({
   preload: false,
 });
 
-const description = `${CURRENT_ROLE.title} at ${CURRENT_ROLE.company}. ${DATA.statement} ${DATA.focus}`;
+const description = `${CURRENT_ROLE.title} at ${CURRENT_ROLE.company}. ${MAIN_OPENING.statement} ${MAIN_OPENING.focus}`;
 
 /**
- * Runs before first paint: marks that JavaScript is on, and plays the short
- * opening animation once per visit when the visit starts on the homepage.
+ * Runs before first paint: marks that JavaScript is on, picks this load's
+ * opening line (never the one shown last time), and plays the short opening
+ * animation once per visit when the visit starts on the homepage.
  */
-const bootScript = `(function(d){d.classList.add("js");if(location.pathname==="/"&&!location.hash){d.classList.add("intro");setTimeout(function(){d.classList.remove("intro")},1000)}})(document.documentElement)`;
+const bootScript = `(function(d){d.classList.add("js");var n=${DATA.openings.length},k="opening",l=-1;try{l=parseInt(localStorage.getItem(k)||"-1",10)}catch(e){}var i=l>=0&&l<n?(l+1+Math.floor(Math.random()*(n-1)))%n:Math.floor(Math.random()*n);d.dataset.opening=i;try{localStorage.setItem(k,i)}catch(e){}if(location.pathname==="/"&&!location.hash){d.classList.add("intro");setTimeout(function(){d.classList.remove("intro")},1000)}})(document.documentElement)`;
 
 const siteTitle = `${DATA.name} | ${CURRENT_ROLE.title}`;
 

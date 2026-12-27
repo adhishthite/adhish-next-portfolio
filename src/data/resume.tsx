@@ -335,16 +335,74 @@ const community: readonly CommunityItem[] = [
   },
 ];
 
+/**
+ * The opening line and the sentence under it. Every page load shows one at
+ * random. The first is the fixed one: search results, the share card and
+ * visitors without JavaScript always get it.
+ */
+const openings = [
+  {
+    statement: "Everything around the model.",
+    focus:
+      "Harnesses, evals, security, governance, and the architecture to scale them.",
+  },
+  {
+    statement: "Ask me about agent harnesses.",
+    focus:
+      "Or evals, security, governance, and what changes when three thousand people share the same agent.",
+  },
+  {
+    statement: "AI agents, with the boring parts done.",
+    focus: "Evals, security, governance, scale, and a harness to run it all.",
+  },
+  {
+    statement: "The model is the easy part.",
+    focus:
+      "My time goes into the rest: architecture, evals, security, governance, and the harness that ties them together.",
+  },
+  {
+    statement: "Agents that survive the security review.",
+    focus:
+      "And the evals, the governance questions, and the day the whole company logs in.",
+  },
+  {
+    statement: "The part of AI nobody demos.",
+    focus: "Evals, security, governance, scaling, and the harness underneath.",
+  },
+  {
+    statement: "Currently thinking about harnesses.",
+    focus:
+      "Usually also evals, security, governance, and why the agent did that.",
+  },
+  {
+    statement: "Big on evals, picky about security.",
+    focus:
+      "Agent harnesses, governance, and architecture for systems that have to scale.",
+  },
+  {
+    statement: "Agents with a paper trail.",
+    focus:
+      "Governance, security, evals, and a harness that records what happened and why.",
+  },
+  {
+    statement: "Every agent needs a good harness.",
+    focus:
+      "Plus evals, security, governance, and an architecture with room to grow.",
+  },
+  {
+    statement: "Happy to talk about evals.",
+    focus:
+      "Also harnesses, security, governance, and how to scale an agent past its first team.",
+  },
+] as const;
+
 export const DATA = {
   name: "Adhish Thite",
   url: "https://www.adhishthite.com",
   location: "Mumbai, India",
   avatarUrl: "/portrait.jpg",
   resumeUrl: "/resume.pdf",
-  /** The one line the whole site hangs on */
-  statement: "Everything around the model.",
-  focus:
-    "Harnesses, evals, security, governance, and the architecture to scale them.",
+  openings,
   /** Feeds the Person structured data */
   areas: [
     "AI architecture",
@@ -544,3 +602,6 @@ export const CURRENT_ROLE = {
   company: DATA.work[0].company,
   ...DATA.work[0].roles[0],
 };
+
+/** The fixed opening, for everything outside the page itself. */
+export const MAIN_OPENING = DATA.openings[0];

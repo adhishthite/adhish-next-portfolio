@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
-import { CURRENT_ROLE, DATA } from "@/data/resume";
+import { CURRENT_ROLE, DATA, MAIN_OPENING } from "@/data/resume";
 import { DOMAIN, loadOgFonts, OG_COLORS, OG_SIZE } from "../_lib/shared";
 
 export const dynamic = "force-static";
@@ -76,7 +76,7 @@ export async function GET() {
                 letterSpacing: "-0.028em",
               }}
             >
-              {DATA.statement}
+              {MAIN_OPENING.statement}
             </div>
           </div>
           <div style={{ color: OG_COLORS.muted }}>{DOMAIN}</div>
