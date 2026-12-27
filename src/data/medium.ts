@@ -56,6 +56,8 @@ export interface WritingItem {
   kind: "local" | "medium";
   /** Stable React key */
   key: string;
+  /** Local posts only */
+  slug?: string;
   title: string;
   /** YYYY-MM-DD */
   publishedAt: string;
@@ -80,6 +82,7 @@ export function buildWritingTimeline(
   const local: WritingItem[] = localPosts.map((post) => ({
     kind: "local",
     key: `local:${post.slug}`,
+    slug: post.slug,
     title: post.metadata.title,
     publishedAt: post.metadata.publishedAt,
     href: `/blog/${post.slug}/`,

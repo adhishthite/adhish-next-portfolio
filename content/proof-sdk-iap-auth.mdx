@@ -33,7 +33,7 @@ Production deployments run into a wall here.
 
 If you're running Proof SDK on Google Cloud Run behind Identity-Aware Proxy (IAP), your agents can't authenticate. IAP is a zero-trust access control layer that sits in front of your application, and every request has to prove identity before it reaches your service. There's no VPN and no network perimeter to trust; instead the proxy answers a single question on each request: who are you, and are you allowed to be here?
 
-For browser-based humans, this is seamless. Google handles the OAuth flow, IAP validates the identity, and the request goes through with an `x-goog-authenticated-user-email` header injected by the proxy.
+For browser-based humans, there is nothing extra to do. Google handles the OAuth flow, IAP validates the identity, and the request goes through with an `x-goog-authenticated-user-email` header injected by the proxy.
 
 A headless agent has no browser to drive and no OAuth popup to click through. It needs to call your Proof SDK API directly, but IAP blocks the door, because the only auth paths Proof supported were OAuth (which needs a browser) or API keys (which carry no identity tracking). Neither one fits an agent in a zero-trust setup.
 

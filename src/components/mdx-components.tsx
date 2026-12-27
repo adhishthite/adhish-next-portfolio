@@ -26,8 +26,8 @@ function MermaidFallback({ chart }: { chart: string }) {
   );
 }
 
-/** Width of the article column in px. Keep in sync with --article-measure in article.css. */
-const ARTICLE_WIDTH = 600;
+/** Width of the article column in px. Keep in sync with .post-layout in article.css. */
+export const ARTICLE_WIDTH = 680;
 /** Tall screenshots are narrowed so they never render taller than this. */
 const MAX_IMAGE_HEIGHT = 640;
 

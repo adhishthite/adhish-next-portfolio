@@ -27,8 +27,6 @@ publishedAt: "YYYY-MM-DD"      # required (real/intended publish date)
 summary: "Brief description"   # required — also the OG/social description
 image: "/blog/<slug>/hero.png" # optional artwork shown on the page
 ogImage: "/blog/<slug>/social.jpg" # optional share card (1200×630, <300 KB)
-pinned: true                   # optional — feature in the pinned section
-pinnedOrder: 1                 # optional — 1–3, lower = higher priority
 ---
 ```
 

@@ -4,8 +4,6 @@ publishedAt: "2025-09-15"
 summary: "I built a blazingly fast lines-of-code counter in Rust. It's my first Rust project, it's on Homebrew and Cargo, and it absolutely smokes cloc."
 image: "/blog/ocloc/github-preview.png"
 ogImage: "/blog/ocloc/social.jpg"
-pinned: true
-pinnedOrder: 3
 ---
 
 # ocloc: My First Rust Project (And It's 23x Faster Than cloc)
@@ -16,7 +14,7 @@ So I finally did it. I learned Rust.
 
 Well, "learned" might be generous. I built something in Rust that actually works, ships to real package managers, and doesn't segfault. Close enough, right?
 
-Meet <a href="https://github.com/adhishthite/ocloc" target="\_blank" rel="noopener noreferrer" style={{color: "rgb(245, 135, 61)"}}>ocloc</a> (pronounced "oh-clock"). It's a lines-of-code counter that runs at about 2.3 million lines per second on my M2 MacBook. The entire Elasticsearch codebase (31,000 files, 5.5 million lines) analyzed in 2.35 seconds.
+Meet <a href="https://github.com/adhishthite/ocloc" target="_blank" rel="noopener noreferrer" style={{color: "rgb(245, 135, 61)"}}>ocloc</a> (pronounced "oh-clock"). It's a lines-of-code counter that runs at about 2.3 million lines per second on my M2 MacBook. The entire Elasticsearch codebase (31,000 files, 5.5 million lines) analyzed in 2.35 seconds.
 
 For comparison, cloc takes 56 seconds on the same repo. That's a **23x speedup**.
 
@@ -58,7 +56,7 @@ cargo login
 cargo publish
 ```
 
-Two commands, and your crate is live on <a href="https://crates.io/crates/ocloc" target="\_blank" rel="noopener noreferrer" style={{color: "rgb(245, 135, 61)"}}>crates.io</a> and anyone can install it with `cargo install ocloc`.
+Two commands, and your crate is live on <a href="https://crates.io/crates/ocloc" target="_blank" rel="noopener noreferrer" style={{color: "rgb(245, 135, 61)"}}>crates.io</a> and anyone can install it with `cargo install ocloc`.
 
 Homebrew was more involved. I had to:
 
@@ -148,7 +146,7 @@ brew install ocloc
 
 Then run it on your codebase.
 
-The code is all on <a href="https://github.com/adhishthite/ocloc" target="\_blank" rel="noopener noreferrer" style={{color: "rgb(245, 135, 61)"}}>GitHub</a>. Issues and PRs welcome, especially if you want to add support for more languages.
+The code is all on <a href="https://github.com/adhishthite/ocloc" target="_blank" rel="noopener noreferrer" style={{color: "rgb(245, 135, 61)"}}>GitHub</a>. Issues and PRs welcome, especially if you want to add support for more languages.
 
 ---
 

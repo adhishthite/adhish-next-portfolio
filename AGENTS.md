@@ -4,7 +4,7 @@
 
 - `src/app`: Next.js App Router (routes, `layout.tsx`, `page.tsx`, global CSS).
 - `src/components`: Shared components (site header/footer, MDX renderers, mermaid, theme toggle).
-- `src/components/home`: Homepage sections. `src/components/blog`: blog index/post pieces (TOC, reading progress, prev/next).
+- `src/components/home`: Homepage sections (`run.tsx` holds the shared section and row layout). `src/components/blog`: post pieces (contents, prev/next). `src/components/writing-row.tsx`: one post in any list.
 - `src/lib`: Utilities (`utils.ts`, `og.ts`, remark/rehype plugins).
 - `src/data`: Typed content feeds (`blog.ts`, `resume.tsx`, `medium.ts` for off-site Medium posts).
 - `content`: MDX posts/articles.
@@ -62,8 +62,9 @@ Alternative: Use pnpm directly (see `packageManager`):
 
 - Routing: Next.js App Router in `src/app` with server components by default; client components opt-in via `"use client"`.
 - Content pipeline: MDX in `content/` rendered via `next-mdx-remote`, `remark-gfm`, `rehype-slug` (heading ids for the table of contents), a local image-size rehype plugin (markdown images go through `next/image`), and `rehype-pretty-code` with Shiki dual themes. Supports Mermaid diagrams via `src/components/mermaid.tsx` (theme-aware).
-- UI & Theming: Tailwind CSS v4, configured in `src/app/globals.css` (there is no `tailwind.config.*`): `@theme` for fonts and colors, `@plugin` for typography, `@custom-variant dark` for the `.dark` class. shadcn `components.json` is kept so `pnpm dlx shadcn@latest add` still works. Design tokens (paper/ink neutrals + one vermilion accent) live in the same file; fonts are Instrument Serif (display), Geist (body) and Geist Mono (meta) via `next/font`. Dark mode via `next-themes` (class-based, follows system by default). Motion is CSS-only and respects `prefers-reduced-motion`; avoid adding animation libraries or effects that render content with `opacity: 0` on the server.
-- Data model: Structured data in `src/data/*` feeds components/pages; shared helpers in `src/lib`. `src/data/blog.ts` returns posts with `content`, `readingTime` and `headings`; `BlogMetadata` supports pinned posts (`pinned`, `pinnedOrder`), page artwork (`image`) and share cards (`ogImage`).
+- UI & Theming: Tailwind 4 is loaded, but the look lives in three stylesheets: `src/app/globals.css` (tokens, base, view transitions), `src/app/site.css` (header, opening, rows, footer) and `src/app/blog/article.css` (post text, code, diagrams). **Every colour is OKLCH and comes from the tokens in `globals.css`**; the only hex is in the Open Graph cards, whose renderer has no OKLCH. Honey (`--accent`, `--halo`) appears only in response to the visitor (hover, focus, cursor halo), never at rest. Fonts are Schibsted Grotesk (display), IBM Plex Sans (body) and IBM Plex Mono (code) via `next/font`. Dark mode via `next-themes` (class-based, follows system by default).
+- Motion: CSS first. The name and photo dock into the header with scroll-driven animations at the end of `site.css`; `--name-fit` there is measured from the name's own text and font, so re-measure it if either changes. Post titles travel between list and post with React `<ViewTransition>`. JavaScript only adds the reading line and year strip (`index-motion.tsx`), the cursor halo and the theme switch. Everything must work without JavaScript and respect `prefers-reduced-motion`; do not add animation libraries or hide server-rendered text until a script runs.
+- Data model: Structured data in `src/data/*` feeds components/pages; shared helpers in `src/lib`. `src/data/blog.ts` returns posts with `content`, `readingTime` and `headings`; `BlogMetadata` supports page artwork (`image`) and share cards (`ogImage`).
 - SEO: `src/app/sitemap.ts`, `robots.ts`, `rss.xml/route.ts`, and generated Open Graph cards under `src/app/og/` (site card + one per post, used when a post has no `ogImage`).
 - Deployment: Built output served by Vercel.
 - Code Quality: Uses Biome for linting and formatting (replaced ESLint); accessible via Makefile commands.
@@ -77,16 +78,29 @@ MDX files in `content/` use frontmatter for metadata. Required and optional fiel
 title: "Post Title"           # Required
 publishedAt: "YYYY-MM-DD"     # Required
 summary: "Brief description"  # Required (used for OG description)
-image: "/blog/slug/image.png" # Optional: artwork shown on the page (hero, index card)
+image: "/blog/slug/image.png" # Optional: artwork shown on the page (hero)
 ogImage: "/blog/slug/social.jpg" # Optional: share card for Open Graph, Twitter, JSON-LD and RSS
-pinned: true                  # Optional: Feature in pinned section
-pinnedOrder: 1                # Optional: Priority (1-3, lower = higher)
 ---
 ```
 
 - Store blog images in `public/blog/<slug>/` directory
 - `ogImage` must be 1200×630px (1.91:1) and under 300 KB (JPEG). Make it with a crop of the artwork, never a stretch
 - Without `ogImage` the post is shared with the generated title card (`/og/blog/<slug>.png`). `image` is never used for sharing, because artwork can be several MB and any shape
+
+## Interface Rules
+
+Check these before shipping any UI change. They target defaults nobody chose; a deliberate exception is fine if it is listed here.
+
+- **Copy:** plain labels ("Writing", "Page not found"). No helper paragraph under a heading, no eyebrow labels, no captions that repeat the picture. An opened row adds facts; it never repeats the closed row.
+- **Numbers and dates:** only real figures with a source. One format per column: years for Experience and Education, "Dec 2026" for Community & OSS and Writing, one unit per table.
+- **Type:** 16, 20, 34 (28 on phones), the year (68) and the name. Posts add 14 for code, 17 for body, 24 for headings and the post title. No sizes in between.
+- **Colour:** neutral at rest; honey answers hover and focus only; selected text is slate blue. No gradients, glows, coloured accent strips or status dots.
+- **Lines and boxes:** hairlines between rows and sections. No box around content inside a row, no left borders.
+- **Icons:** Phosphor line icons only. No emoji, sparkles or arrow characters. Down chevron opens in place, right chevron goes to a page, up-right arrow leaves the site.
+- **Behaviour:** the full row is the click target and shades on hover. No nested dialogs. Reserve space for anything that loads late. Buttons name their action.
+- **Layout:** every page uses `.shell`; text columns share one left edge.
+
+Deliberate exceptions, chosen by the owner: the honey cursor halo, coloured company logos, "@" in the short role line, the centred phone layout, warm syntax highlighting in code samples (set beside the code styles in `src/app/blog/article.css`).
 
 ## Writing Voice
 
