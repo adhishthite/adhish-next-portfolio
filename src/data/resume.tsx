@@ -3,6 +3,11 @@ import observatoryImage from "../../public/blog/observatory-dashboard/og-pic.jpg
 import menustatImage from "../../public/projects/menustat-panel.webp";
 import tokImage from "../../public/projects/tok.webp";
 
+export interface PanelLink {
+  label: string;
+  href: string;
+}
+
 export interface Role {
   title: string;
   /** One-line form for the opening on phones; only the current role needs it */
@@ -10,6 +15,7 @@ export interface Role {
   /** Exact form for the opened row */
   dates: string;
   bullets: readonly string[];
+  links?: readonly PanelLink[];
 }
 
 /** One company, one row, however many roles were held there. */
@@ -38,11 +44,6 @@ export interface EarlierRole {
   summary: string;
 }
 
-export interface CommunityLink {
-  label: string;
-  href: string;
-}
-
 /** An open source project or a community role */
 export interface CommunityItem {
   /** Anchor on the homepage, e.g. /#tok */
@@ -58,7 +59,7 @@ export interface CommunityItem {
     /** First entry is the winner; bars are drawn relative to the slowest */
     results: readonly { name: string; ms: number; display: string }[];
   };
-  links?: readonly CommunityLink[];
+  links?: readonly PanelLink[];
 }
 
 /** Newest first, always. */
@@ -99,15 +100,26 @@ const work: readonly Job[] = [
     location: "San Francisco Bay Area (Remote)",
     year: "2024",
     period: "2024 to 2026",
-    note: "Lead AI Engineer, ElasticGPT past 80,000 conversations",
+    note: "Lead AI Engineer, ElasticGPT from chat agent to harness",
     roles: [
       {
         title: "Lead AI Engineer",
         dates: "Feb 2024 to May 2026",
         bullets: [
-          "Helped lead ElasticGPT, Elastic's internal AI assistant, which passed 80,000 conversations by June 2025.",
+          "Helped lead ElasticGPT, Elastic's first agent harness. It began as a chat agent answering from internal knowledge and grew to cover several models, Slack, and specialized agents.",
+          "Employees gave ElasticGPT a 98% satisfaction rate, and it saved each of them more than five hours a month.",
           "Led design and deployment of generative AI systems and guided teams pairing machine learning with customer-facing software features.",
           "Helped shape product strategy and the wider technical roadmap.",
+        ],
+        links: [
+          {
+            label: "How we built ElasticGPT",
+            href: "https://www.elastic.co/blog/generative-ai-elasticgpt",
+          },
+          {
+            label: "The published results",
+            href: "https://www.elastic.co/resources/article/elastic-elasticgpt",
+          },
         ],
       },
     ],

@@ -1,21 +1,11 @@
 import Image from "next/image";
-import Link from "next/link";
-import { DATA, type CommunityItem, type CommunityLink } from "@/data/resume";
+import { type CommunityItem, DATA } from "@/data/resume";
+import { PanelLinks } from "./panel-links";
 import { Row, Run } from "./run";
 import { ShowAll } from "./show-all";
 
 /** Rows shown on phones before "Show all". Keep in sync with site.css. */
 const PHONE_ROWS = 5;
-
-function PanelLink({ link }: { link: CommunityLink }) {
-  return link.href.startsWith("/") ? (
-    <Link href={link.href}>{link.label}</Link>
-  ) : (
-    <a href={link.href} target="_blank" rel="noopener noreferrer">
-      {link.label}
-    </a>
-  );
-}
 
 function Benchmark({
   label,
@@ -71,13 +61,7 @@ export function Community() {
             <div className="panel-text">
               <p>{item.body}</p>
               {item.detail && <p className="panel-quiet">{item.detail}</p>}
-              {item.links && (
-                <div className="panel-links">
-                  {item.links.map((link) => (
-                    <PanelLink key={link.href} link={link} />
-                  ))}
-                </div>
-              )}
+              {item.links && <PanelLinks links={item.links} />}
             </div>
             {item.benchmark && <Benchmark {...item.benchmark} />}
             {item.image && (

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { DATA, type Job, type Role } from "@/data/resume";
+import { PanelLinks } from "./panel-links";
 import { Row, Run } from "./run";
 
 const EARLIER_FROM = "2013";
@@ -36,13 +37,16 @@ function LogoGroup() {
   );
 }
 
-function Bullets({ role }: { role: Role }) {
+function Duties({ role }: { role: Role }) {
   return (
-    <ul className="panel-list">
-      {role.bullets.map((bullet) => (
-        <li key={bullet}>{bullet}</li>
-      ))}
-    </ul>
+    <>
+      <ul className="panel-list">
+        {role.bullets.map((bullet) => (
+          <li key={bullet}>{bullet}</li>
+        ))}
+      </ul>
+      {role.links && <PanelLinks links={role.links} />}
+    </>
   );
 }
 
@@ -55,7 +59,7 @@ function JobDetail({ job }: { job: Job }) {
         <p className="panel-quiet">
           {role.dates}, {job.location}
         </p>
-        <Bullets role={role} />
+        <Duties role={role} />
       </>
     );
   }
@@ -66,7 +70,7 @@ function JobDetail({ job }: { job: Job }) {
         <section key={role.title} className="panel-role">
           <h3>{role.title}</h3>
           <p className="panel-quiet">{role.dates}</p>
-          <Bullets role={role} />
+          <Duties role={role} />
         </section>
       ))}
     </>

@@ -42,7 +42,8 @@
 /*
  * Design tokens. Every colour on the site is OKLCH and comes from here.
  * Warm paper and ink; honey (--accent, --halo) only ever answers the visitor:
- * hover, focus and the cursor halo. It is never on screen at rest.
+ * hover, focus and the cursor halo. It is never on screen at rest. Selected
+ * text is slate blue (--select), so it never blends into the halo.
  * Text tokens measure at least 6:1 on --bg in both themes.
  */
 @layer base {
@@ -58,6 +59,8 @@
     --rule-strong: oklch(0.545 0.016 68);
     --accent: oklch(0.415 0.088 72);
     --halo: oklch(0.928 0.052 86);
+    --select: oklch(0.43 0.075 235);
+    --select-ink: oklch(0.965 0.008 74);
     --paper: url("/texture/paper-light.webp");
 
     --measure: 1220px;
@@ -79,6 +82,7 @@
     --rule-strong: oklch(0.535 0.012 66);
     --accent: oklch(0.79 0.088 84);
     --halo: oklch(0.282 0.048 80);
+    --select: oklch(0.48 0.08 235);
     --paper: url("/texture/paper-dark.webp");
   }
 
@@ -150,8 +154,8 @@
   }
 
   ::selection {
-    background: var(--halo);
-    color: var(--ink);
+    background: var(--select);
+    color: var(--select-ink);
   }
 
   :focus-visible {

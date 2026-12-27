@@ -94,7 +94,7 @@ Check these before shipping any UI change. They target defaults nobody chose; a 
 - **Copy:** plain labels ("Writing", "Page not found"). No helper paragraph under a heading, no eyebrow labels, no captions that repeat the picture. An opened row adds facts; it never repeats the closed row.
 - **Numbers and dates:** only real figures with a source. One format per column: years for Experience and Education, "Dec 2026" for Community & OSS and Writing, one unit per table.
 - **Type:** 16, 20, 34 (28 on phones), the year (68) and the name. Posts add 14 for code, 17 for body, 24 for headings and the post title. No sizes in between.
-- **Colour:** neutral at rest; honey answers hover and focus only. No gradients, glows, coloured accent strips or status dots.
+- **Colour:** neutral at rest; honey answers hover and focus only; selected text is slate blue. No gradients, glows, coloured accent strips or status dots.
 - **Lines and boxes:** hairlines between rows and sections. No box around content inside a row, no left borders.
 - **Icons:** Phosphor line icons only. No emoji, sparkles or arrow characters. Down chevron opens in place, right chevron goes to a page, up-right arrow leaves the site.
 - **Behaviour:** the full row is the click target and shades on hover. No nested dialogs. Reserve space for anything that loads late. Buttons name their action.
