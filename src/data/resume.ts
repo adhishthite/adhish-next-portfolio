@@ -1,7 +1,7 @@
 export const DATA = {
   name: "Adhish Thite",
   url: "https://www.adhishthite.com",
-  location: "Pune, India",
+  location: "Mumbai, India",
   description:
     "Adhish Thite takes AI systems from demo to production. He is a Sr. Forward Deployed Engineer (AI) at Google, led AI engineering at Elastic, and builds his own tools, including Tok, ocloc and MenuStat.",
   // The no-break space keeps "I take" on one line
