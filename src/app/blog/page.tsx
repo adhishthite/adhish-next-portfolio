@@ -33,8 +33,8 @@ export default async function BlogIndexPage() {
   const items = buildWritingTimeline(await getBlogPosts());
   return (
     <main id="main" className="shell inner">
-      <h1 className="page-title">{title}</h1>
-      <p className="page-meta">{intro}</p>
+      <h1 className="page-title list-title">{title}</h1>
+      <p className="page-meta list-title">{intro}</p>
       <ol className="rows">
         {items.map((item) => (
           <WritingRow key={item.key} item={item} />

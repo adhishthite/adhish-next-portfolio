@@ -35,6 +35,7 @@ The types (`Role`, `EarlierRole`, `Project`) are at the top of `resume.tsx`, wit
 - Dates read "Jan 2027 to now", "Jun to Dec 2026", "2024 to 2026". Be only as precise as the source.
 - `id` is the row's link on the homepage (`/#elastic`), so do not change one once it is published.
 - `note` is the line shown while the row is closed. Keep it under about 65 characters so it fits on one line.
+- `logo` is a square file in `public/logos/`. `short` is the one-line role shown under the name on phones; set it on the current role.
 - `year` on a role is the year the left rail rolls to, normally the start year.
 
 **Job switch:** add the new role at the top and end the previous one in both `period` and `dates`. When the list gets long, move the oldest role into `earlierRoles`.

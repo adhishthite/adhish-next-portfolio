@@ -1,3 +1,4 @@
+import { CaretDown } from "@phosphor-icons/react/ssr";
 import type { ReactNode } from "react";
 
 /** One section of the index: its name stays beside the rows as they scroll. */
@@ -44,6 +45,7 @@ export function Row({
   year,
   featured,
   lead,
+  logo,
   children,
 }: {
   id: string;
@@ -55,6 +57,8 @@ export function Row({
   featured?: boolean;
   /** Keeps the heavier title weight on phones */
   lead?: boolean;
+  /** Experience only: shown before the title */
+  logo?: ReactNode;
   children: ReactNode;
 }) {
   return (
@@ -68,12 +72,16 @@ export function Row({
       <details>
         <summary className="row">
           <span className="row-date">{date}</span>
-          <span className="row-title" data-text={title}>
-            {title}
+          <span className="row-name">
+            {logo}
+            <span className="row-title" data-text={title}>
+              {title}
+            </span>
           </span>
           <span className="row-note">{note}</span>
           <span aria-hidden className="row-cue">
-            +
+            <span>+</span>
+            <CaretDown weight="bold" />
           </span>
         </summary>
         {children}

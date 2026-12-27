@@ -1,4 +1,5 @@
 import { DATA } from "@/data/resume";
+import { IconLink } from "./icon-link";
 
 const { GitHub, LinkedIn, X } = DATA.contact.social;
 
@@ -11,22 +12,28 @@ export function SiteFooter() {
         </p>
         <ul>
           <li>
-            <a href={`mailto:${DATA.contact.email}`}>{DATA.contact.email}</a>
+            <IconLink
+              icon="Email"
+              href={`mailto:${DATA.contact.email}`}
+              label={DATA.contact.email}
+            />
           </li>
-          <li>
+          <li className="footer-resume">
             <a href={DATA.resumeUrl} target="_blank" rel="noopener">
               Résumé
             </a>
           </li>
-          {[GitHub, LinkedIn, X].map((link) => (
-            <li key={link.name}>
-              <a href={link.url} target="_blank" rel="noopener noreferrer">
-                {link.name}
-              </a>
-            </li>
-          ))}
           <li>
-            <a href="/rss.xml">RSS</a>
+            <IconLink icon="GitHub" href={GitHub.url} />
+          </li>
+          <li>
+            <IconLink icon="LinkedIn" href={LinkedIn.url} />
+          </li>
+          <li>
+            <IconLink icon="X" href={X.url} />
+          </li>
+          <li>
+            <IconLink icon="RSS" href="/rss.xml" />
           </li>
         </ul>
       </footer>

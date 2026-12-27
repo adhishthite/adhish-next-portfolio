@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { DATA } from "@/data/resume";
 import { Row, Run } from "./run";
 
@@ -20,6 +21,23 @@ function YearStrip() {
   );
 }
 
+/** Decorative: the company name is always beside it. */
+function Logo({ src }: { src: string }) {
+  return <Image src={src} alt="" width={28} height={28} className="logo" />;
+}
+
+/** The older companies share one row, so their logos share one space. */
+function LogoGroup() {
+  const logos = DATA.earlierRoles.flatMap((role) => role.logo ?? []);
+  return (
+    <span className="logo-group">
+      {logos.slice(0, 4).map((src) => (
+        <Logo key={src} src={src} />
+      ))}
+    </span>
+  );
+}
+
 export function Experience() {
   return (
     <Run id="experience" name="Experience" rail={<YearStrip />}>
@@ -33,6 +51,7 @@ export function Experience() {
           year={role.year}
           featured={index === 0}
           lead={index === 0}
+          logo={<Logo src={role.logo} />}
         >
           <div className="panel">
             <div className="panel-text">
@@ -54,13 +73,17 @@ export function Experience() {
         title="Earlier roles"
         note="Gemini Data, Welch Labs, Zuora, UNC Charlotte, Accenture, TRDDC"
         year={EARLIER_FROM}
+        logo={<LogoGroup />}
       >
         <div className="panel">
-          <ul className="panel-text panel-list">
+          <ul className="panel-text logo-list">
             {DATA.earlierRoles.map((role) => (
               <li key={role.company}>
-                <strong>{role.company}</strong> ({role.period}): {role.title}.{" "}
-                {role.summary}
+                {role.logo && <Logo src={role.logo} />}
+                <p>
+                  <strong>{role.company}</strong> ({role.period}): {role.title}.{" "}
+                  {role.summary}
+                </p>
               </li>
             ))}
           </ul>

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { IconLink } from "@/components/icon-link";
 import { CURRENT_ROLE, DATA } from "@/data/resume";
 
 /**
@@ -30,7 +31,12 @@ export function Hero() {
         </div>
         <div className="hero-copy">
           <p className="hero-role">
-            {CURRENT_ROLE.title} at {CURRENT_ROLE.company}, {DATA.location}
+            <span className="role-full">
+              {CURRENT_ROLE.title} at {CURRENT_ROLE.company}, {DATA.location}
+            </span>
+            <span className="role-short">
+              {CURRENT_ROLE.short ?? CURRENT_ROLE.title}
+            </span>
           </p>
           <p className="hero-statement">{DATA.statement}</p>
           <p className="hero-focus">{DATA.focus}</p>
@@ -40,16 +46,9 @@ export function Hero() {
               <a href={DATA.resumeUrl} target="_blank" rel="noopener">
                 Résumé
               </a>
-              {[GitHub, LinkedIn, X].map((link) => (
-                <a
-                  key={link.name}
-                  href={link.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {link.name}
-                </a>
-              ))}
+              <IconLink icon="GitHub" href={GitHub.url} />
+              <IconLink icon="LinkedIn" href={LinkedIn.url} />
+              <IconLink icon="X" href={X.url} />
             </div>
           </div>
         </div>

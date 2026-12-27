@@ -7,7 +7,11 @@ export interface Role {
   /** Anchor on the homepage, e.g. /#elastic */
   id: string;
   company: string;
+  /** Square logo in public/logos */
+  logo: string;
   title: string;
+  /** One-line form for the opening on phones; only the current role needs it */
+  short?: string;
   /** Shown beside the company name while the row is closed */
   note: string;
   location: string;
@@ -22,6 +26,7 @@ export interface Role {
 
 export interface EarlierRole {
   company: string;
+  logo?: string;
   period: string;
   title: string;
   summary: string;
@@ -56,7 +61,9 @@ const work: readonly Role[] = [
   {
     id: "google-fde",
     company: "Google",
+    logo: "/logos/google.svg",
     title: "Sr. Forward Deployed Engineer (AI)",
+    short: "Sr. FDE @ Google",
     note: "Sr. Forward Deployed Engineer (AI), Mumbai",
     location: "Mumbai, India",
     year: "2027",
@@ -70,6 +77,7 @@ const work: readonly Role[] = [
   {
     id: "google-architect",
     company: "Google",
+    logo: "/logos/google.svg",
     title: "Sr. AI Architect",
     note: "Sr. AI Architect, Mumbai",
     location: "Mumbai, India",
@@ -84,6 +92,7 @@ const work: readonly Role[] = [
   {
     id: "openai",
     company: "OpenAI",
+    logo: "/logos/openai.svg",
     title: "Codex Ambassador",
     note: "Codex Ambassador, Remote",
     location: "Remote",
@@ -98,6 +107,7 @@ const work: readonly Role[] = [
   {
     id: "elastic",
     company: "Elastic",
+    logo: "/logos/elastic.svg",
     title: "Lead AI Engineer",
     note: "Lead AI Engineer, ElasticGPT past 80,000 conversations",
     location: "San Francisco Bay Area (Remote)",
@@ -113,6 +123,7 @@ const work: readonly Role[] = [
   {
     id: "synapse",
     company: "Synapse",
+    logo: "/logos/synapse.jpeg",
     title: "Senior Machine Learning Engineer",
     note: "Senior ML Engineer, fraud, risk and identity models",
     location: "San Francisco Bay Area",
@@ -130,18 +141,21 @@ const work: readonly Role[] = [
 const earlierRoles: readonly EarlierRole[] = [
   {
     company: "Gemini Data",
+    logo: "/logos/geminidata.jpeg",
     period: "May to Nov 2019",
     title: "Machine Learning Engineer",
     summary: "Python and Apache Calcite pipelines for real-time log analytics.",
   },
   {
     company: "Welch Labs",
+    logo: "/logos/welch-labs.jpeg",
     period: "Sep 2018 to Apr 2019",
     title: "ML Engineer Intern",
     summary: "Ensemble CNN and SVM models for windshield defect detection.",
   },
   {
     company: "Zuora",
+    logo: "/logos/zuora.jpeg",
     period: "Jun to Aug 2018",
     title: "Data Scientist Intern",
     summary:
@@ -149,6 +163,7 @@ const earlierRoles: readonly EarlierRole[] = [
   },
   {
     company: "UNC Charlotte",
+    logo: "/logos/uncc.png",
     period: "Feb to Jun 2018",
     title: "Graduate Research Assistant",
     summary:
@@ -156,6 +171,7 @@ const earlierRoles: readonly EarlierRole[] = [
   },
   {
     company: "Accenture",
+    logo: "/logos/accenture.svg",
     period: "Apr 2015 to Jul 2017",
     title: "Application Development Analyst",
     summary:
