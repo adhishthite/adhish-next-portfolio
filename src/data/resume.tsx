@@ -8,10 +8,11 @@ export const DATA = {
   name: "Adhish Thite",
   initials: "AT",
   url: "https://www.adhishthite.com",
-  location: "Pune, India",
-  locationLink: "https://www.google.com/maps/place/pune",
-  description: `Sr. Forward Deployed Engineer (AI) at Google. ${YEARS_OF_EXPERIENCE}+ years in applied AI, now focused on enterprise AI architecture and agentic AI in production.`,
-  summary: `I help enterprises put Gemini and the rest of Google's AI stack into production. Most of my work starts where the demo ends: architecture, evaluation, latency and cost, the things that decide whether a model or a harness holds up in front of real customers. Before Google I led AI engineering at Elastic and spent four years building fraud, sign-up risk and identity-verification models at Synapse. I'm also one of OpenAI's Codex Ambassadors, testing pre-release models against real engineering work.`,
+  location: "Mumbai, India",
+  locationLink: "https://www.google.com/maps/place/mumbai",
+  description:
+    "Sr. Forward Deployed Engineer (AI) at Google, focused on enterprise AI architecture and agentic AI in production.",
+  summary: `I take AI systems from demo to production. Most of my work starts where the demo ends: architecture, evaluation, latency and cost, the things that decide whether a model or a harness holds up in front of real customers. Before Google I led AI engineering at Elastic and spent four years building fraud, sign-up risk and identity-verification models at Synapse. I'm also one of OpenAI's Codex Ambassadors, testing pre-release models against real engineering work.`,
   avatarUrl: "/portrait.jpg",
   /**
    * Headline areas of expertise, shown as the large blocks in the Expertise
@@ -138,7 +139,6 @@ export const DATA = {
   ],
   contact: {
     email: "jobs.adhish@gmail.com",
-    tel: "+919209244552",
     social: {
       GitHub: {
         name: "GitHub",
