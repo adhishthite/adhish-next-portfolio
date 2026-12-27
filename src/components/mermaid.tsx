@@ -16,26 +16,23 @@ interface MermaidProps {
 
 type Rgb = [number, number, number];
 
-/** Parse a design-token value like "40 20% 98%" (HSL channels) into RGB. */
-function tokenToRgb(value: string): Rgb | null {
-  const match = /^\s*([\d.]+)\s+([\d.]+)%\s+([\d.]+)%/.exec(value);
-  if (!match) return null;
-  const h = Number(match[1]) / 360;
-  const s = Number(match[2]) / 100;
-  const l = Number(match[3]) / 100;
-  const hue = (t: number) => {
-    let x = t;
-    if (x < 0) x += 1;
-    if (x > 1) x -= 1;
-    const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
-    const p = 2 * l - q;
-    if (x < 1 / 6) return p + (q - p) * 6 * x;
-    if (x < 1 / 2) return q;
-    if (x < 2 / 3) return p + (q - p) * (2 / 3 - x) * 6;
-    return p;
+/**
+ * Mermaid needs plain RGB, while the tokens are OKLCH, so let the browser
+ * convert: paint one pixel and read it back.
+ */
+function createTokenReader() {
+  const styles = getComputedStyle(document.documentElement);
+  const canvas = document.createElement("canvas");
+  canvas.width = 1;
+  canvas.height = 1;
+  const context = canvas.getContext("2d", { willReadFrequently: true });
+  return (name: string): Rgb => {
+    if (!context) return [128, 128, 128];
+    context.fillStyle = styles.getPropertyValue(`--${name}`).trim();
+    context.fillRect(0, 0, 1, 1);
+    const [r, g, b] = context.getImageData(0, 0, 1, 1).data;
+    return [r, g, b];
   };
-  if (s === 0) return [l * 255, l * 255, l * 255];
-  return [hue(h + 1 / 3) * 255, hue(h) * 255, hue(h - 1 / 3) * 255];
 }
 
 const hex = ([r, g, b]: Rgb) =>
@@ -52,22 +49,17 @@ const mix = (a: Rgb, b: Rgb, amount: number): Rgb => [
 
 /** Mermaid "base" theme variables built from the live CSS tokens. */
 function readThemeVariables() {
-  const root = document.documentElement;
-  const styles = getComputedStyle(root);
-  const token = (name: string, fallback: Rgb): Rgb =>
-    tokenToRgb(styles.getPropertyValue(`--${name}`)) ?? fallback;
-
-  const dark = root.classList.contains("dark");
-  const fg = token("foreground", dark ? [235, 233, 228] : [25, 23, 21]);
-  const card = token("card", dark ? [23, 22, 21] : [255, 255, 255]);
-  const bg = token("background", dark ? [16, 15, 14] : [251, 250, 248]);
-  const muted = token("muted-foreground", [110, 106, 100]);
-  const accent = token("accent", [201, 59, 27]);
+  const token = createTokenReader();
+  const dark = document.documentElement.classList.contains("dark");
+  const fg = token("ink");
+  const card = token("bg-code");
+  const bg = token("bg");
+  const muted = token("ink-muted");
 
   const node = mix(fg, card, dark ? 0.07 : 0.04);
   const nodeBorder = mix(fg, card, dark ? 0.3 : 0.24);
   const subtle = mix(fg, card, 0.12);
-  const tint = mix(accent, card, dark ? 0.14 : 0.08);
+  const tint = mix(fg, card, dark ? 0.12 : 0.09);
 
   return {
     darkMode: dark,
@@ -82,7 +74,7 @@ function readThemeVariables() {
     primaryBorderColor: hex(nodeBorder),
     secondaryColor: hex(tint),
     secondaryTextColor: hex(fg),
-    secondaryBorderColor: hex(mix(accent, card, 0.45)),
+    secondaryBorderColor: hex(nodeBorder),
     tertiaryColor: hex(bg),
     tertiaryTextColor: hex(fg),
     tertiaryBorderColor: hex(subtle),
@@ -104,10 +96,10 @@ function readThemeVariables() {
     labelTextColor: hex(fg),
     loopTextColor: hex(muted),
     activationBkgColor: hex(tint),
-    activationBorderColor: hex(mix(accent, card, 0.6)),
+    activationBorderColor: hex(nodeBorder),
     sequenceNumberColor: hex(card),
     noteBkgColor: hex(tint),
-    noteBorderColor: hex(mix(accent, card, 0.45)),
+    noteBorderColor: hex(nodeBorder),
     noteTextColor: hex(fg),
     // state + er diagrams
     labelColor: hex(fg),
@@ -154,8 +146,8 @@ function frameChrome(frame: HTMLElement) {
 
 /**
  * The SVG always scales down to fit its frame (viewBox scaling, never
- * clipped). A diagram wider than the text column widens its frame evenly on
- * both sides, up to the page container. Returns true when the fitted scale
+ * clipped). A diagram wider than the text column widens its frame to the right,
+ * up to the edge of the page. Returns true when the fitted scale
  * is too small to read comfortably.
  */
 function useFittedDiagram(
@@ -174,32 +166,31 @@ function useFittedDiagram(
 
     const fit = () => {
       const columnWidth = column.clientWidth;
-      const page = column.closest<HTMLElement>(".container-page");
-      let pageWidth = columnWidth;
-      if (page) {
-        const style = getComputedStyle(page);
-        pageWidth =
-          page.clientWidth -
-          Number.parseFloat(style.paddingLeft) -
-          Number.parseFloat(style.paddingRight);
-      }
+      const page = column.closest<HTMLElement>(".post-layout");
+      const pageWidth = page
+        ? page.getBoundingClientRect().right -
+          column.getBoundingClientRect().left
+        : columnWidth;
       const chrome = frameChrome(frame);
       // Slightly-too-wide diagrams just shrink a little; ragged frames that
       // stick out by a few pixels look like a mistake
       const needsRoom = natural > (columnWidth - chrome) * BREAKOUT_AT;
       const wanted = needsRoom ? Math.min(pageWidth, natural + chrome) : 0;
-      const extra = Math.max(0, Math.floor((wanted - columnWidth) / 2));
+      const extra = Math.max(0, Math.floor(wanted - columnWidth));
 
       frame.toggleAttribute("data-breakout", extra > 0);
-      frame.style.marginInline = extra > 0 ? `${-extra}px` : "";
+      frame.style.marginRight = extra > 0 ? `${-extra}px` : "";
 
-      const inner = columnWidth + extra * 2 - chrome;
+      const inner = columnWidth + extra - chrome;
       setTooSmall(inner / natural < LEGIBLE_SCALE);
     };
 
     fit();
     const observer = new ResizeObserver(fit);
     observer.observe(column);
+    // The column can keep its width while the page around it changes
+    const page = column.closest(".post-layout");
+    if (page) observer.observe(page);
     return () => observer.disconnect();
   }, [ref, svg]);
 
@@ -264,7 +255,7 @@ function DiagramDialog({
       }}
     >
       <div className="mermaid-dialog-bar">
-        <p className="eyebrow">Diagram · full size</p>
+        <p>Diagram, full size</p>
         <button
           type="button"
           onClick={() => dialogRef.current?.close()}

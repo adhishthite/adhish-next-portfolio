@@ -1,49 +1,71 @@
 import { DATA } from "@/data/resume";
-import { type ExperienceEntry, ExperienceItem } from "./experience-item";
-import { SectionHeading, sectionClass } from "./section-heading";
+import { Row, Run } from "./run";
 
-const isEarlyRole = (entry: { badges: readonly string[] }) =>
-  entry.badges.some(
-    (badge) => badge === "Internship" || badge === "Assistantship",
+const EARLIER_FROM = "2013";
+
+/** Every year a row can roll the rail to, in row order. */
+const years = [
+  ...new Set([...DATA.work.map((role) => role.year), EARLIER_FROM]),
+];
+
+function YearStrip() {
+  return (
+    <div aria-hidden className="year-window">
+      <div className="year-strip">
+        {years.map((year) => (
+          <span key={year}>{year}</span>
+        ))}
+      </div>
+    </div>
   );
-
-const roles: ExperienceEntry[] = DATA.work.filter((w) => !isEarlyRole(w));
-const earlyRoles: ExperienceEntry[] = DATA.work.filter(isEarlyRole);
+}
 
 export function Experience() {
   return (
-    <section aria-labelledby="work-title" className={sectionClass}>
-      <SectionHeading
-        id="work-title"
-        anchor="work"
-        label="Experience"
-        title="Where I've worked"
-      />
-
-      <ul className="border-y border-border/60">
-        {roles.map((entry, index) => (
-          <ExperienceItem
-            key={`${entry.company}-${entry.start}`}
-            entry={entry}
-            defaultOpen={index === 0}
-          />
-        ))}
-      </ul>
-
-      {earlyRoles.length > 0 ? (
-        <div className="mt-12">
-          <h3 className="eyebrow mb-3">Internships &amp; research</h3>
-          <ul className="border-y border-border/60">
-            {earlyRoles.map((entry) => (
-              <ExperienceItem
-                key={`${entry.company}-${entry.start}`}
-                entry={entry}
-                compact
-              />
+    <Run id="experience" name="Experience" rail={<YearStrip />}>
+      {DATA.work.map((role, index) => (
+        <Row
+          key={role.id}
+          id={role.id}
+          date={role.period}
+          title={role.company}
+          note={role.note}
+          year={role.year}
+          featured={index === 0}
+          lead={index === 0}
+        >
+          <div className="panel">
+            <div className="panel-text">
+              <p className="panel-quiet">
+                {role.dates}, {role.location}
+              </p>
+              <ul className="panel-list">
+                {role.bullets.map((bullet) => (
+                  <li key={bullet}>{bullet}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </Row>
+      ))}
+      <Row
+        id="earlier-roles"
+        date={`${EARLIER_FROM} to 2019`}
+        title="Earlier roles"
+        note="Gemini Data, Welch Labs, Zuora, UNC Charlotte, Accenture, TRDDC"
+        year={EARLIER_FROM}
+      >
+        <div className="panel">
+          <ul className="panel-text panel-list">
+            {DATA.earlierRoles.map((role) => (
+              <li key={role.company}>
+                <strong>{role.company}</strong> ({role.period}): {role.title}.{" "}
+                {role.summary}
+              </li>
             ))}
           </ul>
         </div>
-      ) : null}
-    </section>
+      </Row>
+    </Run>
   );
 }

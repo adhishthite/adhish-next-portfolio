@@ -7,156 +7,104 @@
 /* `dark:` follows the .dark class that next-themes sets on <html> */
 @custom-variant dark (&:is(.dark *));
 
-/* The --font-geist-* and --font-instrument-serif values come from next/font */
+/* The --font-* sources come from next/font in layout.tsx */
 @theme static {
+  --font-display:
+    var(--font-schibsted), ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-sans:
-    var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif,
-    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-  --font-serif:
-    var(--font-instrument-serif), ui-serif, Georgia, Cambria, "Times New Roman",
-    Times, serif;
+    var(--font-plex-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono:
-    var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco,
-    Consolas, "Liberation Mono", "Courier New", monospace;
-  --tracking-display: -0.035em;
-
-  /*
-   * Fixed rem line heights, so children with a smaller font size inherit the
-   * same line box. Tailwind's defaults are ratios.
-   */
-  --text-xs--line-height: 1rem;
-  --text-sm--line-height: 1.25rem;
-  --text-base--line-height: 1.5rem;
-  --text-lg--line-height: 1.75rem;
-  --text-xl--line-height: 1.75rem;
-  --text-2xl--line-height: 2rem;
-  --text-3xl--line-height: 2.25rem;
-  --text-4xl--line-height: 2.5rem;
+    var(--font-plex-mono), ui-monospace, SFMono-Regular, Menlo, Consolas,
+    monospace;
 }
 
-/* `inline` so utilities resolve the token where they are used */
+/* Names shadcn components expect, so `shadcn add` picks up the palette */
 @theme inline {
-  --color-border: hsl(var(--border));
-  --color-input: hsl(var(--input));
-  --color-ring: hsl(var(--ring));
-  --color-background: hsl(var(--background));
-  --color-foreground: hsl(var(--foreground));
-  --color-primary: hsl(var(--primary));
-  --color-primary-foreground: hsl(var(--primary-foreground));
-  --color-secondary: hsl(var(--secondary));
-  --color-secondary-foreground: hsl(var(--secondary-foreground));
-  --color-destructive: hsl(var(--destructive));
-  --color-destructive-foreground: hsl(var(--destructive-foreground));
-  --color-muted: hsl(var(--muted));
-  --color-muted-foreground: hsl(var(--muted-foreground));
-  --color-accent: hsl(var(--accent));
-  --color-accent-foreground: hsl(var(--accent-foreground));
-  --color-popover: hsl(var(--popover));
-  --color-popover-foreground: hsl(var(--popover-foreground));
-  --color-card: hsl(var(--card));
-  --color-card-foreground: hsl(var(--card-foreground));
-  --color-code: hsl(var(--code-bg));
-
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-lg: var(--radius);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-sm: calc(var(--radius) - 4px);
+  --color-background: var(--bg);
+  --color-foreground: var(--ink);
+  --color-card: var(--bg-code);
+  --color-card-foreground: var(--ink);
+  --color-popover: var(--bg-code);
+  --color-popover-foreground: var(--ink);
+  --color-primary: var(--ink);
+  --color-primary-foreground: var(--bg);
+  --color-secondary: var(--bg-surface);
+  --color-secondary-foreground: var(--ink);
+  --color-muted: var(--bg-surface);
+  --color-muted-foreground: var(--ink-muted);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--bg);
+  --color-border: var(--rule);
+  --color-input: var(--rule);
+  --color-ring: var(--accent);
 }
 
 /*
- * Design tokens
- * Paper & ink neutrals with a single vermilion accent.
- * Values are HSL channels, exposed to Tailwind as hsl(var(--x)) above.
- * --accent is tuned to pass WCAG AA as text on --background in both themes.
+ * Design tokens. Every colour on the site is OKLCH and comes from here.
+ * Warm paper and ink; honey (--accent, --halo) only ever answers the visitor:
+ * hover, focus and the cursor halo. It is never on screen at rest.
+ * Text tokens measure at least 6:1 on --bg in both themes.
  */
 @layer base {
   :root {
-    --background: 40 20% 98%;
-    --foreground: 30 8% 9%;
+    color-scheme: light;
+    --bg: oklch(0.906 0.015 74);
+    --bg-surface: oklch(0.884 0.014 74);
+    --bg-code: oklch(0.934 0.01 74);
+    --ink: oklch(0.195 0.012 64);
+    --ink-rest: oklch(0.315 0.013 66);
+    --ink-muted: oklch(0.402 0.014 68);
+    --rule: oklch(0.812 0.016 72);
+    --rule-strong: oklch(0.545 0.016 68);
+    --accent: oklch(0.415 0.088 72);
+    --halo: oklch(0.928 0.052 86);
+    --paper: url("/texture/paper-light.webp");
 
-    --card: 0 0% 100%;
-    --card-foreground: 30 8% 9%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 30 8% 9%;
-
-    --primary: 30 8% 9%;
-    --primary-foreground: 40 20% 98%;
-
-    --secondary: 40 10% 94%;
-    --secondary-foreground: 30 8% 9%;
-
-    --muted: 40 10% 94%;
-    --muted-foreground: 30 4% 40%;
-
-    --accent: 9 76% 45%;
-    --accent-foreground: 0 0% 100%;
-
-    --destructive: 0 72% 45%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 40 8% 88%;
-    --input: 40 8% 88%;
-    --ring: 9 76% 45%;
-
-    --radius: 0.75rem;
-
-    --code-bg: 40 14% 96%;
+    --measure: 1220px;
+    --gutter: clamp(1rem, 4.4vw, 3.75rem);
+    --header-h: 64px;
+    --rail-w: 244px;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .dark {
-    --background: 30 6% 6%;
-    --foreground: 40 12% 92%;
-
-    --card: 30 5% 8.5%;
-    --card-foreground: 40 12% 92%;
-
-    --popover: 30 5% 9%;
-    --popover-foreground: 40 12% 92%;
-
-    --primary: 40 12% 92%;
-    --primary-foreground: 30 6% 6%;
-
-    --secondary: 30 4% 12%;
-    --secondary-foreground: 40 12% 92%;
-
-    --muted: 30 4% 12%;
-    --muted-foreground: 35 5% 62%;
-
-    --accent: 12 95% 64%;
-    --accent-foreground: 30 6% 6%;
-
-    --destructive: 0 62% 50%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 30 4% 16%;
-    --input: 30 4% 16%;
-    --ring: 12 95% 64%;
-
-    --code-bg: 30 5% 8.5%;
+    color-scheme: dark;
+    --bg: oklch(0.214 0.01 60);
+    --bg-surface: oklch(0.246 0.011 60);
+    --bg-code: oklch(0.184 0.009 60);
+    --ink: oklch(0.926 0.01 74);
+    --ink-rest: oklch(0.815 0.011 73);
+    --ink-muted: oklch(0.766 0.012 72);
+    --rule: oklch(0.32 0.011 62);
+    --rule-strong: oklch(0.535 0.012 66);
+    --accent: oklch(0.79 0.088 84);
+    --halo: oklch(0.282 0.048 80);
+    --paper: url("/texture/paper-dark.webp");
   }
-}
 
-@layer base {
+  @media (max-width: 680px) {
+    :root {
+      --gutter: 20px;
+      --header-h: 56px;
+    }
+  }
+
   *,
   ::after,
   ::before,
   ::backdrop,
   ::file-selector-button {
-    @apply border-border;
+    border-color: var(--rule);
   }
 
-  button:not(:disabled),
-  [role="button"]:not(:disabled) {
-    cursor: pointer;
-  }
-
-  /* 18px root: all type and rem spacing scale from here */
   html {
-    font-size: 112.5%;
+    background-color: var(--bg);
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: calc(var(--header-h) + 1.5rem);
+    interpolate-size: allow-keywords;
+    /* Keeps the page from shifting sideways between short and long pages */
+    overflow-y: scroll;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -166,73 +114,98 @@
   }
 
   body {
-    @apply bg-background text-foreground antialiased;
-    font-feature-settings:
-      "ss01" 1,
-      "cv11" 1;
+    min-height: 100dvh;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  a {
+    color: var(--ink);
+    text-decoration: underline 1px var(--rule-strong);
+    text-underline-offset: 4px;
+    transition:
+      color 160ms var(--ease-out),
+      text-decoration-color 160ms var(--ease-out);
+  }
+
+  a:hover,
+  a:focus-visible {
+    color: var(--accent);
+    text-decoration-color: var(--accent);
   }
 
   ::selection {
-    background: hsl(var(--accent) / 0.18);
-    color: hsl(var(--foreground));
+    background: var(--halo);
+    color: var(--ink);
   }
 
   :focus-visible {
-    outline: 2px solid hsl(var(--ring));
+    outline: 2px solid var(--accent);
     outline-offset: 3px;
-    border-radius: 4px;
+    border-radius: 2px;
   }
 }
 
-@layer components {
-  /* Page-width container used by every section */
-  .container-page {
-    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
-  }
-
-  /* Small monospace label above section titles */
-  .eyebrow {
-    @apply font-mono text-[0.6875rem] font-medium uppercase tracking-[0.16em] text-muted-foreground;
-  }
-
-  /* Underlined text link with an accent underline that thickens on hover */
-  .link-underline {
-    @apply underline decoration-accent/40 decoration-1 underline-offset-[5px] transition-colors hover:decoration-accent;
-  }
-
-  /* Faint film grain, layered behind content for a printed-paper feel */
-  .grain {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
-    opacity: 0.035;
-  }
-
-  .dark .grain {
-    opacity: 0.05;
-  }
+/*
+ * View transitions: the theme switch spreads from its button with a soft edge,
+ * and a post title travels between the list and the post.
+ */
+@property --lamp-r {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
 }
 
-@layer utilities {
-  /*
-   * Entrance animation. Runs in CSS so content never depends on JS to appear,
-   * and moves without fading so server-rendered content is visible (and can
-   * count as the Largest Contentful Paint) from the first frame.
-   */
-  .animate-rise {
-    animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .animate-rise {
-      animation: none;
-    }
-  }
+html.theme-switching::view-transition-old(root),
+html.theme-switching::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
-@keyframes rise {
+html.theme-switching::view-transition-new(root) {
+  mask-image: radial-gradient(
+    circle at var(--lamp-x) var(--lamp-y),
+    black max(0px, calc(var(--lamp-r) - 48px)),
+    transparent var(--lamp-r)
+  );
+  animation: lamp 700ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+@keyframes lamp {
   from {
-    transform: translateY(10px);
+    --lamp-r: 0px;
   }
   to {
-    transform: none;
+    --lamp-r: calc(var(--lamp-max) + 64px);
+  }
+}
+
+::view-transition-group(.post-title) {
+  animation-duration: 420ms;
+  animation-timing-function: var(--ease-out);
+}
+
+::view-transition-old(.post-title),
+::view-transition-new(.post-title) {
+  height: 100%;
+  object-fit: contain;
+  object-position: left top;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }

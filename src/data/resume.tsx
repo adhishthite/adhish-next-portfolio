@@ -1,349 +1,359 @@
-import { Icons } from "@/components/icons";
+import type { StaticImageData } from "next/image";
+import observatoryImage from "../../public/blog/observatory-dashboard/og-pic.jpg";
+import menustatImage from "../../public/projects/menustat-panel.webp";
+import tokImage from "../../public/projects/tok.webp";
 
-// Career start year - used to dynamically calculate years of experience
-const CAREER_START_YEAR = 2014;
-export const YEARS_OF_EXPERIENCE = new Date().getFullYear() - CAREER_START_YEAR;
+export interface Role {
+  /** Anchor on the homepage, e.g. /#elastic */
+  id: string;
+  company: string;
+  title: string;
+  /** Shown beside the company name while the row is closed */
+  note: string;
+  location: string;
+  /** Year the left rail rolls to while this row is being read */
+  year: string;
+  /** Short form for the row */
+  period: string;
+  /** Exact form for the opened row */
+  dates: string;
+  bullets: readonly string[];
+}
+
+export interface EarlierRole {
+  company: string;
+  period: string;
+  title: string;
+  summary: string;
+}
+
+export interface ProjectLink {
+  label: string;
+  href: string;
+}
+
+export interface Project {
+  /** Anchor on the homepage, e.g. /#tok */
+  id: string;
+  title: string;
+  date: string;
+  note: string;
+  body: string;
+  detail?: string;
+  /** The first three projects are set slightly larger */
+  featured?: boolean;
+  image?: { src: StaticImageData; alt: string; caption: string };
+  benchmark?: {
+    label: string;
+    /** First entry is the winner; bars are drawn relative to the slowest */
+    results: readonly { name: string; ms: number; display: string }[];
+  };
+  links: readonly ProjectLink[];
+}
+
+/** Newest first, always. */
+const work: readonly Role[] = [
+  {
+    id: "google-fde",
+    company: "Google",
+    title: "Sr. Forward Deployed Engineer (AI)",
+    note: "Sr. Forward Deployed Engineer (AI), Mumbai",
+    location: "Mumbai, India",
+    year: "2027",
+    period: "Jan 2027 to now",
+    dates: "Jan 2027 to now",
+    bullets: [
+      "Taking AI systems from demo to production.",
+      "Working on architecture, scalability, security, governance, evals, and harness engineering.",
+    ],
+  },
+  {
+    id: "google-architect",
+    company: "Google",
+    title: "Sr. AI Architect",
+    note: "Sr. AI Architect, Mumbai",
+    location: "Mumbai, India",
+    year: "2026",
+    period: "Jun to Dec 2026",
+    dates: "Jun to Dec 2026",
+    bullets: [
+      "Worked with teams to architect and deliver AI solutions on Google Cloud, centered on Gemini and Google's latest models.",
+      "Turned AI research and platform capabilities into production systems.",
+    ],
+  },
+  {
+    id: "openai",
+    company: "OpenAI",
+    title: "Codex Ambassador",
+    note: "Codex Ambassador, Remote",
+    location: "Remote",
+    year: "2026",
+    period: "Apr 2026 to now",
+    dates: "Apr 2026 to now",
+    bullets: [
+      "Selected as an OpenAI Codex Ambassador in a small group of power users and builders supporting Codex adoption.",
+      "Test early and pre-release model and Codex changes on real engineering work and give feedback directly to OpenAI's internal teams.",
+    ],
+  },
+  {
+    id: "elastic",
+    company: "Elastic",
+    title: "Lead AI Engineer",
+    note: "Lead AI Engineer, ElasticGPT past 80,000 conversations",
+    location: "San Francisco Bay Area (Remote)",
+    year: "2024",
+    period: "2024 to 2026",
+    dates: "Feb 2024 to May 2026",
+    bullets: [
+      "Helped lead ElasticGPT, Elastic's internal AI assistant, which passed 80,000 conversations by June 2025.",
+      "Led design and deployment of generative AI systems and guided teams pairing machine learning with customer-facing software features.",
+      "Helped shape product strategy and the wider technical roadmap.",
+    ],
+  },
+  {
+    id: "synapse",
+    company: "Synapse",
+    title: "Senior Machine Learning Engineer",
+    note: "Senior ML Engineer, fraud, risk and identity models",
+    location: "San Francisco Bay Area",
+    year: "2019",
+    period: "2019 to 2024",
+    dates: "Nov 2019 to Feb 2024",
+    bullets: [
+      "Started on deep learning systems for risk management and automated ID verification, then led full-stack ML features.",
+      "Designed, deployed, and tuned production pipelines for sign-up risk and fraud detection.",
+    ],
+  },
+];
+
+/** Shown together in one row, newest first. */
+const earlierRoles: readonly EarlierRole[] = [
+  {
+    company: "Gemini Data",
+    period: "May to Nov 2019",
+    title: "Machine Learning Engineer",
+    summary: "Python and Apache Calcite pipelines for real-time log analytics.",
+  },
+  {
+    company: "Welch Labs",
+    period: "Sep 2018 to Apr 2019",
+    title: "ML Engineer Intern",
+    summary: "Ensemble CNN and SVM models for windshield defect detection.",
+  },
+  {
+    company: "Zuora",
+    period: "Jun to Aug 2018",
+    title: "Data Scientist Intern",
+    summary:
+      "Topic modeling and deep learning for matching support tickets to knowledge bases.",
+  },
+  {
+    company: "UNC Charlotte",
+    period: "Feb to Jun 2018",
+    title: "Graduate Research Assistant",
+    summary:
+      "Automated data extraction and statistical analysis of student outcomes.",
+  },
+  {
+    company: "Accenture",
+    period: "Apr 2015 to Jul 2017",
+    title: "Application Development Analyst",
+    summary:
+      "Salesforce customization, Java development, and automated testing.",
+  },
+  {
+    company: "Tata Research Development and Design Center",
+    period: "Jul 2013 to Apr 2014",
+    title: "Software Engineer Intern",
+    summary: "Built an internal parcel tracking web portal.",
+  },
+];
+
+/** Newest first, always. */
+const projects: readonly Project[] = [
+  {
+    id: "ocloc",
+    title: "ocloc 2.1",
+    date: "Dec 2026",
+    note: "Fastest lines-of-code counter across 35 of 35 Linux and macOS runs",
+    body: "ocloc was the fastest lines-of-code counter in my December 2026 benchmarks. It beat scc and tokei in 35 of 35 runs on Linux and macOS.",
+    detail:
+      "Version 2.1 is a rewrite. It counts lines of code, Git churn, and LLM tokens in 196 languages.",
+    featured: true,
+    benchmark: {
+      label: "Counting the Linux kernel, 85,300 files on 8 vCPUs",
+      results: [
+        { name: "ocloc", ms: 236, display: "236 ms" },
+        { name: "scc", ms: 824, display: "824 ms" },
+        { name: "tokei", ms: 1080, display: "1.08 s" },
+      ],
+    },
+    links: [
+      { label: "Code on GitHub", href: "https://github.com/adhishthite/ocloc" },
+      {
+        label: "Package on crates.io",
+        href: "https://crates.io/crates/ocloc",
+      },
+      { label: "How I built the first version", href: "/blog/ocloc/" },
+    ],
+  },
+  {
+    id: "tok",
+    title: "Tok",
+    date: "Oct 2026",
+    note: "Hold a key on your Mac, speak, and paste words at your cursor",
+    body: "Hold a key on your Mac and speak. When you let go, Tok pastes the words at your cursor. Audio goes straight to Gemini using your own API key.",
+    featured: true,
+    image: {
+      src: tokImage,
+      alt: "The Tok website",
+      caption: "The Tok website.",
+    },
+    links: [
+      { label: "Tok website", href: "https://tok.adhishthite.vercel.app/" },
+      { label: "Code on GitHub", href: "https://github.com/adhishthite/tok" },
+    ],
+  },
+  {
+    id: "menustat",
+    title: "MenuStat",
+    date: "May 2026",
+    note: "One live number in the Mac menu bar, click for all five readings",
+    body: "I keep one live number in my Mac's menu bar. A click shows the other four readings and which apps are using the most CPU and memory.",
+    detail:
+      "One shared Swift core reads the sensors for both the menu-bar panel and a companion CLI. Process sampling runs only while the panel is open.",
+    featured: true,
+    image: {
+      src: menustatImage,
+      alt: "MenuStat panel showing CPU, memory, GPU, pressure, fans, and top apps",
+      caption: "The MenuStat panel on Apple Silicon.",
+    },
+    links: [
+      {
+        label: "MenuStat website",
+        href: "https://menustat.adhishthite.vercel.app/",
+      },
+      { label: "Read the post", href: "/blog/menustat/" },
+    ],
+  },
+  {
+    id: "observatory",
+    title: "Observatory",
+    date: "Feb 2026",
+    note: "Dashboard that shows where a $650 OpenClaw bill came from",
+    body: "My OpenClaw agent ran up a $650 bill, $580 of it in three days. I built a dashboard to see which models were behind it.",
+    detail:
+      "It tracks 457 million tokens and 4,834 API calls in real time with Convex and Recharts.",
+    image: {
+      src: observatoryImage,
+      alt: "Observatory token usage dashboard",
+      caption: "Token use and cost per model in Observatory.",
+    },
+    links: [
+      {
+        label: "Live dashboard",
+        href: "https://openclaw-personal-usage-dashboard.vercel.app",
+      },
+      { label: "Read the post", href: "/blog/observatory-dashboard/" },
+    ],
+  },
+  {
+    id: "convex-jina",
+    title: "convex-jina",
+    date: "Feb 2026",
+    note: "Convex caches the pages and search results I fetch with Jina",
+    body: "Wraps Jina AI's Reader and Search APIs for Convex apps with durable caching and reactive queries. Accepted into the official Convex Components Directory.",
+    links: [
+      {
+        label: "Code on GitHub",
+        href: "https://github.com/adhishthite/convex-jina",
+      },
+      {
+        label: "Package on npm",
+        href: "https://www.npmjs.com/package/convex-jina",
+      },
+      { label: "Read the post", href: "/blog/convex-jina/" },
+    ],
+  },
+  {
+    id: "dyson-mcp",
+    title: "Dyson MCP Server",
+    date: "Dec 2025",
+    note: "Claude controls my air purifier over my local network using MQTT",
+    body: "A local-first MCP server that lets Claude check air quality and adjust the fan speed on my Dyson purifier over MQTT.",
+    links: [
+      {
+        label: "Code on GitHub",
+        href: "https://github.com/adhishthite/dyson-control",
+      },
+      { label: "Read the post", href: "/blog/dyson-mcp-server/" },
+    ],
+  },
+  {
+    id: "glucowise",
+    title: "GlucoWise",
+    date: "Oct 2025",
+    note: "Track glucose readings alongside meals, workouts and weight",
+    body: "Built with Convex and Next.js to log glucose readings, weight, meals, and workouts in one timeline.",
+    links: [
+      { label: "GlucoWise website", href: "https://glucowise.vercel.app" },
+      { label: "Read the post", href: "/blog/glucowise/" },
+    ],
+  },
+];
 
 export const DATA = {
   name: "Adhish Thite",
-  initials: "AT",
   url: "https://www.adhishthite.com",
   location: "Mumbai, India",
-  locationLink: "https://www.google.com/maps/place/mumbai",
-  description:
-    "Sr. Forward Deployed Engineer (AI) at Google, focused on enterprise AI architecture and agentic AI in production.",
-  summary: `I take AI systems from demo to production. Most of my work starts where the demo ends: architecture, evaluation, latency and cost, the things that decide whether a model or a harness holds up in front of real customers. Before Google I led AI engineering at Elastic and spent four years building fraud, sign-up risk and identity-verification models at Synapse. I'm also one of OpenAI's Codex Ambassadors, testing pre-release models against real engineering work.`,
   avatarUrl: "/portrait.jpg",
-  /**
-   * Headline areas of expertise, shown as the large blocks in the Expertise
-   * section. `items` are the specific capabilities under each area; `primary`
-   * areas get the "Primary focus" marker.
-   */
-  expertise: [
-    {
-      title: "Enterprise AI Architecture",
-      primary: true,
-      summary:
-        "Designing how AI fits into an enterprise: platforms, reference architectures, and the security, cost, and scale questions that decide whether a system ships.",
-      items: [
-        "AI solution architecture",
-        "Reference architectures",
-        "AI platform strategy",
-        "Security & identity",
-        "Cost & token economics",
-        "Scalability & reliability",
-        "Technical roadmaps",
-        "Customer architecture reviews",
-      ],
-    },
-    {
-      title: "Agentic AI",
-      primary: true,
-      summary:
-        "Agents that plan, call tools, and remember, plus the harness, evaluation, and security around them.",
-      items: [
-        "Harness engineering",
-        "Harness optimization",
-        "Agentic evaluations",
-        "Multi-agent systems",
-        "Tool use & function calling",
-        "Model Context Protocol (MCP)",
-        "Agent memory & context",
-        "Agent observability",
-        "Agent security",
-        "LangGraph",
-      ],
-    },
-    {
-      title: "Generative AI & LLMs",
-      summary:
-        "Taking LLM applications from prototype to production on Gemini and other frontier models.",
-      items: [
-        "Gemini & Google Cloud AI",
-        "RAG & retrieval",
-        "Vector & hybrid search",
-        "Prompt engineering",
-        "Fine-tuning",
-        "LLM benchmarking",
-        "LLMOps",
-        "Prompt-injection defense",
-      ],
-    },
-    {
-      title: "Machine Learning",
-      summary:
-        "A decade of production ML before the LLM wave: risk, fraud, vision, and language models running in real products.",
-      items: [
-        "Fraud & risk modeling",
-        "Identity verification",
-        "Deep learning",
-        "NLP",
-        "Computer vision",
-        "Feature engineering",
-        "MLOps",
-        "Model deployment",
-      ],
-    },
-  ],
-  /** Tools and platforms, listed under the expertise blocks */
-  skillGroups: [
-    {
-      label: "Languages",
-      items: ["Python", "TypeScript", "Java", "Rust", "SQL"],
-    },
-    {
-      label: "AI frameworks",
-      items: [
-        "LangChain",
-        "LangGraph",
-        "LlamaIndex",
-        "PyTorch",
-        "TensorFlow",
-        "Hugging Face",
-        "scikit-learn",
-      ],
-    },
-    {
-      label: "Cloud & data",
-      items: [
-        "Google Cloud",
-        "AWS",
-        "Azure",
-        "Elasticsearch",
-        "PostgreSQL",
-        "Redis",
-        "MongoDB",
-        "Convex",
-      ],
-    },
-    {
-      label: "Engineering",
-      items: [
-        "FastAPI",
-        "Django",
-        "Next.js",
-        "React",
-        "Docker",
-        "Kubernetes",
-        "MLflow",
-        "CI/CD",
-        "Datadog",
-      ],
-    },
-  ],
-  navbar: [
-    { href: "/#work", label: "Experience" },
-    { href: "/#expertise", label: "Expertise" },
-    { href: "/#projects", label: "Projects" },
-    { href: "/blog/", label: "Writing" },
+  resumeUrl: "/resume.pdf",
+  /** The one line the whole site hangs on */
+  statement: "I take AI systems from demo to production.",
+  focus:
+    "My work covers architecture, scalability, security, governance, evals, and harness engineering.",
+  /** Feeds the Person structured data */
+  areas: [
+    "AI architecture",
+    "AI scalability",
+    "AI security",
+    "AI governance",
+    "AI evals",
+    "Harness engineering",
   ],
   contact: {
     email: "jobs.adhish@gmail.com",
     social: {
-      GitHub: {
-        name: "GitHub",
-        url: "https://github.com/adhishthite",
-        icon: Icons.github,
-
-        navbar: true,
-      },
+      GitHub: { name: "GitHub", url: "https://github.com/adhishthite" },
       LinkedIn: {
         name: "LinkedIn",
         url: "https://www.linkedin.com/in/adhish-thite/",
-        icon: Icons.linkedin,
-
-        navbar: true,
       },
-      X: {
-        name: "X",
-        url: "https://x.com/xadhish",
-        icon: Icons.x,
-
-        navbar: true,
-      },
-      email: {
-        name: "Send Email",
-        url: "#",
-        icon: Icons.email,
-
-        navbar: false,
-      },
+      X: { name: "X", url: "https://x.com/xadhish" },
     },
   },
-
-  work: [
-    {
-      company: "Google",
-      href: "https://google.com",
-      badges: [],
-      location: "Mumbai, India",
-      title: "Sr. Forward Deployed Engineer (AI)",
-      logoUrl: "/google.svg",
-      start: "Jan 2027",
-      end: "Present",
-      summary:
-        "Taking AI systems from demo to production, across architecture, scalability, security, governance, evals, and harness engineering.",
-      description:
-        "• Taking AI systems from demo to production.\n• Working on architecture, scalability, security, governance, evals, and harness engineering.",
-    },
-    {
-      company: "Google",
-      href: "https://google.com",
-      badges: [],
-      location: "Mumbai, India",
-      title: "Sr. AI Architect",
-      logoUrl: "/google.svg",
-      start: "Jun 2026",
-      end: "Dec 2026",
-      summary:
-        "Helped enterprises adopt Google's AI platform, bringing Gemini and the wider Google AI stack into production.",
-      description:
-        "• Worked with enterprise teams to architect and deliver AI solutions on Google Cloud, centered on Gemini and Google's latest models.\n• Translated Google's AI research and platform capabilities into production systems that fit real business needs.",
-    },
-    {
-      company: "OpenAI",
-      href: "https://developers.openai.com/community/codex-ambassadors",
-      badges: ["Ambassador"],
-      location: "Remote",
-      title: "Codex Ambassador",
-      logoUrl: "/openai.svg",
-      start: "Apr 2026",
-      end: "Present",
-      summary:
-        "Selected to OpenAI's Codex Ambassador program — testing early model releases and feeding hands-on feedback back to the Codex team.",
-      description:
-        "• Selected as an OpenAI Codex Ambassador, joining a small group of power users and community builders who support Codex adoption.\n• Test early and pre-release model and Codex changes, then share direct feedback with OpenAI's internal teams.\n• Evaluate new Codex releases against real engineering work and write about how I actually use them.",
-    },
-    {
-      company: "Elastic Co.",
-      href: "https://elastic.co",
-      badges: [],
-      location: "San Francisco Bay Area [Remote]",
-      title: "Lead AI Engineer",
-      logoUrl: "/elastic.svg",
-      start: "Feb 2024",
-      end: "May 2026",
-      summary:
-        "Led the design and deployment of innovative AI solutions that drove generative AI initiatives.",
-      description:
-        "• Helped lead ElasticGPT, Elastic's internal AI assistant, which had passed 80,000 conversations by June 2025.\n• Led the design and deployment of innovative AI solutions that drove generative AI initiatives.\n• Steered teams to integrate advanced machine learning techniques with customer-centric software features.\n• Shaped product strategy and influenced the broader technical roadmap at Elastic.",
-    },
-    {
-      company: "Synapse Financial Technologies Inc.",
-      badges: [],
-      href: "https://www.linkedin.com/company/synapsepay",
-      location: "San Francisco Bay Area",
-      title: "Senior Machine Learning Engineer",
-      logoUrl: "/synapse.jpeg",
-      start: "Nov 2019",
-      end: "Feb 2024",
-      summary:
-        "Led full-stack ML features for fraud detection and risk management while mentoring teams.",
-      description:
-        "•	Progressed from developing deep learning-based risk management and automated ID verification systems to leading full-stack, customer-facing ML features.\n•	Spearheaded the design, deployment, and optimization of advanced pipelines for sign-up risk and fraud detection while mentoring teams and refining product strategies.\n•	Collaborated with cross-functional stakeholders to ensure robust, scalable, and production-ready ML solutions across the organization.",
-    },
-    {
-      company: "Gemini Data Inc.",
-      href: "https://geminidata.com/",
-      badges: [],
-      location: "San Francisco Bay Area",
-      title: "Machine Learning Engineer",
-      logoUrl: "/geminidata.jpeg",
-      start: "May 2019",
-      end: "Nov 2019",
-      summary:
-        "Engineered data science solutions unlocking enterprise value from complex data silos.",
-      description:
-        "•	Engineered data science solutions to unlock enterprise value from complex data silos through sophisticated pipelines in Python and Apache Calcite.\n•	Delivered actionable insights that boosted performance and enhanced real-time log analytics.",
-    },
-    {
-      company: "Welch Labs",
-      href: "https://www.linkedin.com/company/welchlabs/",
-      badges: ["Internship"],
-      location: "Charlotte, NC",
-      title: "Machine Learning Engineer",
-      logoUrl: "/welch-labs.jpeg",
-      start: "Sep 2018",
-      end: "April 2019",
-      summary:
-        "Designed ensemble models for windshield defect detection, collaborating with Microsoft.",
-      description:
-        "•	Designed ensemble models combining Convolutional SVMs and CNNs to eliminate false positives in windshield defect detection, collaborating with industry leaders like Microsoft.\n•	Focused on reducing inference times and ensuring robust, production-ready ML solutions for quality assurance.",
-    },
-    {
-      company: "Zuora, Inc.",
-      href: "https://zuora.com/",
-      badges: ["Internship"],
-      location: "San Francisco, CA",
-      title: "Data Scientist",
-      logoUrl: "/zuora.jpeg",
-      start: "June 2018",
-      end: "Aug 2018",
-      summary:
-        "Developed ML models to streamline customer support through intelligent ticket correlation.",
-      description:
-        "•	Developed ML models to streamline customer support by correlating support tickets with internal knowledge bases, leveraging both topic modeling and deep learning.\n•	Enhanced access validation processes to accelerate ticket resolution and boost live support efficiency.",
-    },
-    {
-      company: "UNC Charlotte",
-      href: "https://charlotte.edu/",
-      badges: ["Assistantship"],
-      location: "Charlotte, NC",
-      title: "Graduate Research Assistant",
-      logoUrl: "/uncc.png",
-      start: "Feb 2018",
-      end: "June 2018",
-      summary:
-        "Conducted advanced data analysis to predict student outcomes and improve engagement.",
-      description:
-        "•	Conducted advanced data analysis and visualization projects using Tableau and statistical methods to predict student outcomes and improve engagement.\n•	Automated data extraction processes, significantly reducing analysis time and supporting operational decision-making.",
-    },
-    {
-      company: "Accenture Services Pvt Ltd",
-      href: "https://accenture.com/",
-      badges: [],
-      location: "Pune, India",
-      title: "Application Development Analyst",
-      logoUrl: "/accenture.svg",
-      start: "April 2015",
-      end: "July 2017",
-      summary:
-        "Delivered eCommerce platforms through Salesforce customization and Java development.",
-      description:
-        "•	Contributed to the end-to-end delivery of eCommerce platforms through Salesforce customization and advanced Java development.\n•	Led teams in automating testing processes, managing agile projects, and overhauling sales and service processes to drive operational excellence.\n•	Delivered scalable, high-quality software solutions that enhanced both client and internal business processes.",
-    },
-    {
-      company: "Tata Research Development and Design Center",
-      href: "https://www.linkedin.com/company/tata-research-development-and-design-centre-trddc/",
-      badges: ["Internship"],
-      location: "Pune, India",
-      title: "Software Engineer",
-      start: "July 2013",
-      end: "April 2014",
-      summary:
-        "Designed and implemented a web portal for internal parcel tracking and management.",
-      description:
-        "•	Designed and implemented a web portal to manage internal parcel tracking, laying the foundation for comprehensive system design and lifecycle management.\n	•	Gained hands-on experience in full-stack development during a pivotal internship project, establishing a strong technical base for future roles.",
-    },
-  ],
+  work,
+  earlierRoles,
   education: [
     {
-      school: "University of North Carolina at Charlotte",
-      href: "https://charlotte.edu",
+      id: "uncc",
+      school: "UNC Charlotte",
+      fullName: "University of North Carolina at Charlotte",
       degree: "Master of Science in Computer Science",
-      logoUrl: "/uncc.png",
-      start: "2017",
-      end: "2019",
+      place: "Charlotte, NC",
+      period: "2017 to 2019",
     },
     {
+      id: "unipune",
       school: "University of Pune",
-      href: "http://www.unipune.ac.in",
-      degree: "Bachelor's Degree in Computer Engineering (BE)",
-      logoUrl: "/unipune.jpg",
-      start: "2010",
-      end: "2014",
+      fullName: "University of Pune",
+      degree: "Bachelor of Engineering in Computer Engineering",
+      place: "Pune, India",
+      period: "2010 to 2014",
     },
   ],
+  projects,
+  /** Kept for reference; the site does not show certificates at the moment. */
   certificates: [
     {
       name: "Triplebyte Certified Generalist Software Engineer",
@@ -496,98 +506,7 @@ export const DATA = {
       iconUrl: "",
     },
   ] as const,
-  projects: [
-    {
-      title: "Tok",
-      year: "2026",
-      description:
-        "Hold a key, speak, and the text appears where your cursor is. A Mac app that uses Gemini with your own API key, in English, Hindi, Marathi, and more.",
-      tags: ["macOS", "Gemini"],
-      image: "/projects/tok.webp",
-      links: [
-        { label: "Website", href: "https://tok.adhishthite.vercel.app/" },
-        { label: "Source", href: "https://github.com/adhishthite/tok" },
-      ],
-    },
-    {
-      title: "ocloc",
-      year: "2025–2026",
-      description:
-        "Counts lines of code, Git churn, and LLM tokens in 196 languages. It was the fastest in my December 2026 benchmarks, ahead of scc and tokei in all 35 runs. The Linux kernel takes 236 ms.",
-      tags: ["Rust", "CLI"],
-      image: "/projects/ocloc-benchmarks.webp",
-      darkImage: "/projects/ocloc-benchmarks-dark.webp",
-      links: [
-        { label: "GitHub", href: "https://github.com/adhishthite/ocloc" },
-        { label: "crates.io", href: "https://crates.io/crates/ocloc" },
-        { label: "Read the post", href: "/blog/ocloc/" },
-      ],
-    },
-    {
-      title: "MenuStat",
-      year: "2026",
-      description:
-        "One live number in your Mac's menu bar: CPU, memory, GPU, memory pressure, or fan speed. Click it to see the other four and the apps using the most.",
-      tags: ["Swift", "SwiftUI", "macOS"],
-      image: "/projects/menustat-panel.webp",
-      links: [
-        { label: "Website", href: "https://menustat.adhishthite.vercel.app/" },
-        { label: "Read the post", href: "/blog/menustat/" },
-      ],
-    },
-    {
-      title: "Observatory",
-      year: "2026",
-      description:
-        "A real-time dashboard for every token my OpenClaw agent burns, built after 457 million tokens turned into a $650 bill.",
-      tags: ["Convex", "Next.js", "Recharts"],
-      image: "/blog/observatory-dashboard/og-pic.jpg",
-      links: [
-        {
-          label: "Live",
-          href: "https://openclaw-personal-usage-dashboard.vercel.app",
-        },
-      ],
-    },
-    {
-      title: "convex-jina",
-      year: "2026",
-      description:
-        "A Convex component for Jina AI's Reader and Search APIs, with durable caching and reactive queries. Listed in the official Convex Components directory.",
-      tags: ["TypeScript", "Convex", "npm"],
-      image: "",
-      links: [
-        { label: "GitHub", href: "https://github.com/adhishthite/convex-jina" },
-        { label: "npm", href: "https://www.npmjs.com/package/convex-jina" },
-      ],
-    },
-    {
-      title: "Dyson MCP Server",
-      year: "2025",
-      description:
-        'An MCP server that lets Claude control my Dyson air purifier over local MQTT, so "make the air quieter" actually does something.',
-      tags: ["Python", "MCP", "MQTT"],
-      image: "/blog/dyson-mcp-server/og-pic.jpeg",
-      links: [
-        {
-          label: "GitHub",
-          href: "https://github.com/adhishthite/dyson-control",
-        },
-      ],
-    },
-    {
-      title: "GlucoWise",
-      year: "2025",
-      description:
-        "A full-stack tracker for glucose, weight, meals, and workouts. A blood report scared me into building it when existing apps fell short.",
-      tags: ["Convex", "Next.js"],
-      image: "/blog/glucowise/landing-page.png",
-      links: [{ label: "Website", href: "https://glucowise.vercel.app" }],
-    },
-  ],
 } as const;
 
-/** The current full-time role: first `work` entry still running that isn't a program/badge role. */
-export const CURRENT_ROLE =
-  DATA.work.find((w) => w.end === "Present" && w.badges.length === 0) ??
-  DATA.work[0];
+/** The current full-time role is always the first entry. */
+export const CURRENT_ROLE = DATA.work[0];

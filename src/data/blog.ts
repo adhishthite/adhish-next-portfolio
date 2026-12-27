@@ -8,12 +8,10 @@ export interface BlogMetadata {
   title: string;
   publishedAt: string;
   summary?: string;
-  /** Artwork shown on the page: hero, index cards, body */
+  /** Artwork shown on the page: hero and body */
   image?: string;
   /** 1200x630 share card; without it the generated title card is used */
   ogImage?: string;
-  pinned?: boolean;
-  pinnedOrder?: number; // 1, 2, or 3 - lower number = higher priority
 }
 
 export interface BlogHeading {
@@ -33,7 +31,6 @@ export interface BlogPost {
 }
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
-const MAX_PINNED_POSTS = 3;
 const WORDS_PER_MINUTE = 230;
 
 /** Drop the first non-empty line if it is an H1; most posts repeat the title there. */
@@ -128,22 +125,6 @@ export const getBlogPosts = cache(async (): Promise<BlogPost[]> => {
   const posts = await Promise.all(slugs.map((slug) => getPost(slug)));
   return posts.filter((post): post is BlogPost => post !== null).sort(byNewest);
 });
-
-/**
- * Pinned posts (max 3), sorted by pinnedOrder ascending, then newest first.
- * Posts without pinnedOrder come after those with an explicit order.
- */
-export async function getPinnedPosts(): Promise<BlogPost[]> {
-  const posts = await getBlogPosts();
-  return posts
-    .filter((post) => post.metadata.pinned === true)
-    .sort((a, b) => {
-      const orderA = a.metadata.pinnedOrder ?? 999;
-      const orderB = b.metadata.pinnedOrder ?? 999;
-      return orderA !== orderB ? orderA - orderB : byNewest(a, b);
-    })
-    .slice(0, MAX_PINNED_POSTS);
-}
 
 /** Neighbouring posts by date, for prev/next navigation. */
 export async function getAdjacentPosts(
