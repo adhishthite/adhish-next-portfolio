@@ -136,6 +136,14 @@
     font-size: 1rem;
     font-weight: 500;
     text-decoration: none;
+    white-space: pre;
+  }
+
+  /* The short name of a section is enough beside the full site name */
+  @media (max-width: 900px) {
+    .nav-long {
+      display: none;
+    }
   }
 
   .site-nav a[aria-current="page"] {
@@ -474,6 +482,10 @@
     text-wrap: pretty;
   }
 
+  .row-role {
+    display: block;
+  }
+
   .row-main > * {
     display: block;
   }
@@ -601,6 +613,18 @@
 
   .panel-list strong {
     font-weight: 600;
+  }
+
+  .panel-role + .panel-role {
+    margin-top: 1.5rem;
+  }
+
+  .panel-role h3 {
+    font-weight: 600;
+  }
+
+  .panel-role .panel-list {
+    margin-top: 0.45rem;
   }
 
   .logo-list li {
@@ -1180,12 +1204,12 @@
       max-height: none;
     }
 
-    /* The home page shows the newest five projects and four posts first */
+    /* The home page shows the first five community rows and four posts first */
     #writing .item:nth-child(n + 5) {
       display: none;
     }
 
-    .js #projects:not([data-all]) .item:nth-child(n + 6) {
+    .js #community:not([data-all]) .item:nth-child(n + 6) {
       display: none;
     }
 

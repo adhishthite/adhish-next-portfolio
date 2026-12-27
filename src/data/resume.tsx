@@ -4,24 +4,30 @@ import menustatImage from "../../public/projects/menustat-panel.webp";
 import tokImage from "../../public/projects/tok.webp";
 
 export interface Role {
+  title: string;
+  /** One-line form for the opening on phones; only the current role needs it */
+  short?: string;
+  /** Exact form for the opened row */
+  dates: string;
+  bullets: readonly string[];
+}
+
+/** One company, one row, however many roles were held there. */
+export interface Job {
   /** Anchor on the homepage, e.g. /#elastic */
   id: string;
   company: string;
   /** Square logo in public/logos */
   logo: string;
-  title: string;
-  /** One-line form for the opening on phones; only the current role needs it */
-  short?: string;
-  /** Replaces the title in the closed row when there is more to say */
-  note?: string;
   location: string;
   /** Year the left rail rolls to while this row is being read */
   year: string;
   /** Years only, so every row reads the same way */
   period: string;
-  /** Exact form for the opened row */
-  dates: string;
-  bullets: readonly string[];
+  /** Replaces the titles in the closed row when there is more to say */
+  note?: string;
+  /** Newest first */
+  roles: readonly [Role, ...Role[]];
 }
 
 export interface EarlierRole {
@@ -32,12 +38,13 @@ export interface EarlierRole {
   summary: string;
 }
 
-export interface ProjectLink {
+export interface CommunityLink {
   label: string;
   href: string;
 }
 
-export interface Project {
+/** An open source project or a community role */
+export interface CommunityItem {
   /** Anchor on the homepage, e.g. /#tok */
   id: string;
   title: string;
@@ -51,83 +58,77 @@ export interface Project {
     /** First entry is the winner; bars are drawn relative to the slowest */
     results: readonly { name: string; ms: number; display: string }[];
   };
-  links: readonly ProjectLink[];
+  links?: readonly CommunityLink[];
 }
 
 /** Newest first, always. */
-const work: readonly Role[] = [
+const work: readonly Job[] = [
   {
-    id: "google-fde",
+    id: "google",
     company: "Google",
     logo: "/logos/google.svg",
-    title: "Sr. Forward Deployed Engineer (AI)",
-    short: "Sr. FDE @ Google",
     location: "Mumbai, India",
-    year: "2027",
-    period: "2027 to now",
-    dates: "Jan 2027 to now",
-    bullets: [
-      "Taking AI systems from demo to production.",
-      "Working on architecture, scalability, security, governance, evals, and harness engineering.",
-    ],
-  },
-  {
-    id: "google-architect",
-    company: "Google",
-    logo: "/logos/google.svg",
-    title: "Sr. AI Architect",
-    location: "Mumbai, India",
-    year: "2026",
-    period: "2026",
-    dates: "Jun to Dec 2026",
-    bullets: [
-      "Worked with teams to architect and deliver AI solutions on Google Cloud, centered on Gemini and Google's latest models.",
-      "Turned AI research and platform capabilities into production systems.",
-    ],
-  },
-  {
-    id: "openai",
-    company: "OpenAI",
-    logo: "/logos/openai.svg",
-    title: "Codex Ambassador",
-    location: "Remote",
     year: "2026",
     period: "2026 to now",
-    dates: "Apr 2026 to now",
-    bullets: [
-      "Selected as an OpenAI Codex Ambassador in a small group of power users and builders supporting Codex adoption.",
-      "Test early and pre-release model and Codex changes on real engineering work and give feedback directly to OpenAI's internal teams.",
+    roles: [
+      {
+        title: "Sr. Forward Deployed Engineer (AI)",
+        short: "Sr. FDE @ Google",
+        dates: "Jan 2027 to now",
+        bullets: [
+          "Write, debug, and ship agent systems alongside the teams that will run them.",
+          "Connect models to live APIs, older data stores, and security controls.",
+          "Build evals and tracing for accuracy, safety, and latency.",
+          "Turn problems that keep coming up into reusable modules or feature requests for Google's AI products.",
+        ],
+      },
+      {
+        title: "Sr. AI Architect",
+        dates: "Jun to Dec 2026",
+        bullets: [
+          "Worked with teams to architect and deliver AI solutions on Google Cloud, centered on Gemini and Google's latest models.",
+          "Turned AI research and platform capabilities into production systems.",
+        ],
+      },
     ],
   },
   {
     id: "elastic",
     company: "Elastic",
     logo: "/logos/elastic.svg",
-    title: "Lead AI Engineer",
-    note: "Lead AI Engineer, ElasticGPT past 80,000 conversations",
     location: "San Francisco Bay Area (Remote)",
     year: "2024",
     period: "2024 to 2026",
-    dates: "Feb 2024 to May 2026",
-    bullets: [
-      "Helped lead ElasticGPT, Elastic's internal AI assistant, which passed 80,000 conversations by June 2025.",
-      "Led design and deployment of generative AI systems and guided teams pairing machine learning with customer-facing software features.",
-      "Helped shape product strategy and the wider technical roadmap.",
+    note: "Lead AI Engineer, ElasticGPT past 80,000 conversations",
+    roles: [
+      {
+        title: "Lead AI Engineer",
+        dates: "Feb 2024 to May 2026",
+        bullets: [
+          "Helped lead ElasticGPT, Elastic's internal AI assistant, which passed 80,000 conversations by June 2025.",
+          "Led design and deployment of generative AI systems and guided teams pairing machine learning with customer-facing software features.",
+          "Helped shape product strategy and the wider technical roadmap.",
+        ],
+      },
     ],
   },
   {
     id: "synapse",
     company: "Synapse",
     logo: "/logos/synapse.jpeg",
-    title: "Senior Machine Learning Engineer",
-    note: "Senior ML Engineer, fraud, risk and identity models",
     location: "San Francisco Bay Area",
     year: "2019",
     period: "2019 to 2024",
-    dates: "Nov 2019 to Feb 2024",
-    bullets: [
-      "Started on deep learning systems for risk management and automated ID verification, then led full-stack ML features.",
-      "Designed, deployed, and tuned production pipelines for sign-up risk and fraud detection.",
+    note: "Senior ML Engineer, fraud, risk and identity models",
+    roles: [
+      {
+        title: "Senior Machine Learning Engineer",
+        dates: "Nov 2019 to Feb 2024",
+        bullets: [
+          "Started on deep learning systems for risk management and automated ID verification, then led full-stack ML features.",
+          "Designed, deployed, and tuned production pipelines for sign-up risk and fraud detection.",
+        ],
+      },
     ],
   },
 ];
@@ -180,8 +181,17 @@ const earlierRoles: readonly EarlierRole[] = [
   },
 ];
 
-/** Newest first, always. */
-const projects: readonly Project[] = [
+/** Ongoing roles first, then projects, newest first. */
+const community: readonly CommunityItem[] = [
+  {
+    id: "openai",
+    title: "OpenAI",
+    date: "Apr 2026 to now",
+    note: "Codex Ambassador",
+    body: "One of a small group of power users and builders supporting Codex adoption.",
+    detail:
+      "I test early and pre-release model and Codex changes on real engineering work and give feedback directly to OpenAI's internal teams.",
+  },
   {
     id: "ocloc",
     title: "ocloc 2.1",
@@ -239,6 +249,10 @@ const projects: readonly Project[] = [
         label: "MenuStat website",
         href: "https://menustat.adhishthite.vercel.app/",
       },
+      {
+        label: "Code on GitHub",
+        href: "https://github.com/adhishthite/menustat",
+      },
       { label: "Read the post", href: "/blog/menustat/" },
     ],
   },
@@ -256,6 +270,10 @@ const projects: readonly Project[] = [
       {
         label: "Live dashboard",
         href: "https://openclaw-personal-usage-dashboard.vercel.app",
+      },
+      {
+        label: "Code on GitHub",
+        href: "https://github.com/adhishthite/openclaw-personal-usage-dashboard",
       },
       { label: "Read the post", href: "/blog/observatory-dashboard/" },
     ],
@@ -353,7 +371,7 @@ export const DATA = {
       period: "2010 to 2014",
     },
   ],
-  projects,
+  community,
   /** Kept for reference; the site does not show certificates at the moment. */
   certificates: [
     {
@@ -509,5 +527,8 @@ export const DATA = {
   ] as const,
 } as const;
 
-/** The current full-time role is always the first entry. */
-export const CURRENT_ROLE = DATA.work[0];
+/** The current full-time role is always the first one at the first company. */
+export const CURRENT_ROLE = {
+  company: DATA.work[0].company,
+  ...DATA.work[0].roles[0],
+};

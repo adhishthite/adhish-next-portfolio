@@ -91,8 +91,8 @@ ogImage: "/blog/slug/social.jpg" # Optional: share card for Open Graph, Twitter,
 
 Check these before shipping any UI change. They target defaults nobody chose; a deliberate exception is fine if it is listed here.
 
-- **Copy:** plain labels ("Projects", "Page not found"). No helper paragraph under a heading, no eyebrow labels, no captions that repeat the picture. An opened row adds facts; it never repeats the closed row.
-- **Numbers and dates:** only real figures with a source. One format per column: years for Experience and Education, "Dec 2026" for Projects and Writing, one unit per table.
+- **Copy:** plain labels ("Writing", "Page not found"). No helper paragraph under a heading, no eyebrow labels, no captions that repeat the picture. An opened row adds facts; it never repeats the closed row.
+- **Numbers and dates:** only real figures with a source. One format per column: years for Experience and Education, "Dec 2026" for Community & OSS and Writing, one unit per table.
 - **Type:** 16, 20, 34 (28 on phones), the year (68) and the name. Posts add 14 for code, 17 for body, 24 for headings and the post title. No sizes in between.
 - **Colour:** neutral at rest; honey answers hover and focus only. No gradients, glows, coloured accent strips or status dots.
 - **Lines and boxes:** hairlines between rows and sections. No box around content inside a row, no left borders.

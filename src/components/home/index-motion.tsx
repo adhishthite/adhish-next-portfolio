@@ -2,10 +2,11 @@
 
 import { type ReactNode, useEffect, useRef } from "react";
 
-/** Where on the screen a row counts as being read (fraction of its height). */
-const READING_LINE = 0.38;
+/** Where on the screen a row counts as being read, in px: level with the section name and year. */
+const READING_LINE = 160;
 /** Over the last stretch of the page the line glides down, so the final rows get a turn. */
 const END_STRETCH = 450;
+/** Where it ends up, as a fraction of the screen height */
 const END_LINE = 0.9;
 
 function distance(row: DOMRect, y: number) {
@@ -67,7 +68,7 @@ export function IndexMotion({ children }: { children: ReactNode }) {
       const left =
         document.documentElement.scrollHeight - view - window.scrollY;
       const glide = Math.max(0, 1 - left / END_STRETCH);
-      const y = view * (READING_LINE + glide * (END_LINE - READING_LINE));
+      const y = READING_LINE + glide * (view * END_LINE - READING_LINE);
 
       const year = years.indexOf(nearest(roles, y).dataset.year);
       index.style.setProperty("--year-index", String(year));

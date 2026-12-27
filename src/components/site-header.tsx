@@ -13,7 +13,9 @@ export function SiteHeader() {
         </BrandLink>
         <nav aria-label="Main" className="site-nav">
           <NavLink href="/#experience">Experience</NavLink>
-          <NavLink href="/#projects">Projects</NavLink>
+          <NavLink href="/#community">
+            <span className="nav-long">Community &amp; </span>OSS
+          </NavLink>
           <NavLink href="/blog/">Writing</NavLink>
           <NavLink href="#contact" wide>
             Contact

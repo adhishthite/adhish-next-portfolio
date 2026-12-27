@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 let wasAll = false;
 
 /**
- * Phone-only button that reveals the older projects. The rows are always in
+ * Phone-only button that reveals the older rows. The rows are always in
  * the page; CSS hides them until the section carries data-all.
  */
 export function ShowAll({
@@ -48,7 +48,7 @@ export function ShowAll({
       aria-expanded={all}
       onClick={() => setAll(!all)}
     >
-      {all ? "Show fewer projects" : `Show all ${count} projects`}
+      {all ? "Show fewer" : `Show all ${count}`}
     </button>
   );
 }

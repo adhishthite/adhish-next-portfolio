@@ -1,13 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
-import { DATA, type Project, type ProjectLink } from "@/data/resume";
+import { DATA, type CommunityItem, type CommunityLink } from "@/data/resume";
 import { Row, Run } from "./run";
 import { ShowAll } from "./show-all";
 
 /** Rows shown on phones before "Show all". Keep in sync with site.css. */
 const PHONE_ROWS = 5;
 
-function PanelLink({ link }: { link: ProjectLink }) {
+function PanelLink({ link }: { link: CommunityLink }) {
   return link.href.startsWith("/") ? (
     <Link href={link.href}>{link.label}</Link>
   ) : (
@@ -17,7 +17,10 @@ function PanelLink({ link }: { link: ProjectLink }) {
   );
 }
 
-function Benchmark({ label, results }: NonNullable<Project["benchmark"]>) {
+function Benchmark({
+  label,
+  results,
+}: NonNullable<CommunityItem["benchmark"]>) {
   const slowest = Math.max(...results.map((result) => result.ms));
   return (
     <div className="bench">
@@ -44,44 +47,44 @@ function Benchmark({ label, results }: NonNullable<Project["benchmark"]>) {
   );
 }
 
-export function Projects() {
-  const extra = DATA.projects.slice(PHONE_ROWS).map((project) => project.id);
+export function Community() {
+  const extra = DATA.community.slice(PHONE_ROWS).map((item) => item.id);
   return (
     <Run
-      id="projects"
-      name="Projects"
-      after={<ShowAll count={DATA.projects.length} extraIds={extra} />}
+      id="community"
+      name="Community & OSS"
+      after={<ShowAll count={DATA.community.length} extraIds={extra} />}
     >
-      {DATA.projects.map((project, index) => (
+      {DATA.community.map((item, index) => (
         <Row
-          key={project.id}
-          id={project.id}
-          date={project.date}
-          title={project.title}
-          note={project.note}
+          key={item.id}
+          id={item.id}
+          date={item.date}
+          title={item.title}
+          note={item.note}
           lead={index === 0}
         >
           <div
             className="panel"
-            data-media={project.image || project.benchmark ? true : undefined}
+            data-media={item.image || item.benchmark ? true : undefined}
           >
             <div className="panel-text">
-              <p>{project.body}</p>
-              {project.detail && (
-                <p className="panel-quiet">{project.detail}</p>
+              <p>{item.body}</p>
+              {item.detail && <p className="panel-quiet">{item.detail}</p>}
+              {item.links && (
+                <div className="panel-links">
+                  {item.links.map((link) => (
+                    <PanelLink key={link.href} link={link} />
+                  ))}
+                </div>
               )}
-              <div className="panel-links">
-                {project.links.map((link) => (
-                  <PanelLink key={link.href} link={link} />
-                ))}
-              </div>
             </div>
-            {project.benchmark && <Benchmark {...project.benchmark} />}
-            {project.image && (
+            {item.benchmark && <Benchmark {...item.benchmark} />}
+            {item.image && (
               <div className="panel-media">
                 <Image
-                  src={project.image.src}
-                  alt={project.image.alt}
+                  src={item.image.src}
+                  alt={item.image.alt}
                   sizes="(max-width: 680px) 100vw, 420px"
                 />
               </div>

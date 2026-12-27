@@ -1,13 +1,11 @@
 import Image from "next/image";
-import { DATA } from "@/data/resume";
+import { DATA, type Job, type Role } from "@/data/resume";
 import { Row, Run } from "./run";
 
 const EARLIER_FROM = "2013";
 
 /** Every year a row can roll the rail to, in row order. */
-const years = [
-  ...new Set([...DATA.work.map((role) => role.year), EARLIER_FROM]),
-];
+const years = [...new Set([...DATA.work.map((job) => job.year), EARLIER_FROM])];
 
 function YearStrip() {
   return (
@@ -38,30 +36,67 @@ function LogoGroup() {
   );
 }
 
+function Bullets({ role }: { role: Role }) {
+  return (
+    <ul className="panel-list">
+      {role.bullets.map((bullet) => (
+        <li key={bullet}>{bullet}</li>
+      ))}
+    </ul>
+  );
+}
+
+/** Roles are named only when there is more than one to tell apart. */
+function JobDetail({ job }: { job: Job }) {
+  if (job.roles.length === 1) {
+    const [role] = job.roles;
+    return (
+      <>
+        <p className="panel-quiet">
+          {role.dates}, {job.location}
+        </p>
+        <Bullets role={role} />
+      </>
+    );
+  }
+  return (
+    <>
+      <p className="panel-quiet">{job.location}</p>
+      {job.roles.map((role) => (
+        <section key={role.title} className="panel-role">
+          <h3>{role.title}</h3>
+          <p className="panel-quiet">{role.dates}</p>
+          <Bullets role={role} />
+        </section>
+      ))}
+    </>
+  );
+}
+
 export function Experience() {
   return (
     <Run id="experience" name="Experience" rail={<YearStrip />}>
-      {DATA.work.map((role, index) => (
+      {DATA.work.map((job, index) => (
         <Row
-          key={role.id}
-          id={role.id}
-          date={role.period}
-          title={role.company}
-          note={role.note ?? role.title}
-          year={role.year}
+          key={job.id}
+          id={job.id}
+          date={job.period}
+          title={job.company}
+          note={
+            job.note ??
+            job.roles.map((role) => (
+              <span key={role.title} className="row-role">
+                {role.title}
+              </span>
+            ))
+          }
+          year={job.year}
           lead={index === 0}
-          logo={<Logo src={role.logo} />}
+          logo={<Logo src={job.logo} />}
         >
           <div className="panel">
             <div className="panel-text">
-              <p className="panel-quiet">
-                {role.dates}, {role.location}
-              </p>
-              <ul className="panel-list">
-                {role.bullets.map((bullet) => (
-                  <li key={bullet}>{bullet}</li>
-                ))}
-              </ul>
+              <JobDetail job={job} />
             </div>
           </div>
         </Row>

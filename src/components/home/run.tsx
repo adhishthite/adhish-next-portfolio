@@ -50,7 +50,7 @@ export function Row({
   id: string;
   date: string;
   title: string;
-  note: string;
+  note: ReactNode;
   /** Experience only: the year the left rail rolls to */
   year?: string;
   /** Keeps the heavier title weight on phones */

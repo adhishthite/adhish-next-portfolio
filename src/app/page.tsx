@@ -1,8 +1,8 @@
+import { Community } from "@/components/home/community";
 import { Education } from "@/components/home/education";
 import { Experience } from "@/components/home/experience";
 import { Hero } from "@/components/home/hero";
 import { IndexMotion } from "@/components/home/index-motion";
-import { Projects } from "@/components/home/projects";
 import { Writing } from "@/components/home/writing";
 
 export default function HomePage() {
@@ -11,7 +11,7 @@ export default function HomePage() {
       <Hero />
       <IndexMotion>
         <Experience />
-        <Projects />
+        <Community />
         <Writing />
         <Education />
       </IndexMotion>
