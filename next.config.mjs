@@ -4,6 +4,11 @@ const nextConfig = {
   trailingSlash: true,
   poweredByHeader: false,
   transpilePackages: ["next-mdx-remote"],
+  // Stop `next dev` from appending its own instructions to AGENTS.md
+  agentRules: false,
+  experimental: {
+    agentUpgrade: false,
+  },
   images: {
     formats: ["image/avif", "image/webp"],
     // Blog images are never edited in place, so optimized variants can live for a year

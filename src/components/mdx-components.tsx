@@ -3,17 +3,28 @@ import Link from "next/link";
 import {
   Children,
   type ComponentPropsWithoutRef,
+  type ComponentType,
   isValidElement,
   type ReactNode,
 } from "react";
 import { getLocalImageSize } from "@/lib/rehype-image-size";
 import { CodeCopyButton } from "./code-copy-button";
-import { Mermaid } from "./mermaid";
 
 /**
  * Components handed to MDXRemote for blog posts. This module renders on the
- * server; only Mermaid and the copy button ship JS to the client.
+ * server; the copy button (and Mermaid, only on posts with diagrams) ship JS
+ * to the client.
  */
+
+type MermaidComponent = ComponentType<{ chart: string }>;
+
+function MermaidFallback({ chart }: { chart: string }) {
+  return (
+    <pre className="mermaid-fallback">
+      <code>{chart}</code>
+    </pre>
+  );
+}
 
 /** Width of the article column in px. Keep in sync with --article-measure in article.css. */
 const ARTICLE_WIDTH = 600;
@@ -184,6 +195,7 @@ export function MDXImage({
 
 /** A paragraph holding nothing but one image becomes a captioned figure. */
 function createParagraph(imageComponent: unknown) {
+  // biome-ignore lint/correctness/noComponentHookFactories: server-only factory, no state to lose
   return function MDXParagraph({
     children,
     ...props
@@ -266,66 +278,80 @@ export function MDXLink({
 type DataProps = Record<string, unknown> & { children?: ReactNode };
 
 /** rehype-pretty-code wraps every code block in a figure. */
-export function MDXFigure(props: DataProps) {
-  if (props["data-rehype-pretty-code-figure"] === undefined) {
-    return <figure {...props} />;
-  }
-  if (isMermaidBlock(props.children as ReactNode)) {
-    return <Mermaid chart={extractTextContent(props.children).trim()} />;
-  }
-  const hasTitle = Children.toArray(props.children).some(
-    (child) =>
-      isValidElement(child) &&
-      (child.props as DataProps)["data-rehype-pretty-code-title"] !== undefined,
-  );
-  return (
-    <figure
-      {...props}
-      className="code-block"
-      data-has-title={hasTitle || undefined}
-    >
-      {props.children}
-      <CodeCopyButton />
-    </figure>
-  );
+function createFigure(Mermaid: MermaidComponent) {
+  return function MDXFigure(props: DataProps) {
+    if (props["data-rehype-pretty-code-figure"] === undefined) {
+      return <figure {...props} />;
+    }
+    if (isMermaidBlock(props.children as ReactNode)) {
+      return <Mermaid chart={extractTextContent(props.children).trim()} />;
+    }
+    const hasTitle = Children.toArray(props.children).some(
+      (child) =>
+        isValidElement(child) &&
+        (child.props as DataProps)["data-rehype-pretty-code-title"] !==
+          undefined,
+    );
+    return (
+      <figure
+        {...props}
+        className="code-block"
+        data-has-title={hasTitle || undefined}
+      >
+        {props.children}
+        <CodeCopyButton />
+      </figure>
+    );
+  };
 }
 
-export function MDXPre({
-  children,
-  ...props
-}: ComponentPropsWithoutRef<"pre">) {
-  if (isMermaidBlock(children)) {
-    return <Mermaid chart={extractTextContent(children).trim()} />;
-  }
-  return <pre {...props}>{children}</pre>;
+function createPre(Mermaid: MermaidComponent) {
+  return function MDXPre({
+    children,
+    ...props
+  }: ComponentPropsWithoutRef<"pre">) {
+    if (isMermaidBlock(children)) {
+      return <Mermaid chart={extractTextContent(children).trim()} />;
+    }
+    return <pre {...props}>{children}</pre>;
+  };
 }
 
-export function MDXCode({
-  children,
-  className,
-  ...props
-}: ComponentPropsWithoutRef<"code">) {
-  if (className?.includes("language-mermaid")) {
-    return <Mermaid chart={extractTextContent(children).trim()} />;
-  }
-  return (
-    <code className={className} {...props}>
-      {children}
-    </code>
-  );
+function createCode(Mermaid: MermaidComponent) {
+  return function MDXCode({
+    children,
+    className,
+    ...props
+  }: ComponentPropsWithoutRef<"code">) {
+    if (className?.includes("language-mermaid")) {
+      return <Mermaid chart={extractTextContent(children).trim()} />;
+    }
+    return (
+      <code className={className} {...props}>
+        {children}
+      </code>
+    );
+  };
 }
 
 /** Catches the <div data-mermaid-chart> nodes produced by remark-mermaid. */
-export function MDXDiv(props: DataProps) {
-  if (props["data-mermaid-chart"] !== undefined) {
-    const chart = extractTextContent(props.children)
-      .replace(/&lt;/g, "<")
-      .replace(/&gt;/g, ">")
-      .replace(/&amp;/g, "&");
-    return <Mermaid chart={chart.trim()} />;
-  }
-  return <div {...props} />;
+function createDiv(Mermaid: MermaidComponent) {
+  return function MDXDiv(props: DataProps) {
+    if (props["data-mermaid-chart"] !== undefined) {
+      const chart = extractTextContent(props.children)
+        .replace(/&lt;/g, "<")
+        .replace(/&gt;/g, ">")
+        .replace(/&amp;/g, "&");
+      return <Mermaid chart={chart.trim()} />;
+    }
+    return <div {...props} />;
+  };
 }
+
+export const MDXFigure = createFigure(MermaidFallback);
+export const MDXPre = createPre(MermaidFallback);
+export const MDXCode = createCode(MermaidFallback);
+export const MDXDiv = createDiv(MermaidFallback);
 
 /* ---------------------------------------------------------------- tables */
 
@@ -353,18 +379,24 @@ const baseComponents = {
  * Component map for one post. `leadImage` (the post's frontmatter image) is
  * loaded eagerly when it appears in the body, since the page then skips the
  * hero and that image is usually the largest paint.
+ * Pass `mermaid` only on posts that contain diagrams so other posts do not
+ * download the Mermaid client component chunk.
  */
 export function createMdxComponents({
   leadImage,
+  mermaid,
 }: {
   leadImage?: string;
+  mermaid?: MermaidComponent;
 } = {}) {
+  // biome-ignore lint/correctness/noComponentHookFactories: server-only factory, no state to lose
   const Img = (props: ComponentPropsWithoutRef<"img">) => (
     <MDXImg
       {...props}
       priority={Boolean(leadImage) && props.src === leadImage}
     />
   );
+  // biome-ignore lint/correctness/noComponentHookFactories: server-only factory, no state to lose
   const JsxImage = (props: Parameters<typeof MDXImage>[0]) => (
     <MDXImage
       {...props}
@@ -373,6 +405,14 @@ export function createMdxComponents({
   );
   return {
     ...baseComponents,
+    ...(mermaid
+      ? {
+          pre: createPre(mermaid),
+          code: createCode(mermaid),
+          figure: createFigure(mermaid),
+          div: createDiv(mermaid),
+        }
+      : {}),
     Image: JsxImage,
     img: Img,
     p: createParagraph(Img),

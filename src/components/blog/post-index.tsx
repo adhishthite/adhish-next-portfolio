@@ -22,7 +22,7 @@ export function PinnedPostCard({
       href={postHref(post.slug)}
       className="group flex overflow-hidden rounded-xl md:flex-col border border-border/70 bg-card shadow-[0_1px_2px_rgb(0_0_0/0.04)] transition-[border-color,box-shadow] duration-300 hover:border-foreground/20 hover:shadow-[0_6px_24px_-12px_rgb(0_0_0/0.18)]"
     >
-      <div className="relative w-28 shrink-0 overflow-hidden border-r border-border/60 bg-secondary sm:w-40 md:aspect-[16/9] md:w-auto md:border-b md:border-r-0">
+      <div className="relative w-28 shrink-0 overflow-hidden border-r border-border/60 bg-secondary sm:w-40 md:aspect-video md:w-auto md:border-b md:border-r-0">
         {image ? (
           <Image
             src={image}

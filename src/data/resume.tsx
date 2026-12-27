@@ -8,10 +8,11 @@ export const DATA = {
   name: "Adhish Thite",
   initials: "AT",
   url: "https://www.adhishthite.com",
-  location: "Pune, India",
-  locationLink: "https://www.google.com/maps/place/pune",
-  description: `Sr. AI Architect at Google. ${YEARS_OF_EXPERIENCE}+ years in applied AI, now focused on enterprise AI architecture and agentic AI in production.`,
-  summary: `I help enterprises put Gemini and the rest of Google's AI stack into production. Most of my work starts where the demo ends: architecture, evaluation, latency and cost, the things that decide whether a model or a harness holds up in front of real customers. Before Google I led AI engineering at Elastic and spent four years building fraud, sign-up risk and identity-verification models at Synapse. I'm also one of OpenAI's Codex Ambassadors, testing pre-release models against real engineering work.`,
+  location: "Mumbai, India",
+  locationLink: "https://www.google.com/maps/place/mumbai",
+  description:
+    "Sr. Forward Deployed Engineer (AI) at Google, focused on enterprise AI architecture and agentic AI in production.",
+  summary: `I take AI systems from demo to production. Most of my work starts where the demo ends: architecture, evaluation, latency and cost, the things that decide whether a model or a harness holds up in front of real customers. Before Google I led AI engineering at Elastic and spent four years building fraud, sign-up risk and identity-verification models at Synapse. I'm also one of OpenAI's Codex Ambassadors, testing pre-release models against real engineering work.`,
   avatarUrl: "/portrait.jpg",
   /**
    * Headline areas of expertise, shown as the large blocks in the Expertise
@@ -138,7 +139,6 @@ export const DATA = {
   ],
   contact: {
     email: "jobs.adhish@gmail.com",
-    tel: "+919209244552",
     social: {
       GitHub: {
         name: "GitHub",
@@ -177,14 +177,28 @@ export const DATA = {
       href: "https://google.com",
       badges: [],
       location: "Mumbai, India",
+      title: "Sr. Forward Deployed Engineer (AI)",
+      logoUrl: "/google.svg",
+      start: "Jan 2027",
+      end: "Present",
+      summary:
+        "Taking AI systems from demo to production, across architecture, scalability, security, governance, evals, and harness engineering.",
+      description:
+        "• Taking AI systems from demo to production.\n• Working on architecture, scalability, security, governance, evals, and harness engineering.",
+    },
+    {
+      company: "Google",
+      href: "https://google.com",
+      badges: [],
+      location: "Mumbai, India",
       title: "Sr. AI Architect",
       logoUrl: "/google.svg",
       start: "Jun 2026",
-      end: "Present",
+      end: "Dec 2026",
       summary:
-        "Helping enterprises adopt Google's AI platform, bringing Gemini and the wider Google AI stack into production.",
+        "Helped enterprises adopt Google's AI platform, bringing Gemini and the wider Google AI stack into production.",
       description:
-        "• Working with enterprise teams to architect and deliver AI solutions on Google Cloud, centered on Gemini and Google's latest models.\n• Translating Google's AI research and platform capabilities into production systems that fit real business needs.",
+        "• Worked with enterprise teams to architect and deliver AI solutions on Google Cloud, centered on Gemini and Google's latest models.\n• Translated Google's AI research and platform capabilities into production systems that fit real business needs.",
     },
     {
       company: "OpenAI",
@@ -210,9 +224,9 @@ export const DATA = {
       start: "Feb 2024",
       end: "May 2026",
       summary:
-        "Leading the design and deployment of innovative AI solutions that drive generative AI initiatives.",
+        "Led the design and deployment of innovative AI solutions that drove generative AI initiatives.",
       description:
-        "• Leading the design and deployment of innovative AI solutions that drive generative AI initiatives.\n• Steering teams to integrate advanced machine learning techniques with customer-centric software features.\n• Shaping product strategy and influencing the broader technical roadmap at Elastic.",
+        "• Helped lead ElasticGPT, Elastic's internal AI assistant, which had passed 80,000 conversations by June 2025.\n• Led the design and deployment of innovative AI solutions that drove generative AI initiatives.\n• Steered teams to integrate advanced machine learning techniques with customer-centric software features.\n• Shaped product strategy and influenced the broader technical roadmap at Elastic.",
     },
     {
       company: "Synapse Financial Technologies Inc.",
@@ -484,26 +498,41 @@ export const DATA = {
   ] as const,
   projects: [
     {
-      title: "MenuStat",
+      title: "Tok",
       year: "2026",
       description:
-        "A tiny native menu-bar monitor for macOS. I wanted one that was free, light, and did exactly what I needed, so I built it with Codex.",
-      tags: ["Swift", "SwiftUI", "macOS"],
-      image: "/blog/menustat/menustat-panel.png",
+        "Hold a key, speak, and the text appears where your cursor is. A Mac app that uses Gemini with your own API key, in English, Hindi, Marathi, and more.",
+      tags: ["macOS", "Gemini"],
+      image: "/projects/tok.webp",
       links: [
-        { label: "Website", href: "https://menustat.adhishthite.vercel.app/" },
+        { label: "Website", href: "https://tok.adhishthite.vercel.app/" },
+        { label: "Source", href: "https://github.com/adhishthite/tok" },
       ],
     },
     {
       title: "ocloc",
-      year: "2025",
+      year: "2025–2026",
       description:
-        "A lines-of-code counter and my first Rust project. It runs about 23x faster than cloc and ships on Homebrew and crates.io.",
+        "Counts lines of code, Git churn, and LLM tokens in 196 languages. It was the fastest in my December 2026 benchmarks, ahead of scc and tokei in all 35 runs. The Linux kernel takes 236 ms.",
       tags: ["Rust", "CLI"],
-      image: "",
+      image: "/projects/ocloc-benchmarks.webp",
+      darkImage: "/projects/ocloc-benchmarks-dark.webp",
       links: [
         { label: "GitHub", href: "https://github.com/adhishthite/ocloc" },
         { label: "crates.io", href: "https://crates.io/crates/ocloc" },
+        { label: "Read the post", href: "/blog/ocloc/" },
+      ],
+    },
+    {
+      title: "MenuStat",
+      year: "2026",
+      description:
+        "One live number in your Mac's menu bar: CPU, memory, GPU, memory pressure, or fan speed. Click it to see the other four and the apps using the most.",
+      tags: ["Swift", "SwiftUI", "macOS"],
+      image: "/projects/menustat-panel.webp",
+      links: [
+        { label: "Website", href: "https://menustat.adhishthite.vercel.app/" },
+        { label: "Read the post", href: "/blog/menustat/" },
       ],
     },
     {
@@ -533,15 +562,6 @@ export const DATA = {
       ],
     },
     {
-      title: "GlucoWise",
-      year: "2025",
-      description:
-        "A full-stack tracker for glucose, weight, meals, and workouts. A blood report scared me into building it when existing apps fell short.",
-      tags: ["Convex", "Next.js"],
-      image: "/blog/glucowise/landing-page.png",
-      links: [{ label: "Website", href: "https://glucowise.app" }],
-    },
-    {
       title: "Dyson MCP Server",
       year: "2025",
       description:
@@ -554,6 +574,15 @@ export const DATA = {
           href: "https://github.com/adhishthite/dyson-control",
         },
       ],
+    },
+    {
+      title: "GlucoWise",
+      year: "2025",
+      description:
+        "A full-stack tracker for glucose, weight, meals, and workouts. A blood report scared me into building it when existing apps fell short.",
+      tags: ["Convex", "Next.js"],
+      image: "/blog/glucowise/landing-page.png",
+      links: [{ label: "Website", href: "https://glucowise.vercel.app" }],
     },
   ],
 } as const;

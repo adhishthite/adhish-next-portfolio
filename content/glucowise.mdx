@@ -3,6 +3,7 @@ title: "GlucoWise: When a Blood Report Scares You Into Building a Full-Stack App
 publishedAt: "2025-10-30"
 summary: "I got scared by my blood reports and decided to track my glucose, weight, meals, and workouts. Existing apps didn't cut it, so I built my own with Convex, Next.js, and way too much attention to detail."
 image: "/blog/glucowise/landing-page.png"
+ogImage: "/blog/glucowise/social.jpg"
 ---
 
 # GlucoWise: When a Blood Report Scares You Into Building a Full-Stack App
@@ -13,7 +14,7 @@ I was staring at my blood test results. The numbers weren't catastrophic, but th
 
 I knew I needed to track things—glucose readings, what I was eating, whether I was actually moving my body. But every app I tried was either bloated with features I didn't need, locked behind a subscription, or just... ugly. I wanted something that felt calm and focused. Something that would help me understand my patterns without making me feel like I was managing a spreadsheet.
 
-So I built <a href="https://glucowise.app" target="_blank" rel="noopener noreferrer" style={{color: "rgb(245, 135, 61)"}}>GlucoWise</a>.
+So I built <a href="https://glucowise.vercel.app" target="_blank" rel="noopener noreferrer" style={{color: "rgb(245, 135, 61)"}}>GlucoWise</a>.
 
 <Image
   src="/blog/glucowise/landing-page.png"
@@ -28,7 +29,7 @@ GlucoWise is probably the most complete application I've ever built end to end, 
 
 - **Authentication** with Clerk (because rolling your own auth is a trap)
 - **Real-time database** with Convex (more on this in a bit)
-- **Custom domain** at glucowise.app
+- **Hosting** on Vercel at glucowise.vercel.app
 - **Frontend** with Next.js 16, React 19, and Tailwind CSS v4
 - **Beautiful UI** using shadcn/ui components
 
@@ -156,12 +157,12 @@ For now, though, it does exactly what I need: I log the numbers, the patterns sh
 
 ## Go Check It Out
 
-<a href="https://glucowise.app" target="_blank" rel="noopener noreferrer" style={{color: "rgb(245, 135, 61)"}}>glucowise.app</a>
+<a href="https://glucowise.vercel.app" target="_blank" rel="noopener noreferrer" style={{color: "rgb(245, 135, 61)"}}>glucowise.vercel.app</a>
 
 If you're dealing with glucose concerns—or just want to understand how your body responds to food, sleep, and exercise—give it a spin. It's free and private, and it scared me into making healthier choices, which is more than most apps managed.
 
 <a
-  href="https://glucowise.app"
+  href="https://glucowise.vercel.app"
   target="_blank"
   rel="noopener noreferrer"
   style={{

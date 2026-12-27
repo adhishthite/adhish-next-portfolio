@@ -4,7 +4,7 @@ import { DATA } from "@/data/resume";
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-border/60 bg-background/75 backdrop-blur-xl supports-[backdrop-filter]:bg-background/60">
+    <header className="sticky top-0 z-40 border-b border-border/60 bg-background/75 backdrop-blur-xl supports-backdrop-filter:bg-background/60">
       <div className="container-page flex h-16 items-center justify-between gap-4 sm:gap-6">
         <Link
           href="/"

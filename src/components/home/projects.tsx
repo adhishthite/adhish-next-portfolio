@@ -32,7 +32,7 @@ function GridCover({ project }: { project: Project }) {
     <div className={cn(coverFrame, "flex flex-col justify-between p-6 sm:p-8")}>
       <div
         aria-hidden
-        className="absolute inset-0 bg-[linear-gradient(to_right,hsl(var(--border)/0.6)_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border)/0.6)_1px,transparent_1px)] bg-[size:28px_28px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]"
+        className="absolute inset-0 bg-[linear-gradient(to_right,hsl(var(--border)/0.6)_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border)/0.6)_1px,transparent_1px)] bg-size-[28px_28px] mask-[radial-gradient(ellipse_at_center,black_30%,transparent_75%)]"
       />
       <span className="relative font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-muted-foreground">
         {project.tags.join(" / ")}
@@ -59,7 +59,7 @@ function RuledCover({ project }: { project: Project }) {
       {/* Ruled lines with a line-number gutter, fading out to the right */}
       <div
         aria-hidden
-        className="absolute inset-0 bg-[linear-gradient(to_bottom,transparent_1.6875rem,hsl(var(--border)/0.7)_1.6875rem)] bg-[size:100%_1.75rem] [mask-image:linear-gradient(to_right,black_35%,transparent_95%)]"
+        className="absolute inset-0 bg-[linear-gradient(to_bottom,transparent_1.6875rem,hsl(var(--border)/0.7)_1.6875rem)] bg-size-[100%_1.75rem] mask-[linear-gradient(to_right,black_35%,transparent_95%)]"
       />
       <div
         aria-hidden
@@ -80,7 +80,7 @@ function RuledCover({ project }: { project: Project }) {
         <span className="block font-mono text-[0.6875rem] uppercase leading-7 tracking-[0.16em] text-muted-foreground">
           {project.tags.join(" / ")}
         </span>
-        <span className="block font-serif text-5xl leading-[3.5rem] tracking-tight sm:text-6xl sm:leading-[3.5rem]">
+        <span className="block font-serif text-5xl leading-14 tracking-tight sm:text-6xl sm:leading-14">
           {project.title}
           <span className="text-accent">.</span>
         </span>
@@ -94,19 +94,45 @@ function RuledCover({ project }: { project: Project }) {
   );
 }
 
-function ProjectMedia({ project }: { project: Project }) {
+function ProjectMedia({
+  project,
+  featured,
+}: {
+  project: Project;
+  featured: boolean;
+}) {
+  const darkImage = "darkImage" in project ? project.darkImage : undefined;
+  const sizes = featured
+    ? "(min-width: 1152px) 640px, (min-width: 768px) 54vw, 100vw"
+    : "(min-width: 1152px) 548px, (min-width: 768px) 46vw, 100vw";
+
   if (project.image) {
     return (
-      <Image
-        src={project.image}
-        alt={`${project.title} screenshot`}
-        fill
-        sizes="(min-width: 1152px) 548px, (min-width: 768px) 46vw, 100vw"
-        className={cn(
-          "object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.02]",
-          IMAGE_FIT[project.image],
-        )}
-      />
+      <>
+        <Image
+          src={project.image}
+          alt={`${project.title} screenshot`}
+          fill
+          sizes={sizes}
+          className={cn(
+            "object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.02]",
+            IMAGE_FIT[project.image],
+            darkImage && "dark:hidden",
+          )}
+        />
+        {darkImage ? (
+          <Image
+            src={darkImage}
+            alt={`${project.title} screenshot`}
+            fill
+            sizes={sizes}
+            className={cn(
+              "hidden object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.02] dark:block",
+              IMAGE_FIT[darkImage],
+            )}
+          />
+        ) : null}
+      </>
     );
   }
 
@@ -118,78 +144,113 @@ function ProjectMedia({ project }: { project: Project }) {
   );
 }
 
-function ProjectCard({ project }: { project: Project }) {
+function ProjectCard({
+  project,
+  featured = false,
+}: {
+  project: Project;
+  featured?: boolean;
+}) {
   // The first link is the project itself (live site or repo)
   const [primary, ...secondary] = project.links;
+  const isExternal = (href: string) => href.startsWith("http");
 
   return (
-    <article className="group flex flex-col">
+    <article
+      className={cn(
+        "group flex flex-col",
+        featured &&
+          "md:col-span-2 md:grid md:grid-cols-12 md:items-center md:gap-10 lg:gap-12",
+      )}
+    >
       {/* Duplicate of the title link for pointer users; hidden from keyboard and screen readers */}
       <Link
         href={primary.href}
-        target="_blank"
-        rel="noopener noreferrer"
+        {...(isExternal(primary.href)
+          ? { target: "_blank", rel: "noopener noreferrer" }
+          : {})}
         tabIndex={-1}
         aria-hidden
-        className="relative block aspect-[16/10] overflow-hidden rounded-xl border border-border/70 bg-secondary shadow-[0_1px_2px_rgb(0_0_0/0.04)] transition-colors group-hover:border-foreground/20"
+        className={cn(
+          "relative block aspect-16/10 overflow-hidden rounded-xl border border-border/70 bg-secondary shadow-[0_1px_2px_rgb(0_0_0/0.04)] transition-colors group-hover:border-foreground/20",
+          featured && "md:col-span-7",
+        )}
       >
-        <ProjectMedia project={project} />
+        <ProjectMedia project={project} featured={featured} />
       </Link>
 
-      <div className="mt-5 flex items-baseline justify-between gap-4">
-        <h3 className="text-lg font-medium tracking-tight">
-          <a
-            href={primary.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group/title inline-flex items-baseline gap-1 decoration-accent/50 underline-offset-[5px] hover:underline"
-          >
-            {project.title}
-            <ArrowUpRight
-              aria-hidden
-              className="size-4 self-center text-muted-foreground transition-all duration-200 group-hover/title:-translate-y-px group-hover/title:translate-x-px group-hover/title:text-foreground"
-            />
-          </a>
-        </h3>
-        <span className="font-mono text-xs tabular-nums text-muted-foreground">
-          {project.year}
-        </span>
-      </div>
+      <div
+        className={cn(
+          "mt-5 flex flex-col",
+          featured && "md:col-span-5 md:mt-0",
+        )}
+      >
+        <div className="flex items-baseline justify-between gap-4">
+          <h3 className="text-lg font-medium tracking-tight">
+            <a
+              href={primary.href}
+              {...(isExternal(primary.href)
+                ? { target: "_blank", rel: "noopener noreferrer" }
+                : {})}
+              className="group/title inline-flex items-baseline gap-1 decoration-accent/50 underline-offset-[5px] hover:underline"
+            >
+              {project.title}
+              <ArrowUpRight
+                aria-hidden
+                className="size-4 self-center text-muted-foreground transition-all duration-200 group-hover/title:-translate-y-px group-hover/title:translate-x-px group-hover/title:text-foreground"
+              />
+            </a>
+          </h3>
+          <span className="font-mono text-xs tabular-nums text-muted-foreground">
+            {project.year}
+          </span>
+        </div>
 
-      <p className="mt-2 max-w-[56ch] text-[0.9375rem] leading-relaxed text-muted-foreground">
-        {project.description}
-      </p>
+        <p className="mt-2 max-w-[56ch] text-[0.9375rem] leading-relaxed text-muted-foreground">
+          {project.description}
+        </p>
 
-      <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Built with">
-        {project.tags.map((tag) => (
-          <li
-            key={tag}
-            className="rounded-full border border-border/80 px-2 py-0.5 font-mono text-[0.6875rem] text-muted-foreground"
-          >
-            {tag}
-          </li>
-        ))}
-      </ul>
+        <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Built with">
+          {project.tags.map((tag) => (
+            <li
+              key={tag}
+              className="rounded-full border border-border/80 px-2 py-0.5 font-mono text-[0.6875rem] text-muted-foreground"
+            >
+              {tag}
+            </li>
+          ))}
+        </ul>
 
-      {/* 40px-tall links; the negative bottom margin keeps the row visually tight */}
-      <div className="-mb-2.5 mt-2.5 flex flex-wrap items-center gap-x-5 text-sm">
-        {[primary, ...secondary].map((link, i) => (
-          <a
-            key={link.href}
-            href={link.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={cn(
-              "group/link inline-flex min-h-10 items-center gap-0.5 transition-colors",
-              i === 0
-                ? "font-medium text-foreground"
-                : "text-muted-foreground hover:text-foreground",
-            )}
-          >
-            {link.label}
-            <ArrowUpRight className="size-3.5 opacity-60 transition-all duration-200 group-hover/link:-translate-y-px group-hover/link:translate-x-px group-hover/link:opacity-100" />
-          </a>
-        ))}
+        {/* 40px-tall links; the negative bottom margin keeps the row visually tight */}
+        <div className="-mb-2.5 mt-2.5 flex flex-wrap items-center gap-x-5 text-sm">
+          {[primary, ...secondary].map((link, i) => {
+            const external = isExternal(link.href);
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                {...(external
+                  ? { target: "_blank", rel: "noopener noreferrer" }
+                  : {})}
+                className={cn(
+                  "group/link inline-flex min-h-10 items-center gap-0.5 transition-colors",
+                  i === 0
+                    ? "font-medium text-foreground"
+                    : "text-muted-foreground hover:text-foreground",
+                )}
+              >
+                {link.label}
+                <span className="sr-only">: {project.title}</span>
+                {external ? (
+                  <ArrowUpRight
+                    aria-hidden
+                    className="size-3.5 opacity-60 transition-all duration-200 group-hover/link:-translate-y-px group-hover/link:translate-x-px group-hover/link:opacity-100"
+                  />
+                ) : null}
+              </Link>
+            );
+          })}
+        </div>
       </div>
     </article>
   );
@@ -206,8 +267,12 @@ export function Projects() {
         intro="Side projects I've shipped outside work."
       />
       <div className="grid gap-x-10 gap-y-16 md:grid-cols-2 lg:gap-x-12">
-        {DATA.projects.map((project) => (
-          <ProjectCard key={project.title} project={project} />
+        {DATA.projects.map((project, index) => (
+          <ProjectCard
+            key={project.title}
+            project={project}
+            featured={DATA.projects.length % 2 === 1 && index === 0}
+          />
         ))}
       </div>
     </section>

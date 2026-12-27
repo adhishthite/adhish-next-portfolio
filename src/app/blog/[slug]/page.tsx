@@ -21,10 +21,11 @@ import {
   TableOfContentsDisclosure,
 } from "@/components/blog/table-of-contents";
 import { createMdxComponents } from "@/components/mdx-components";
+import { LazyMermaid } from "@/components/mermaid-loader";
 import { getAdjacentPosts, getBlogPosts, getPost } from "@/data/blog";
 import { CURRENT_ROLE, DATA } from "@/data/resume";
 import { accessibleGithubLight } from "@/lib/code-theme";
-import { postOgImage } from "@/lib/og";
+import { postShareImage } from "@/lib/og";
 import { getLocalImageSize, rehypeImageSize } from "@/lib/rehype-image-size";
 import { remarkMermaid } from "@/lib/remark-mermaid";
 import { formatDate } from "@/lib/utils";
@@ -69,26 +70,36 @@ function rehypePreserveCodeMeta() {
 
 type MdxOptions = NonNullable<MDXRemoteProps["options"]>["mdxOptions"];
 
-const mdxOptions: MdxOptions = {
-  remarkPlugins: [remarkMermaid, remarkGfm],
-  rehypePlugins: [
-    rehypePreserveCodeMeta,
-    [
-      rehypeRaw,
-      {
-        passThrough: [
-          "mdxJsxFlowElement",
-          "mdxJsxTextElement",
-          "mdxFlowExpression",
-          "mdxTextExpression",
-        ],
-      },
-    ],
-    rehypeSlug,
-    rehypeImageSize,
-    [rehypePrettyCode, prettyCodeOptions],
+const rehypePlugins: NonNullable<MdxOptions>["rehypePlugins"] = [
+  rehypePreserveCodeMeta,
+  [
+    rehypeRaw,
+    {
+      passThrough: [
+        "mdxJsxFlowElement",
+        "mdxJsxTextElement",
+        "mdxFlowExpression",
+        "mdxTextExpression",
+      ],
+    },
   ],
+  rehypeSlug,
+  rehypeImageSize,
+  [rehypePrettyCode, prettyCodeOptions],
+];
+
+const mdxOptions: MdxOptions = {
+  remarkPlugins: [remarkGfm],
+  rehypePlugins,
 };
+
+const mdxOptionsWithMermaid: MdxOptions = {
+  remarkPlugins: [remarkMermaid, remarkGfm],
+  rehypePlugins,
+};
+
+const MERMAID_PATTERN =
+  /(?:```|~~~)\s*mermaid\b|language-mermaid|data-mermaid-chart|data-language=["']mermaid/;
 
 export async function generateMetadata({
   params,
@@ -99,11 +110,9 @@ export async function generateMetadata({
   const post = await getPost(slug);
   if (!post) return { title: "Not found" };
 
-  const { title, publishedAt, summary, image } = post.metadata;
+  const { title, publishedAt, summary, ogImage } = post.metadata;
   const url = `/blog/${slug}/`;
-  const ogImage = image
-    ? { url: image, ...getLocalImageSize(image), alt: title }
-    : { url: postOgImage(slug), width: 1200, height: 630, alt: title };
+  const shareImage = { ...postShareImage(slug, ogImage), alt: title };
 
   return {
     title,
@@ -116,14 +125,14 @@ export async function generateMetadata({
       url,
       publishedTime: publishedAt,
       authors: [DATA.url],
-      images: [ogImage],
+      images: [shareImage],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description: summary,
       creator: "@xadhish",
-      images: [ogImage.url],
+      images: [shareImage.url],
     },
   };
 }
@@ -160,10 +169,12 @@ export default async function BlogPostPage({ params }: { params: Params }) {
   if (!post) notFound();
 
   const { newer, older } = await getAdjacentPosts(slug);
-  const { title, publishedAt, summary, image } = post.metadata;
+  const { title, publishedAt, summary, image, ogImage } = post.metadata;
   // Skip the hero when the post body already shows the same image.
   const showHero = Boolean(image) && !post.content.includes(image as string);
   const hasToc = post.headings.length >= 2;
+  const hasMermaid = MERMAID_PATTERN.test(post.content);
+  const mermaid = hasMermaid ? LazyMermaid : undefined;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -172,7 +183,7 @@ export default async function BlogPostPage({ params }: { params: Params }) {
     datePublished: publishedAt,
     dateModified: publishedAt,
     description: summary,
-    image: `${DATA.url}${image ?? postOgImage(slug)}`,
+    image: new URL(postShareImage(slug, ogImage).url, DATA.url).toString(),
     url: `${DATA.url}/blog/${slug}/`,
     mainEntityOfPage: `${DATA.url}/blog/${slug}/`,
     author: { "@type": "Person", name: DATA.name, url: DATA.url },
@@ -218,7 +229,7 @@ export default async function BlogPostPage({ params }: { params: Params }) {
           )}
 
           <div className="mt-8 flex items-center gap-3 border-t border-border/60 pt-6">
-            <Avatar className="size-8" />
+            <Avatar className="size-8" sizes="48px" />
             <p className="text-sm leading-tight">
               <span className="font-medium">{DATA.name}</span>
               <span className="block text-[0.8125rem] text-muted-foreground">
@@ -250,8 +261,10 @@ export default async function BlogPostPage({ params }: { params: Params }) {
         >
           <MDXRemote
             source={post.content}
-            components={createMdxComponents({ leadImage: image })}
-            options={{ mdxOptions }}
+            components={createMdxComponents({ leadImage: image, mermaid })}
+            options={{
+              mdxOptions: hasMermaid ? mdxOptionsWithMermaid : mdxOptions,
+            }}
           />
         </div>
 

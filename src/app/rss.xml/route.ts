@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { getBlogPosts } from "@/data/blog";
 import { CURRENT_ROLE, DATA } from "@/data/resume";
+import { postShareImage } from "@/lib/og";
 
 export const dynamic = "force-static";
 
@@ -56,7 +57,7 @@ export async function GET() {
   const items = posts
     .map((post) => {
       const link = `${siteUrl}/blog/${post.slug}/`;
-      const { title, publishedAt, summary, image } = post.metadata;
+      const { title, publishedAt, summary, image, ogImage } = post.metadata;
       const lines = [
         "    <item>",
         `      <title>${escapeXml(title)}</title>`,
@@ -68,10 +69,14 @@ export async function GET() {
       if (summary) {
         lines.push(`      <description>${escapeXml(summary)}</description>`);
       }
-      const type = image ? imageType(image) : null;
-      if (image && type) {
-        const imageUrl = escapeXml(new URL(image, siteUrl).toString());
-        const length = publicFileSize(image);
+      // Posts with artwork carry their share card, never the full-size file
+      const media =
+        image || ogImage ? postShareImage(post.slug, ogImage).url : null;
+      const type = media ? imageType(media) : null;
+      if (media && type) {
+        const imageUrl = escapeXml(new URL(media, siteUrl).toString());
+        // A generated card is not a file in public/, so it has no enclosure
+        const length = publicFileSize(media);
         if (length !== null) {
           lines.push(
             `      <enclosure url="${imageUrl}" length="${length}" type="${type}" />`,

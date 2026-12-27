@@ -30,14 +30,14 @@ export function Hero() {
       <div className="grid items-start gap-8 md:grid-cols-12 md:gap-12 lg:gap-16">
         <div className="md:col-span-7 lg:col-span-8">
           <h1
-            className="animate-rise font-serif text-[3.75rem] leading-[0.95] tracking-display sm:text-7xl lg:text-[6.5rem]"
+            className="animate-rise font-serif text-[3.75rem] leading-[0.95] tracking-display sm:text-7xl sm:leading-none lg:text-[6.5rem]"
             style={rise(80)}
           >
             {DATA.name}
           </h1>
 
           <p
-            className="animate-rise mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-lg leading-snug text-foreground sm:text-xl"
+            className="animate-rise mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-lg leading-snug text-foreground sm:text-xl sm:leading-7"
             style={rise(140)}
           >
             <span className="eyebrow inline-flex items-center gap-2 self-center">
@@ -130,10 +130,10 @@ export function Hero() {
 
         {/* Portrait: a small thumbnail above the name on mobile, a full column on desktop */}
         <figure
-          className="animate-rise order-first w-[5.25rem] md:order-none md:col-span-5 md:w-auto lg:col-span-4"
+          className="animate-rise order-first w-21 md:order-0 md:col-span-5 md:w-auto lg:col-span-4"
           style={rise(0)}
         >
-          <div className="relative aspect-[3/4] overflow-hidden rounded-lg border md:rounded-xl border-border/70 bg-muted shadow-[0_1px_2px_rgb(0_0_0/0.04)]">
+          <div className="relative aspect-3/4 overflow-hidden rounded-lg border md:rounded-xl border-border/70 bg-muted shadow-[0_1px_2px_rgb(0_0_0/0.04)]">
             <Image
               src={DATA.avatarUrl}
               alt={`Portrait of ${DATA.name}`}

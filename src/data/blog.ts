@@ -8,7 +8,10 @@ export interface BlogMetadata {
   title: string;
   publishedAt: string;
   summary?: string;
+  /** Artwork shown on the page: hero, index cards, body */
   image?: string;
+  /** 1200x630 share card; without it the generated title card is used */
+  ogImage?: string;
   pinned?: boolean;
   pinnedOrder?: number; // 1, 2, or 3 - lower number = higher priority
 }

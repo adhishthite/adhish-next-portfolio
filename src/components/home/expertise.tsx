@@ -29,7 +29,7 @@ function ExpertiseCard({ area }: { area: Area }) {
           aria-hidden
           className="inline-flex size-10 items-center justify-center rounded-lg border border-border/70 bg-background text-foreground/80"
         >
-          <Icon className="size-[1.375rem]" weight="duotone" />
+          <Icon className="size-5.5" weight="duotone" />
         </span>
         {primary ? (
           <span className="eyebrow inline-flex items-center gap-2">
