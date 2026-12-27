@@ -342,9 +342,9 @@ export const DATA = {
   avatarUrl: "/portrait.jpg",
   resumeUrl: "/resume.pdf",
   /** The one line the whole site hangs on */
-  statement: "I take AI systems from demo to production.",
+  statement: "Everything around the model.",
   focus:
-    "My work covers architecture, scalability, security, governance, evals, and harness engineering.",
+    "Harnesses, evals, security, governance, and the architecture to scale them.",
   /** Feeds the Person structured data */
   areas: [
     "AI architecture",
